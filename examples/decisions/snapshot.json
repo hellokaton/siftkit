@@ -1,0 +1,138 @@
+{
+  "support.en.yes": {
+    "label": "yes",
+    "confidence": 0.5608
+  },
+  "support.en.no": {
+    "label": "yes",
+    "confidence": 0.0406
+  },
+  "support.zh.yes": {
+    "label": "yes",
+    "confidence": 0.7433
+  },
+  "support.zh.no": {
+    "label": "yes",
+    "confidence": 0.3735
+  },
+  "meeting.en.yes": {
+    "label": "yes",
+    "confidence": 0.6363
+  },
+  "meeting.en.no": {
+    "label": "no",
+    "confidence": 0.1705
+  },
+  "meeting.zh.yes": {
+    "label": "yes",
+    "confidence": 0.4483
+  },
+  "meeting.zh.no": {
+    "label": "no",
+    "confidence": 0.4873
+  },
+  "ticket.en.bug": {
+    "label": "help",
+    "confidence": 0.3885
+  },
+  "ticket.en.feature": {
+    "label": "feature",
+    "confidence": 0.7153
+  },
+  "ticket.en.help": {
+    "label": "help",
+    "confidence": 0.9103
+  },
+  "ticket.zh.bug": {
+    "label": "bug",
+    "confidence": 0.717
+  },
+  "ticket.zh.feature": {
+    "label": "feature",
+    "confidence": 0.8497
+  },
+  "ticket.zh.help": {
+    "label": "help",
+    "confidence": 0.6658
+  },
+  "community.en.yes": {
+    "label": "yes",
+    "confidence": 0.5804
+  },
+  "community.en.no": {
+    "label": "no",
+    "confidence": 0.5754
+  },
+  "community.zh.yes": {
+    "label": "yes",
+    "confidence": 0.6833
+  },
+  "community.zh.no": {
+    "label": "no",
+    "confidence": 0.5969
+  },
+  "research.en.yes": {
+    "label": "yes",
+    "confidence": 0.6162
+  },
+  "research.en.no": {
+    "label": "no",
+    "confidence": 0.6706
+  },
+  "research.zh.yes": {
+    "label": "yes",
+    "confidence": 0.7096
+  },
+  "research.zh.no": {
+    "label": "no",
+    "confidence": 0.6483
+  },
+  "release.en.yes": {
+    "label": "yes",
+    "confidence": 0.6196
+  },
+  "release.en.no": {
+    "label": "no",
+    "confidence": 0.6227
+  },
+  "release.zh.yes": {
+    "label": "yes",
+    "confidence": 0.8184
+  },
+  "release.zh.no": {
+    "label": "no",
+    "confidence": 0.807
+  },
+  "qa.en.yes": {
+    "label": "yes",
+    "confidence": 0.6081
+  },
+  "qa.en.no": {
+    "label": "no",
+    "confidence": 0.5951
+  },
+  "qa.zh.yes": {
+    "label": "yes",
+    "confidence": 0.4324
+  },
+  "qa.zh.no": {
+    "label": "yes",
+    "confidence": 0.0001
+  },
+  "education.en.hint": {
+    "label": "hint",
+    "confidence": 0.2039
+  },
+  "education.en.solution": {
+    "label": "solution",
+    "confidence": 0.1544
+  },
+  "education.zh.hint": {
+    "label": "hint",
+    "confidence": 0.5313
+  },
+  "education.zh.solution": {
+    "label": "solution",
+    "confidence": 0.0228
+  }
+}

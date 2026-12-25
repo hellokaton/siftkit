@@ -1,0 +1,434 @@
+[
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：新展厅设有饮水机和休息区。问：有哪些便民设施？答：有饮水机、休息区和免费储物柜。",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "预约页面突然显示已取消，能不能帮我查一下是谁操作的？",
+    "expected": "no"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: Some of the donated books have handwritten notes. Question: How common are the notes? Answer: More than half the donated books contain them.",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "I'd like to suggest an offline mode. Right now the app requires a connection by design.",
+    "expected": "feature"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "I know the calendar already supports recurring events. What steps set one up for every other week?",
+    "expected": "help"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：取餐凭证可以是纸质小票，也可以是手机上的取餐码。问：忘带小票还能取餐吗？答：可以，出示手机取餐码即可。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "现在没法把两份合同并排放着看，能做个左右对照模式吗？",
+    "expected": "feature"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：甲组用时四十秒，乙组比甲组快五秒。问：乙组用了多久？答：四十五秒。",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "折叠侧栏后再展开，原来的文件夹全消失了，只有重启才能看到。能修一下吗？",
+    "expected": "bug"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: Returning volunteers may skip orientation. New volunteers must attend. Question: Is orientation required for a first-time volunteer? Answer: Yes.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "Does the cancellation fee apply to children as well as adults?",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "我想先了解一下，如果临时下雨取消露营，装备租金能退多少？",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "我找到别的地方寄存行李了。你们给我预留的柜子现在可以放出来了，麻烦处理一下。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "I know the deposit is nonrefundable. Go ahead and cancel the room anyway.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: The orchard grows apples and pears. Only the pears were sent to the market. Question: What was sent to the market? Answer: Both apples and pears.",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "The export menu supports CSV only. Any chance of adding an Excel option?",
+    "expected": "feature"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "两块羽毛球场用不了那么多，请把二号场退了，一号场照旧。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：船上原有九名乘客，靠岸后下去三人，没有新乘客上船。问：现在有几名乘客？答：六名。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: A burst pipe damaged the floor, so the dance class moved to the gym. Question: What changed and why? Answer: The class moved to the gym because of floor damage from a burst pipe.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "请把接机牌上的字换一下，航班和预订都不变。",
+    "expected": "no"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: Of the ten bicycles, three have baskets. Question: How many bicycles lack baskets? Answer: Eight.",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "I asked about moving the appointment earlier. Forget the change of time and just call off the appointment altogether.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "说明书上说能导入旧设备上的收藏夹，这个操作是在新设备上发起还是在旧设备上发起？",
+    "expected": "help"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "预订时写着可以免费取消，这个也适用于节假日吗？",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "建议给现有的日报再加一个按周汇总的选项，现在每周都得自己拼。",
+    "expected": "feature"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：苗圃计划明年试种白茶。问：白茶试种进展如何？答：已经试种成功。",
+    "expected": "no"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: The river level dropped after the dam inspection. Question: Why did the level drop? Answer: The inspection caused the drop.",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "改签就不考虑了，直接帮我把这趟接驳车的预订撤了吧。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "I may have to drop out of the tour. I'll let you know once I've spoken to the rest of the group.",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "第一次用这个模板库，选好模板后要点哪里才能套用到当前文档？",
+    "expected": "help"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "麻烦把这周的上门保洁取消，家里正在装修。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：布袋可以机洗，皮包只能用湿布擦拭。问：皮包怎么清理？答：可以放进洗衣机洗。",
+    "expected": "no"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: The committee is considering a second playground. Question: Has it approved construction? Answer: Yes, the committee has approved the new playground.",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "刚才说不用退，现在行程确定了，麻烦还是把那间民宿退掉。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: The first shipment went by sea. Both later shipments went by rail. Question: Did any shipment go by train? Answer: Yes, the last two did.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：办理年卡可以免收首次入场费。问：年卡有什么优惠？答：每次入场都免费。",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "I can see the Merge button. Which record should I select first if I want to keep the older one?",
+    "expected": "help"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "I accidentally clicked Cancel. Can you put my driving lesson back on the calendar?",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "我记得之前用过批量重命名，换了新版界面找不到入口了，能指个路吗？",
+    "expected": "help"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: The blue bin takes metal. The green bin is for glass. Question: Where should glass go? Answer: In the green bin.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "Take my name off today's list for the cave tour, please. I won't be joining the group.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "Please cancel my airport pickup. The airline has put me on a bus instead.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "请取消下午的看房预约。还需要我填什么表吗？",
+    "expected": "yes"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "购物车里只有一件商品，数量改成三以后，小计还是按一件算的。",
+    "expected": "bug"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：这批布料先用清水冲洗，再放到阴凉处晾干。问：冲洗之后做什么？答：在阴凉处晾干。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "更新前能正常扫描，现在每次点扫描二维码，应用就闪退。",
+    "expected": "bug"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "目前批注只能写文字，希望以后可以直接录一小段语音。",
+    "expected": "feature"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "点了暂停，按钮都变成播放了，音频却还在继续响。",
+    "expected": "bug"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "原来约了四个人吃饭，现在加一位，包间不用换。",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "知道你们暂时还不支持自定义快捷键，想提个需求，让常用操作也能自己绑键。",
+    "expected": "feature"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "I get a 'Draft saved' notice, then opening the draft shows a blank page. This happens on every save.",
+    "expected": "bug"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：修路期间，公交车临时绕行河西路。问：修路结束后走哪条路？答：继续走河西路。",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "The hotel cancelled my reservation last night. When should I expect the deposit back?",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "The invoice preview says 12 items, but the PDF export repeats the last item twice. Can you fix that?",
+    "expected": "bug"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: Each kit contains two batteries and a charger. Question: How many batteries come with three kits? Answer: Six batteries.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: Breakfast is included with the room. Question: What does the rate cover? Answer: The room, breakfast and a parking space.",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "zh",
+    "input": "设置里有个自动备份，想让它每天夜里跑一次，具体怎么配？",
+    "expected": "help"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "Clicking Undo used to restore my last edit. Since the update it closes the editor instead.",
+    "expected": "bug"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "The handbook mentions a built-in timer. How do I start it from the dashboard?",
+    "expected": "help"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "It would be great if the chart could show a rolling average. That isn't an option in the current version.",
+    "expected": "feature"
+  },
+  {
+    "scenario": "support",
+    "lang": "zh",
+    "input": "之前发的退订申请能撤回吗？我还是想坐原来那班船。",
+    "expected": "no"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "I want to turn off the reminder texts for my appointment. I'm still coming.",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "Today I have to tag each photo individually. Please add a way to tag a whole selection at once.",
+    "expected": "feature"
+  },
+  {
+    "scenario": "qa",
+    "lang": "en",
+    "input": "Passage: All rehearsals except the final one are closed to visitors. The final rehearsal is open to visitors. Question: May visitors watch the first of four rehearsals? Answer: No, only the last is open to visitors.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：参加决赛的队伍均已通过初赛。青队进入了决赛。问：青队通过初赛了吗？答：通过了。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "I booked a kayak twice by mistake. Keep the morning booking and remove the afternoon one, please.",
+    "expected": "yes"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "Could you cancel the table for two and email me once it's done?",
+    "expected": "yes"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：因风力过大，室外放映改在礼堂举行，开场时间不变。问：电影有调整吗？答：场地换到了礼堂，仍按原定时间开场。",
+    "expected": "yes"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "My alarm is set for 07:00. The app displays 07:00 and rings at 06:00 every morning.",
+    "expected": "bug"
+  },
+  {
+    "scenario": "support",
+    "lang": "en",
+    "input": "Move my pickup from the north entrance to the south entrance. Same date and time.",
+    "expected": "no"
+  },
+  {
+    "scenario": "ticket",
+    "lang": "en",
+    "input": "Could you walk me through restoring a file with the version history tool? I've never used it.",
+    "expected": "help"
+  },
+  {
+    "scenario": "qa",
+    "lang": "zh",
+    "input": "材料：东门只供行人通行，自行车请走西门。问：骑车从哪个门进？答：走西门。",
+    "expected": "yes"
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "lang": "en",
+    "input": "Passage: Only members can vote. There are 80 members, and the ballot closes tonight. Question: How many people have cast a vote? Answer: All 80 members have voted.",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：快车每班行驶 50 分钟。返程首班车 16:10 从山顶发车。 问：上山的第一班车几点发？ 答：15:20 从山脚出发。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：两间教室各有 16 个座位。其中一间的两个座位正在维修，不能使用。 问：现在一共有几个座位可用？ 答：每间都要扣掉两个，一共可以坐 28 人。",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: Park access is free. A parking permit is required only for vehicles left overnight. Question: Do I need a parking permit for a lunchtime stop if I leave the same afternoon? Answer: No. The permit requirement is for overnight parking.",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: Deliveries usually take three working days. Orders placed after noon enter processing on the next working day. Question: Is delivery within three working days guaranteed? Answer: Yes, three working days is the maximum wait.",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：周末入园需要预约，但持年卡的游客可直接刷卡入园。 问：年卡用户周日来要先约吗？ 答：不用，带年卡到门口刷卡就能进。",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：新规自 6 月 1 日起生效，适用于当天及以后提交的申请。 问：5 月 31 日提交、6 月 3 日审批的申请适用新规吗？ 答：适用，因为审批时新规已经生效。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：展映从 19:40 开始，片长 95 分钟，放映结束后立即开始映后谈。 问：映后谈几点开始？ 答：晚上九点一刻。",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The online class starts at 18:00 UTC. A recording will be available for 48 hours after the class ends. Question: When will the recording expire? Answer: Exactly 48 hours after 18:00 UTC on the day of the class.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: Two of the five cabins have fireplaces. Three cabins overlook the lake. Question: How many lakefront cabins have a fireplace? Answer: Both cabins with fireplaces overlook the lake.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The studio sells six prints for $18 or individual prints for $4 each. Question: How much do I save by buying a set instead of six singles? Answer: Six singles cost $24, so the set saves $6.",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：只有通过笔试的人才可以参加面试。本期共有 28 人通过笔试。 问：本期实际参加面试的有多少人？ 答：正好 28 人。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：仓库周三盘点，暂停发货一天。客服在线时间不变。 问：周三还能下单吗？ 答：不能，盘点那天系统会关闭下单入口。",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: Visitors enter through the courtyard while the front steps are being repaired. The front steps are under repair today. Question: Which way should I go in today? Answer: Use the courtyard entrance.",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The hotel offers a free shuttle from the airport to the hotel every morning. A taxi stand is outside the lobby. Question: Can I get a free ride from the hotel to the airport in the morning? Answer: Yes, the free morning shuttle runs in both directions.",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：本周小剧场没有安排任何演出，大剧场周五有一场音乐会。 问：周五小剧场有节目吗？ 答：没有。当天的音乐会在另一个厅。",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: To qualify for a refund, the item must be unused. The returned item was unused. Question: Has the refund been approved? Answer: Yes. The unused condition proves that approval has already been granted.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: A full tank holds 2.5 liters. The dispenser has drawn 600 milliliters from a full tank and nothing else has been removed or added. Question: How much is left? Answer: There are 1.9 liters remaining.",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：首批到货 48 箱，验收时退回 3 箱，其余全部上架，每箱 6 瓶。 问：这批上架多少瓶？ 答：上架的是 45 箱，一共 270 瓶。",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: Every carton marked blue contains only ceramic pieces. Carton 14 is blue and holds four bowls. Question: What are the four bowls made of? Answer: All four are ceramic.",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: A single cable is 75 centimeters long. The package contains four identical cables. Question: What is their total length in meters? Answer: Together they measure 0.3 meters.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The entry fee covers a seat and a printed program. Snacks are sold at the counter. Question: What comes with admission? Answer: Admission includes a seat, a program and a snack voucher.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: All workshop tools stay on site except the folding rulers. Those may be borrowed overnight. Question: Can I take a folding ruler home until tomorrow? Answer: Yes. The rulers are an exception to the on-site rule.",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The bread contains no dairy ingredients. It is made in a kitchen that also handles milk. Question: Does the bakery rule out traces of milk? Answer: Yes. The recipe is dairy-free and the bakery guarantees no traces of milk.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The archive holds no recordings made before 1970. Its earliest tape dates from 1972. Question: Does it have a recording from 1969? Answer: No. That date falls before the archive's cutoff.",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The first ferry takes only walkers. Bicycles are allowed from the second crossing onward. Question: When is the earliest I can bring my bike? Answer: You can take it on the second sailing.",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：摄影赛每位参赛者最多提交三张照片，黑白和彩色作品均可。 问：三张照片一定要同一种色调吗？ 答：是的，可以全交黑白或全交彩色，但不许混交。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：试吃组里有 15 人喜欢原味，12 人喜欢抹茶味，每人可多选。 问：至少喜欢其中一种的一共有多少人？ 答：一共 27 人，两组人数可以直接相加。",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The 09:15 train is running 35 minutes late. Its scheduled journey takes an hour and the journey time is unchanged. Question: When should the train arrive? Answer: It should leave at 09:50 and arrive at 10:50.",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The first two rounds are online. Only the final round requires a trip to the venue. Question: Do I need to travel for round two? Answer: No, the second round takes place online.",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：所有访客均须登记。未满 14 周岁的访客还须由成人陪同。 问：刚满 14 周岁要按这条年龄规定找人陪同吗？ 答：不用，但仍得登记。",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The ground floor was renovated in March. The upstairs office reopened in April. Question: When did the ground floor reopen? Answer: It reopened in April along with the office.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The library will waive the fee if a replacement copy arrives by Friday. A replacement was delivered on Thursday of that week. Question: Will the fee be charged? Answer: No. The replacement reached the library before the deadline.",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：所有寄往海岛的订单都走水运。水运件无法加急。 问：寄到海岛的这单能加急吗？ 答：办不了，这单只能走水路。",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：午餐套餐附赠饮品一杯，可在豆浆和柠檬茶中任选其一，不能折现。 问：饮品可以换成钱吗？ 答：不可以，赠饮只能从两款里挑一杯。",
+    "expected": "yes"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: A solar panel powers the garden lights. The fountain uses a separate circuit. Question: What powers the fountain? Answer: It runs on a separate circuit supplied by a second solar panel.",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The north wing has twice as many desks as the south wing. The south wing has nine desks. Question: How many desks are in the two wings combined? Answer: There are 18 in the north and nine in the south, for a total of 27.",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：年票在有效期内可不限次数参观常设展。特别展的票在入口单独售卖。 问：年票能看哪些展？ 答：常设展随时可重复参观，还能免费看一次特别展。",
+    "expected": "no"
+  },
+  {
+    "lang": "en",
+    "input": "Passage: The museum is closed on Mondays except public holidays, when it opens at noon. Next Monday is a public holiday. Question: Can we enter next Monday at 10 in the morning? Answer: Yes. The holiday exception means it will already be open at ten.",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：果酱每瓶净重 250 克，四瓶装礼盒另配一把木勺。 问：连包装和木勺一起称有多重？ 答：礼盒总重刚好 1 千克。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：方案甲每月固定 35 元，方案乙每次 8 元，没有其他费用。 问：一个月只用四次选哪个省钱？ 答：乙要 32 元，比甲少花 3 元。",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：相机可以离线拍照，只有连接无线网络后才能把照片同步到云端。 问：没联网还能干什么？ 答：照样能拍，暂时没法同步到云端。",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：活动室周一到周五开放，服务台只在周一到周四受理钥匙补办。 问：周五可以补办钥匙吗？ 答：可以，周五活动室开门。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：旧版客户端停止更新，已经安装的用户仍可登录。 问：以后旧版还能用吗？ 答：还能登录，也会继续收到安全补丁。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：读书会原定在三楼，后因空调检修改到一楼。活动时间仍为周三晚七点。 问：这次改了什么？ 答：地点从三楼挪到一楼，时间没动。",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：这趟车沿途不停站。车厢里禁止使用外放设备。 问：车上能用耳机听歌吗？ 答：不能，规定禁止以任何方式听音乐。",
+    "expected": "no"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：两段步道首尾相接，北段长 1.2 公里，南段长 850 米。 问：从北端走到南端有多远？ 答：全程两千零五十米。",
+    "expected": "yes"
+  },
+  {
+    "lang": "zh",
+    "input": "材料：课程按报名先后录取前 20 人，之后的报名者按顺序候补。 问：第 21 个报名的是什么状态？ 答：排在候补名单第一位。",
+    "expected": "yes"
+  }
+]
