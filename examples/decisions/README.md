@@ -4,7 +4,7 @@
 
 Try both requests side by side. The local model treated a question about a deadline as a cancellation request in **both languages**. This is a good reason to ask for confirmation before changing a booking.
 
-Run from the repository root with Node.js 22.6+ or 24. Replay needs no packages, network or model.
+Run from the repository root with Node.js 22.18+ or 24. Replay needs no packages, network or model.
 
 ```sh
 node examples/decisions/run.mjs --scenario support --lang en

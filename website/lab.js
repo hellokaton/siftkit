@@ -72,7 +72,8 @@
     el("restore").textContent = t("Reset input", "恢复示例");
     el("guide").textContent = t("Source & method ↗", "源码与方法 ↗");
     el("guide").href = "https://github.com/hellokaton/siftkit/blob/main/examples/README" + t("", ".zh-CN") + ".md";
-    el("link").textContent = t("Link to original example ↗", "原始示例链接 ↗");
+    el("link").textContent = live ? t("Link to original example ↗", "原始示例链接 ↗")
+      : t("Link to this case ↗", "本条样例链接 ↗");
     el("link").href = "?demo=" + task + "&lang=" + lang + "&case=" + (index + 1) + "#lab";
     const row = rows[index];
     if (live) {
@@ -87,16 +88,19 @@
       el("input-label").textContent = t("Synthetic input · read only", "原创模拟输入 · 只读");
       el("input").value = row.input;
       el("result-label").textContent = t("Recorded locally · SiftJev-4B Q4_K_M", "本机实测记录 · SiftJev-4B Q4_K_M");
-      el("output").classList.toggle("lab-error", row.expected !== row.observed);
+      const regression = row.revised && row.observed === row.expected && row.revised !== row.expected;
+      el("output").classList.toggle("lab-error", row.expected !== row.observed || Boolean(regression));
+      const mark = row.revised === row.expected ? "  ✓" : regression
+        ? t("  ✕ new error", "  ✕ 新增误判") : t("  ✕ mismatch", "  ✕ 误判");
       const lines = [t("Expected", "预期") + "   " + row.expected,
         t("Original", "原始回答") + "   " + row.observed + (row.expected === row.observed ? "  ✓" : t("  ✕ mismatch", "  ✕ 误判"))];
-      if (row.strict) lines.push(t("Strict QA", "严格查证") + "   " + row.revised + (row.revised === row.expected ? "  ✓" : "  ✕"),
+      if (row.strict) lines.push(t("Strict QA", "严格查证") + "   " + row.revised + mark,
         t("Confidence", "置信度") + "   " + row.confidence.toFixed(4), "",
         t("Keep yes only at confidence ≥ 0.20. On 48 fresh cases, correct answers rose from 40 to 44.",
           "置信度达到 0.20 才保留 yes。另测 48 题，答对数从 40 提到 44。"));
       else if (row.revised) lines.push(t("Explicit criteria", "写清选项后") + "   " + row.revised +
-        (row.revised === row.expected ? "  ✓" : "  ✕"), "", row.heldOut ? t("Held out. Original 69/72, revised 68/72 across three tasks.", "独立题。三个场景合计，原版 69/72，改写后 68/72。") : t("Development case. On 72 new cases the original got 69 right and the revision got 68.", "这是开发题。另测 72 道新题，原版答对 69 道，改写后答对 68 道。"));
-      else if (row.question.criteria) lines.push("", ...Object.entries(row.question.criteria).map(([k, v]) => k + " — " + v));
+        mark, "", row.heldOut ? t("Held out. Original 69/72, revised 68/72 across three tasks.", "独立题。三个场景合计，原版 69/72，改写后 68/72。") : t("Development case. On 72 new cases the original got 69 right and the revision got 68.", "这是开发题。另测 72 道新题，原版答对 69 道，改写后答对 68 道。"));
+      if (row.question.criteria) lines.push("", t("Original labels", "原始标签说明"), ...Object.entries(row.question.criteria).map(([k, v]) => k + " — " + v));
       el("output").textContent = lines.join("\n");
       el("command").textContent = row.strict ? "node examples/decisions/calibrate.mjs --details" : row.revised ? "node examples/decisions/compare.mjs --details" : "node examples/decisions/run.mjs --scenario " + task + " --lang " + lang;
     }
