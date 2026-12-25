@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    name: Node ${{ matrix.node }} Tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.18.0", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run zero-dep package tests
+        run: npm test
+      - name: Check sift-compile Node sandbox syntax
+        run: node --check packages/sift-compile/sift/sandbox_eval.mjs
+
+  typecheck:
+    name: TypeScript Strict Check & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install devDependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck (strict)
+        run: npm run typecheck
+      - name: Build npm packages (dist + .d.ts)
+        run: npm run build
+
+  python-syntax:
+    name: Python Compile Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byte-compile Python modules
+        run: |
+          python -m py_compile \
+            packages/sift-compile/sift/compiler.py \
+            packages/sift-compile/eval.py \
+            packages/sift-router/examples/04_python_client.py
+
+  hygiene:
+    name: Hygiene & Secret Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject leaked secrets, local paths, or large binaries
+        run: |
+          if grep -rnE "sk-[A-Za-z0-9]{16,}|rp_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|hf_[A-Za-z0-9]{16,}|BEGIN (RSA|OPENSSH|EC|PRIVATE)|/home/[a-zA-Z0-9_-]+/" . --exclude-dir=.git --exclude-dir=.github; then
+            echo "ERROR: potential secret or absolute local path detected"
+            exit 1
+          fi
+          LARGE=$(find . -not -path './.git/*' -type f -size +500k)
+          if [ -n "$LARGE" ]; then
+            echo "ERROR: unexpected large file(s):"
+            echo "$LARGE"
+            exit 1
+          fi
+          echo "Hygiene check passed."

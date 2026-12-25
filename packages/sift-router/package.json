@@ -1,0 +1,49 @@
+{
+  "name": "sift-router",
+  "version": "0.1.0",
+  "description": "Zero-dependency 3-tier calibrated decision cascade SDK with Split Conformal & Mondrian gating, Qwen3Guard safety check, and daily USD budget circuit breaker.",
+  "license": "Apache-2.0",
+  "author": "hellokaton",
+  "homepage": "https://github.com/hellokaton/siftkit/tree/main/packages/sift-router",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellokaton/siftkit.git",
+    "directory": "packages/sift-router"
+  },
+  "bugs": {
+    "url": "https://github.com/hellokaton/siftkit/issues"
+  },
+  "keywords": [
+    "conformal-prediction",
+    "decision-model",
+    "model-router",
+    "cascade",
+    "calibration",
+    "system-1",
+    "zero-dependencies",
+    "typescript"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node ./tests/router.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}

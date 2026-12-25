@@ -1,0 +1,35 @@
+{
+  "name": "siftkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calibrated tiny models, zero-dependency DOM extractors, and conformal cascade routing for AI-native apps.",
+  "license": "Apache-2.0",
+  "author": "hellokaton",
+  "homepage": "https://github.com/hellokaton/siftkit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellokaton/siftkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hellokaton/siftkit/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -p packages/siftdom/tsconfig.json && tsc -p packages/sift-router/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node packages/siftdom/tests/smoke.test.ts && node packages/sift-router/tests/router.test.ts && node packages/sift-serve/gateway/contract-test.ts && npm run test:examples",
+    "check:python": "python3 -m py_compile packages/sift-compile/sift/compiler.py packages/sift-compile/eval.py packages/sift-router/examples/04_python_client.py",
+    "build:lab": "node scripts/build-lab.mjs",
+    "test:examples": "node examples/offline/test.ts && node examples/decisions/test.mjs && node examples/decisions/compare.mjs && node examples/decisions/challenge.mjs && node examples/decisions/calibrate.mjs && npm run build:lab && node --check website/lab.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

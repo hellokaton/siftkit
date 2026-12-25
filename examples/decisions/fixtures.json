@@ -1,0 +1,8 @@
+{
+  "scenarios.mjs": "c65da8dc5f59469ef3fb52ac70da92e8ea88d3eca9cf974e9554e797e0ca9bde",
+  "criteria.mjs": "e0814c3202f06c757f5128cb458cf96f22ed53d15cc59147275e0626268163bd",
+  "evidence.mjs": "21cb6c92d89e45de8e6a3c7dc7c8c27c63c29eb63affb896e1a1bc5bc09e2d5a",
+  "holdout.json": "7c8b8f78744a6fc11e2f5052eac3bc4789d81e5e2bb49301b66c2aa0c9e8bd73",
+  "challenge.json": "d4ae7c40aa24397478e65dc465393277b285825b4c74780704bfe964ad0c8a9e",
+  "qa-final.json": "d1110bcd0e2ef12f30a7cd436de66c7875657d1b3eb5fe952a18478c1ac25dce"
+}

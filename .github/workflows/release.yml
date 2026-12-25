@@ -1,0 +1,165 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release or dry-run (e.g. v0.1.0)"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate, build, and pack without creating a release or publishing"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Verify, Release & Publish npm
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+            DRY_RUN="${{ inputs.dry_run }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            DRY_RUN="false"
+          fi
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "ERROR: tag must match vMAJOR.MINOR.PATCH (got '$TAG')"; exit 1 ;;
+          esac
+          VERSION="${TAG#v}"
+          PRERELEASE="false"
+          if echo "$VERSION" | grep -q '-'; then
+            PRERELEASE="true"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$PRERELEASE" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$DRY_RUN" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.tag }}
+          fetch-depth: 0
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tag matches package versions
+        run: |
+          EXPECTED="${{ steps.meta.outputs.version }}"
+          node -e '
+            const fs = require("node:fs");
+            const expected = process.argv[1];
+            const files = [
+              "package.json",
+              "packages/siftdom/package.json",
+              "packages/sift-router/package.json",
+            ];
+            for (const f of files) {
+              const pkg = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (pkg.version !== expected) {
+                console.error(`Version mismatch in ${f}: ${pkg.version} !== ${expected}`);
+                process.exit(1);
+              }
+            }
+            console.log(`All package versions match ${expected}.`);
+          ' "$EXPECTED"
+
+      - name: Install devDependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck (strict)
+        run: npm run typecheck
+
+      - name: Build npm packages (dist + .d.ts)
+        run: npm run build
+
+      - name: Run full test suite & lab check
+        run: npm test
+
+      - name: Byte-compile Python modules
+        run: npm run check:python
+
+      - name: Hygiene & secret check
+        run: |
+          if grep -rnE "sk-[A-Za-z0-9]{16,}|rp_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|hf_[A-Za-z0-9]{16,}|BEGIN (RSA|OPENSSH|EC|PRIVATE)|/home/[a-zA-Z0-9_-]+/" . --exclude-dir=.git --exclude-dir=.github --exclude-dir=node_modules --exclude-dir=dist; then
+            echo "ERROR: potential secret or absolute local path detected"
+            exit 1
+          fi
+
+      - name: Pack npm tarballs & generate SHA-256 checksums
+        run: |
+          mkdir -p release-artifacts
+          npm pack ./packages/siftdom --pack-destination release-artifacts
+          npm pack ./packages/sift-router --pack-destination release-artifacts
+          (cd release-artifacts && sha256sum *.tgz > SHA256SUMS.txt && cat SHA256SUMS.txt)
+
+      - name: Create or update GitHub Release
+        if: steps.meta.outputs.dry_run != 'true'
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          PRERELEASE="${{ steps.meta.outputs.prerelease }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists — uploading updated artifacts."
+            gh release upload "$TAG" release-artifacts/* --clobber
+          else
+            EXTRA=""
+            if [ "$PRERELEASE" = "true" ]; then
+              EXTRA="--prerelease"
+            fi
+            gh release create "$TAG" release-artifacts/* \
+              --title "siftkit $TAG" \
+              --generate-notes \
+              $EXTRA
+          fi
+
+      - name: Publish packages to npm (with provenance)
+        if: steps.meta.outputs.dry_run != 'true'
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          DIST_TAG="latest"
+          if [ "${{ steps.meta.outputs.prerelease }}" = "true" ]; then
+            DIST_TAG="next"
+          fi
+          for PKG_DIR in packages/siftdom packages/sift-router; do
+            PKG_NAME=$(node -p "require('./$PKG_DIR/package.json').name")
+            if npm view "${PKG_NAME}@${VERSION}" version >/dev/null 2>&1; then
+              echo "Skipping ${PKG_NAME}@${VERSION}: already published on npm."
+              continue
+            fi
+            if [ -n "${NPM_TOKEN:-}" ]; then
+              printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > ~/.npmrc
+              npm publish "./$PKG_DIR" --access public --provenance --tag "$DIST_TAG"
+            else
+              echo "No NPM_TOKEN set; attempting npm Trusted Publishing (OIDC)."
+              npm publish "./$PKG_DIR" --access public --provenance --tag "$DIST_TAG"
+            fi
+          done
