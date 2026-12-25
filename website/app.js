@@ -1,424 +1,356 @@
-const BENCH_DATA = {
+const STAGE_SCENES = {
+  compile: {
+    left: "7.17 KB gz · 0 deps · node:vm sandbox",
+    right: "0.013 ms p50 · $0.00 / call",
+    lines: [
+      { html: `<span class="muted">$</span> sift-compile --spec <span class="tok-str">"Detect promo / private-traffic bait"</span> --seeds 40` },
+      { html: `<span class="accent-ink">▸</span> Synthesizing pure-TS feature functions + boundary counterfactuals...` },
+      { html: `<span class="accent-ink">▸</span> Verifying SHA-256 blind lock (<span class="mono">0</span> author / hash overlap)` },
+      { html: `<div class="stage-kv"><span>Round 1 → 2 Val Macro-F1</span><span class="emerald">0.9000 → 0.9500</span></div>` },
+      { html: `<div class="stage-kv"><span>Blind Acc (n=100) vs TF-IDF</span><span class="emerald">81.00% (+12.0 pp)</span></div>` },
+      { html: `<div class="stage-kv"><span>Split Conformal Selective Acc</span><span>85.37% (18% abstain)</span></div>` },
+      { html: `<span class="emerald">✓</span> Emitted <strong>promo-gate.ts</strong> (2.6 KB TS-only / 7.17 KB full, 0 imports)` },
+    ],
+  },
+  extract: {
+    left: "65.67 KB gz · 0 deps · 2-stage GBDT",
+    right: "2.72 ms idle · 28/28 live OOS",
+    lines: [
+      { html: `<span class="muted">&gt;</span> extractSync(rawHtml, { url: <span class="tok-str">"https://example.com/post"</span> })` },
+      { html: `<div class="stage-kv"><span>isArticle</span><span class="emerald">true (trap spec. 92.21%)</span></div>` },
+      { html: `<div class="stage-kv"><span>title</span><span>"Quantized GBDTs for HTML"</span></div>` },
+      { html: `<div class="stage-kv"><span>publishedAt</span><span>"2026-12-20" (±1d 86.79%)</span></div>` },
+      { html: `<div class="stage-kv"><span>WebMainBench ZH / EN</span><span class="emerald">0.9084 / 0.8948 (#1 both)</span></div>` },
+      { html: `<span class="emerald">✓</span> Stripped nav, ads, footers &amp; inline split spans in <strong>2.7 ms</strong>` },
+    ],
+  },
+  decide: {
+    left: "SiftJev-4B Q4_K_M · 0 output tokens",
+    right: "595 ms Vulkan · $0.00 / call",
+    lines: [
+      { html: `<span class="muted">POST</span> /v1/decisions <span class="muted">— single prefill logit readout</span>` },
+      { html: `<div class="prob-bar-wrap"><span>promo_bait</span><div class="prob-track"><div class="prob-fill" style="width:94%"></div></div><span class="mono">0.94</span></div>` },
+      { html: `<div class="prob-bar-wrap"><span>tutorial</span><div class="prob-track"><div class="prob-fill dim" style="width:4%"></div></div><span class="mono">0.04</span></div>` },
+      { html: `<div class="prob-bar-wrap"><span>news_launch</span><div class="prob-track"><div class="prob-fill dim" style="width:2%"></div></div><span class="mono">0.02</span></div>` },
+      { html: `<div class="prob-bar-wrap"><span>safety_guard</span><div class="prob-track"><div class="prob-fill ok" style="width:99%"></div></div><span class="mono">safe</span></div>` },
+      { html: `<div class="stage-kv"><span>Conformal set |C(x)|</span><span class="emerald">1 → resolved locally ($0)</span></div>` },
+    ],
+  },
+};
+
+const BENCH = {
   siftdom: {
-    honestKey: "honest.siftdom",
+    gapKey: "gap.siftdom",
     charts: [
       {
-        titleEn: "WebMainBench Zero-Shot (n=158)",
-        titleZh: "WebMainBench 零样本总分（n=158）",
+        en: "WebMainBench Zero-Shot (n=158)",
+        zh: "WebMainBench 零样本总分（n=158）",
         unit: "Body F1 ↑",
         max: 1,
         rows: [
-          { label: "siftdom", value: 0.9011, fmt: "0.9011", cls: "win" },
-          { label: "webxtract 0.0.7", value: 0.887, fmt: "0.8870" },
-          { label: "Defuddle 0.19.13", value: 0.7941, fmt: "0.7941" },
-          { label: "Regex baseline", value: 0.7342, fmt: "0.7342" },
+          { l: "siftdom", v: 0.9011, f: "0.9011", c: "win" },
+          { l: "webxtract 0.0.7", v: 0.887, f: "0.8870" },
+          { l: "Defuddle 0.19.13", v: 0.7941, f: "0.7941" },
+          { l: "Regex baseline", v: 0.7342, f: "0.7342" },
         ],
       },
       {
-        titleEn: "Non-Article Trap Specificity (n=77)",
-        titleZh: "非文章陷阱页拦截特异性（n=77）",
-        unit: "Higher better ↑",
+        en: "Trap Specificity (n=77)",
+        zh: "非文章陷阱页拦截特异性（n=77）",
+        unit: "Higher ↑",
         max: 100,
         rows: [
-          { label: "siftdom", value: 92.21, fmt: "92.21%", cls: "win" },
-          { label: "webxtract 0.0.7", value: 51.95, fmt: "51.95%" },
-          { label: "Defuddle 0.19.13", value: 3.9, fmt: "3.90%" },
-          { label: "Regex baseline", value: 1.3, fmt: "1.30%" },
+          { l: "siftdom", v: 92.21, f: "92.21%", c: "win" },
+          { l: "webxtract 0.0.7", v: 51.95, f: "51.95%" },
+          { l: "Defuddle 0.19.13", v: 3.9, f: "3.90%" },
+          { l: "Regex baseline", v: 1.3, f: "1.30%" },
         ],
       },
       {
-        titleEn: "Held-Out Chinese News (n=60)",
-        titleZh: "留出中文新闻正文（n=60）",
+        en: "Held-Out ZH News (n=60)",
+        zh: "留出中文新闻正文（n=60）",
         unit: "Body F1 ↑",
         max: 1,
         rows: [
-          { label: "siftdom", value: 0.9678, fmt: "0.9678", cls: "win" },
-          { label: "webxtract 0.0.7", value: 0.9632, fmt: "0.9632" },
-          { label: "Defuddle 0.19.13", value: 0.8589, fmt: "0.8589" },
-          { label: "Regex baseline", value: 0.6706, fmt: "0.6706" },
+          { l: "siftdom", v: 0.9678, f: "0.9678", c: "win" },
+          { l: "webxtract 0.0.7", v: 0.9632, f: "0.9632" },
+          { l: "Defuddle 0.19.13", v: 0.8589, f: "0.8589" },
+          { l: "Regex baseline", v: 0.6706, f: "0.6706" },
         ],
       },
       {
-        titleEn: "Warm CPU Markdown Latency (p50)",
-        titleZh: "CPU Markdown 延迟（p50）",
-        unit: "ms ↓ (shorter better)",
-        max: 80,
+        en: "WCXB isArticle F1 (n=120)",
+        zh: "WCXB 正文页判别 F1（n=120）",
+        unit: "F1 ↑",
+        max: 1,
         rows: [
-          { label: "siftdom", value: 5.32, fmt: "5.32 ms", cls: "win" },
-          { label: "webxtract 0.0.7", value: 6.9, fmt: "6.90 ms", cls: "alt" },
-          { label: "Defuddle (+linkedom)", value: 75.91, fmt: "75.91 ms" },
+          { l: "siftdom", v: 0.9355, f: "0.9355", c: "win" },
+          { l: "webxtract 0.0.7", v: 0.8108, f: "0.8108" },
+          { l: "Defuddle 0.19.13", v: 0.6742, f: "0.6742" },
+          { l: "Regex baseline", v: 0.6667, f: "0.6667" },
         ],
       },
     ],
   },
   siftjev: {
-    honestKey: "honest.siftjev",
+    gapKey: "gap.siftjev",
     charts: [
       {
-        titleEn: "Real ZH Social (n=450, 425 authors)",
-        titleZh: "真实中文社媒（n=450，425 位未见作者）",
-        unit: "Accuracy ↑",
+        en: "Real ZH Social (n=450, 425 authors)",
+        zh: "真实中文社媒（n=450，425 未见作者）",
+        unit: "Acc ↑",
         max: 80,
         rows: [
-          { label: "SiftJev-4B Q4_K_M", value: 68.22, fmt: "68.22%", cls: "win" },
-          { label: "Base Qwen3.5-4B", value: 67.11, fmt: "67.11%" },
-          { label: "gemini-decision-2", value: 65.56, fmt: "65.56%" },
-          { label: "jev-1.16.0", value: 63.11, fmt: "63.11%" },
+          { l: "SiftJev-4B Q4_K_M", v: 68.22, f: "68.22%", c: "win" },
+          { l: "Base Qwen3.5-4B", v: 67.11, f: "67.11%" },
+          { l: "gemini-decision-2", v: 65.56, f: "65.56%" },
+          { l: "jev-1.16.0", v: 63.11, f: "63.11%" },
         ],
       },
       {
-        titleEn: "Unseen Generalist + Safety (n=160)",
-        titleZh: "未见通用任务 + 内容安全（n=160）",
-        unit: "Accuracy ↑",
+        en: "Unseen Generalist + Safety (n=160)",
+        zh: "未见通用 + 内容安全（n=160）",
+        unit: "Acc ↑",
         max: 100,
         rows: [
-          { label: "gemini-decision-2", value: 96.25, fmt: "96.25%", cls: "alt" },
-          { label: "SiftJev-4B Q4_K_M", value: 95.63, fmt: "95.63%", cls: "win" },
-          { label: "jev-1.16.0", value: 95.0, fmt: "95.00%" },
-          { label: "Base Qwen3.5-4B", value: 91.25, fmt: "91.25%" },
+          { l: "gemini-decision-2", v: 96.25, f: "96.25%", c: "alt" },
+          { l: "SiftJev-4B Q4_K_M", v: 95.63, f: "95.63%", c: "win" },
+          { l: "jev-1.16.0", v: 95.0, f: "95.00%" },
+          { l: "Base Qwen3.5-4B", v: 91.25, f: "91.25%" },
         ],
       },
       {
-        titleEn: "Cross-Domain Triage V1 (n=280)",
-        titleZh: "跨业务域盲测 V1（n=280）",
-        unit: "Accuracy ↑",
+        en: "Cross-Domain Triage V1 (n=280)",
+        zh: "跨业务域盲测 V1（n=280）",
+        unit: "Acc ↑",
         max: 100,
         rows: [
-          { label: "gemini-decision-2", value: 93.21, fmt: "93.21%", cls: "alt" },
-          { label: "SiftJev-4B Q8_0", value: 92.86, fmt: "92.86%", cls: "win" },
-          { label: "SiftJev-4B Q4_K_M", value: 90.71, fmt: "90.71%", cls: "win" },
-          { label: "jev-1.16.0", value: 90.0, fmt: "90.00%" },
+          { l: "gemini-decision-2", v: 93.21, f: "93.21%", c: "alt" },
+          { l: "SiftJev-4B Q8_0", v: 92.86, f: "92.86%", c: "win" },
+          { l: "SiftJev-4B Q4_K_M", v: 90.71, f: "90.71%", c: "win" },
+          { l: "jev-1.16.0", v: 90.0, f: "90.00%" },
         ],
       },
       {
-        titleEn: "API Spend per 1M Decisions",
-        titleZh: "每百万次调用 API 成本",
+        en: "API Cost per 1M Decisions",
+        zh: "每百万次调用 API 成本",
         unit: "USD ↓",
         max: 40,
         rows: [
-          { label: "SiftJev-4B (local)", value: 0.3, fmt: "$0.00", cls: "win" },
-          { label: "sift-router (B)", value: 3.0, fmt: "$3.00", cls: "alt" },
-          { label: "jev-1.16.0", value: 22.67, fmt: "$22.67" },
-          { label: "gemini-decision-2", value: 28.98, fmt: "$28.98" },
+          { l: "SiftJev-4B local", v: 0.4, f: "$0.00", c: "win" },
+          { l: "sift-router (B)", v: 3.0, f: "$3.00", c: "alt" },
+          { l: "jev-1.16.0", v: 22.67, f: "$22.67" },
+          { l: "gemini-decision-2", v: 28.98, f: "$28.98" },
         ],
       },
     ],
   },
   compile: {
-    honestKey: "honest.compile",
+    gapKey: "gap.compile",
     charts: [
       {
-        titleEn: "ZH Social Covert-Ad Gate (40 seeds)",
-        titleZh: "中文社媒软广识别（40 条种子）",
-        unit: "Blind Acc ↑",
+        en: "ZH Social Covert-Ad (40 seeds)",
+        zh: "中文社媒软广识别（40 种子）",
+        unit: "Acc ↑",
         max: 100,
         rows: [
-          { label: "sift-compile (TS)", value: 81.0, fmt: "81.00%", cls: "win" },
-          { label: "sift-compile (sel.)", value: 85.37, fmt: "85.37%", cls: "alt" },
-          { label: "TF-IDF + LogReg", value: 69.0, fmt: "69.00%" },
-          { label: "Keyword regex", value: 68.0, fmt: "68.00%" },
+          { l: "sift-compile (sel.)", v: 85.37, f: "85.37%", c: "alt" },
+          { l: "sift-compile (TS)", v: 81.0, f: "81.00%", c: "win" },
+          { l: "TF-IDF + LogReg", v: 69.0, f: "69.00%" },
+          { l: "Keyword regex", v: 68.0, f: "68.00%" },
         ],
       },
       {
-        titleEn: "Phishing URL & SMS Gate (40 seeds)",
-        titleZh: "钓鱼链接与短信风控（40 条种子）",
-        unit: "Blind Acc ↑",
+        en: "Phishing URL & SMS (40 seeds)",
+        zh: "钓鱼链接与短信风控（40 种子）",
+        unit: "Acc ↑",
         max: 100,
         rows: [
-          { label: "sift-compile (sel.)", value: 86.32, fmt: "86.32%", cls: "alt" },
-          { label: "sift-compile (full)", value: 79.17, fmt: "79.17%", cls: "win" },
-          { label: "TF-IDF + LogReg", value: 78.33, fmt: "78.33%" },
-          { label: "Keyword regex", value: 67.5, fmt: "67.50%" },
+          { l: "sift-compile (sel.)", v: 86.32, f: "86.32%", c: "alt" },
+          { l: "sift-compile (full)", v: 79.17, f: "79.17%", c: "win" },
+          { l: "TF-IDF + LogReg", v: 78.33, f: "78.33%" },
+          { l: "Keyword regex", v: 67.5, f: "67.50%" },
         ],
       },
       {
-        titleEn: "Compiled Gzip Size & Latency",
-        titleZh: "产物体积与延迟",
-        unit: "0 deps, pure TS",
-        max: 8,
-        rows: [
-          { label: "Phishing (6.1 µs)", value: 6.44, fmt: "6.44 KB", cls: "win" },
-          { label: "ZH Promo (17 µs)", value: 7.17, fmt: "7.17 KB", cls: "win" },
-          { label: "Issue Triage (38 µs)", value: 7.55, fmt: "7.55 KB", cls: "alt" },
-        ],
-      },
-      {
-        titleEn: "Calibration Error — Phishing ECE",
-        titleZh: "校准误差 — 钓鱼风控 ECE",
-        unit: "ECE ↓ (lower better)",
+        en: "Calibration Error — Phishing ECE",
+        zh: "校准误差 — 钓鱼风控 ECE",
+        unit: "ECE ↓",
         max: 0.25,
         rows: [
-          { label: "sift-compile (full)", value: 0.048, fmt: "0.0480", cls: "win" },
-          { label: "Keyword regex", value: 0.0617, fmt: "0.0617" },
-          { label: "TF-IDF + LogReg", value: 0.2096, fmt: "0.2096" },
+          { l: "sift-compile (full)", v: 0.048, f: "0.0480", c: "win" },
+          { l: "Keyword regex", v: 0.0617, f: "0.0617" },
+          { l: "TF-IDF + LogReg", v: 0.2096, f: "0.2096" },
+        ],
+      },
+      {
+        en: "Gzipped TS Size (0 deps)",
+        zh: "压缩后体积（零依赖）",
+        unit: "KB ↓",
+        max: 8,
+        rows: [
+          { l: "Phishing (6 µs)", v: 6.44, f: "6.44 KB", c: "win" },
+          { l: "ZH Promo (17 µs)", v: 7.17, f: "7.17 KB", c: "win" },
+          { l: "Issue Triage (38 µs)", v: 7.55, f: "7.55 KB", c: "alt" },
         ],
       },
     ],
   },
 };
 
-const SIM_DATA = {
+const SIM = {
   suiteB: {
-    local: {
-      share: 100,
-      acc: "95.63%",
-      costPerM: 0,
-      geminiPerM: 28.98,
-      jevPerM: 22.67,
-      noteEn: "100% local on Vulkan ($0 API cost). 0/18 benign FPR and 18/18 hard-violation recall.",
-      noteZh: "100% 本地核显推理（$0 API 成本），良性误杀 0/18，高危召回 18/18。",
-    },
-    conformal: {
-      share: 91,
-      acc: "96.25%",
-      costPerM: 3.0,
-      geminiPerM: 28.98,
-      jevPerM: 22.67,
-      noteEn: "9.7× lower monthly API spend at identical 96.25% accuracy (0/18 benign FPR, 18/18 hard recall).",
-      noteZh: "与 gemini-decision-2 持平 96.25% 准确率，API 月账单直降 9.7×。",
-    },
+    local: { share: 100, acc: "95.63%", sift: 0, gem: 28.98, jev: 22.67, en: "100% local on Vulkan ($0 API cost). 0/18 benign FPR and 18/18 hard recall.", zh: "100% 本地核显推理（$0），良性误杀 0/18，高危召回 18/18。" },
+    conformal: { share: 91, acc: "96.25%", sift: 3.0, gem: 28.98, jev: 22.67, en: "9.7× cheaper than Gemini at identical 96.25% accuracy (0/18 benign FPR, 18/18 hard recall).", zh: "与 Gemini 持平 96.25% 准确率，API 月账单直降 9.7×。" },
   },
   suiteA: {
-    local: {
-      share: 100,
-      acc: "92.86%",
-      costPerM: 0,
-      geminiPerM: 30.82,
-      jevPerM: 23.69,
-      noteEn: "Using SiftJev-4B Q8_0 locally: ties Gemini on the 100-item chronological real slice (81.0%) at $0.",
-      noteZh: "使用本地 SiftJev-4B Q8_0：在 100 条真实时序子集上以 $0 追平 Gemini（81.0%）。",
-    },
-    conformal: {
-      share: 88,
-      acc: "93.57%",
-      costPerM: 3.69,
-      geminiPerM: 30.82,
-      jevPerM: 23.69,
-      noteEn: "8.4× lower API spend while beating both standalone Gemini (93.21%) and Jev (90.00%).",
-      noteZh: "API 成本降低 8.4×，同时准确率反超 Gemini（93.21%）与 Jev（90.00%）。",
-    },
+    local: { share: 100, acc: "92.86%", sift: 0, gem: 30.82, jev: 23.69, en: "SiftJev-4B Q8_0 locally ties Gemini on the 100-item chronological real slice (81.0%) at $0.", zh: "本地 Q8_0 在 100 条真实时序子集上以 $0 追平 Gemini（81.0%）。" },
+    conformal: { share: 88, acc: "93.57%", sift: 3.69, gem: 30.82, jev: 23.69, en: "8.4× cheaper than Gemini while beating both standalone Gemini (93.21%) and Jev (90.00%).", zh: "API 成本直降 8.4×，同时反超 Gemini（93.21%）与 Jev（90.00%）。" },
   },
   suiteC: {
-    local: {
-      share: 100,
-      acc: "68.22%",
-      costPerM: 0,
-      geminiPerM: 36.72,
-      jevPerM: 26.62,
-      noteEn: "Ranks #1 standalone at $0/call — promo/safety guard slice hits 92.00% (+9.33 pp over both cloud APIs).",
-      noteZh: "单模型 $0 成本排全场第一，软广/安全子任务达 92.00%（领先双云端 +9.33 pp）。",
-    },
-    conformal: {
-      share: 54,
-      acc: "72.00%",
-      costPerM: 19.47,
-      geminiPerM: 36.72,
-      jevPerM: 26.62,
-      noteEn: "1.9× cheaper than Gemini while pushing real social blind accuracy to 72.00% (+6.44 pp vs Gemini).",
-      noteZh: "比 Gemini 省近一半成本，同时把真实社媒准确率拉高到 72.00%（+6.44 pp）。",
-    },
+    local: { share: 100, acc: "68.22%", sift: 0, gem: 36.72, jev: 26.62, en: "#1 standalone at $0/call — promo/safety guard hits 92.00% (+9.33 pp over both cloud APIs).", zh: "单模型 $0 成本排第一，软广安全子任务达 92.00%（领先双云端 +9.33 pp）。" },
+    conformal: { share: 54, acc: "72.00%", sift: 19.47, gem: 36.72, jev: 26.62, en: "1.9× cheaper than Gemini while pushing real social blind accuracy to 72.00% (+6.44 pp).", zh: "比 Gemini 省近一半成本，真实社媒准确率拉高到 72.00%（+6.44 pp）。" },
   },
 };
 
-const VOLUMES = [0.1, 1, 5, 20, 50];
-const VOLUME_LABELS = ["100K / mo", "1M / mo", "5M / mo", "20M / mo", "50M / mo"];
+const VOLS = [0.1, 1, 5, 20, 50];
+const VOL_LBLS = ["100K / mo", "1M / mo", "5M / mo", "20M / mo", "50M / mo"];
 
-const CODE_SNIPPETS = {
+const CODE = {
   siftdom: {
     file: "extract.ts",
-    code: `import { extractSync } from "./packages/siftdom/src/index.ts";
-
-const result = extractSync(html, {
-  url: "https://example.com/2026/12/launch",
-  formats: ["text", "markdown"],
-});
-
-console.log({
-  isArticle: result.isArticle,     // true (92.2% trap rejection)
-  title: result.title,
-  publishedAt: result.publishedAt, // ISO date
-  markdown: result.markdown,       // ~5.3 ms p50, 0 deps
-});`,
+    raw: `import { extractSync } from "./packages/siftdom/src/index.ts";\n\nconst result = extractSync(html, {\n  url: "https://example.com/2026/12/launch",\n  formats: ["text", "markdown"],\n});\n\nconsole.log({\n  isArticle: result.isArticle,     // true (92.2% trap rejection)\n  title: result.title,\n  publishedAt: result.publishedAt, // ISO date\n  markdown: result.markdown,       // ~5.3 ms p50, 0 deps\n});`,
+    html: `<span class="tok-kw">import</span> { extractSync } <span class="tok-kw">from</span> <span class="tok-str">"./packages/siftdom/src/index.ts"</span>;\n\n<span class="tok-kw">const</span> result = <span class="tok-fn">extractSync</span>(html, {\n  url: <span class="tok-str">"https://example.com/2026/12/launch"</span>,\n  formats: [<span class="tok-str">"text"</span>, <span class="tok-str">"markdown"</span>],\n});\n\nconsole.<span class="tok-fn">log</span>({\n  isArticle: result.isArticle,     <span class="tok-cm">// true (92.2% trap rejection)</span>\n  title: result.title,\n  publishedAt: result.publishedAt, <span class="tok-cm">// ISO date</span>\n  markdown: result.markdown,       <span class="tok-cm">// ~5.3 ms p50, 0 deps</span>\n});`,
   },
   router: {
     file: "route.ts",
-    code: `import { CascadeRouter, choice, noul } from "./packages/sift-router/src/index.ts";
-
-const router = new CascadeRouter({
-  tier2: { baseUrl: process.env.SIFT_URL ?? "http://127.0.0.1:8088" },
-  safetyGate: { enabled: true },
-  tier3: {
-    provider: "gemini-relay",
-    budget: { caller: "my-app", dailyCapUsd: 0.2 }, // omit key for $0 air-gap
-  },
-});
-
-const out = await router.decide("Invoice #8821 was double-paid.", {
-  team: choice("Owning team", {
-    billing: "Invoices, refunds, subscription issues",
-    engineering: "Bugs, outages, SDK errors",
-  }),
-  urgent: noul("Money discrepancy or production downtime?"),
-});`,
+    raw: `import { CascadeRouter, choice, noul } from "./packages/sift-router/src/index.ts";\n\nconst router = new CascadeRouter({\n  tier2: { baseUrl: process.env.SIFT_URL ?? "http://127.0.0.1:8088" },\n  safetyGate: { enabled: true },\n  tier3: {\n    provider: "gemini-relay",\n    budget: { caller: "my-app", dailyCapUsd: 0.2 }, // omit key for $0 air-gap\n  },\n});\n\nconst out = await router.decide("Invoice #8821 was double-paid.", {\n  team: choice("Owning team", { billing: "Invoices/refunds", engineering: "Bugs/outages" }),\n  urgent: noul("Money discrepancy or production downtime?"),\n});`,
+    html: `<span class="tok-kw">import</span> { CascadeRouter, choice, noul } <span class="tok-kw">from</span> <span class="tok-str">"./packages/sift-router/src/index.ts"</span>;\n\n<span class="tok-kw">const</span> router = <span class="tok-kw">new</span> <span class="tok-fn">CascadeRouter</span>({\n  tier2: { baseUrl: process.env.SIFT_URL ?? <span class="tok-str">"http://127.0.0.1:8088"</span> },\n  safetyGate: { enabled: <span class="tok-kw">true</span> },\n  tier3: {\n    provider: <span class="tok-str">"gemini-relay"</span>,\n    budget: { caller: <span class="tok-str">"my-app"</span>, dailyCapUsd: 0.2 }, <span class="tok-cm">// omit key for $0 air-gap</span>\n  },\n});\n\n<span class="tok-kw">const</span> out = <span class="tok-kw">await</span> router.<span class="tok-fn">decide</span>(<span class="tok-str">"Invoice #8821 was double-paid."</span>, {\n  team: <span class="tok-fn">choice</span>(<span class="tok-str">"Owning team"</span>, { billing: <span class="tok-str">"Invoices/refunds"</span>, engineering: <span class="tok-str">"Bugs/outages"</span> }),\n  urgent: <span class="tok-fn">noul</span>(<span class="tok-str">"Money discrepancy or production downtime?"</span>),\n});`,
   },
   serve: {
     file: "terminal",
-    code: `# Download quantized weights from Hugging Face (2.55 GiB)
-hf download hellokaton/SiftJev-4B-GGUF SiftJev-4B-Q4_K_M.gguf --local-dir ./models
-
-# Serve locally with llama.cpp (Vulkan / Metal / CUDA, or -ngl 0 for CPU)
-MODEL_PATH=./models/SiftJev-4B-Q4_K_M.gguf \\
-  ./packages/sift-serve/scripts/start.sh
-
-# Health check
-curl http://127.0.0.1:8088/health`,
+    raw: `hf download hellokaton/SiftJev-4B-GGUF SiftJev-4B-Q4_K_M.gguf --local-dir ./models\nMODEL_PATH=./models/SiftJev-4B-Q4_K_M.gguf ./packages/sift-serve/scripts/start.sh\ncurl http://127.0.0.1:8088/health`,
+    html: `<span class="tok-cm"># Download quantized weights from Hugging Face (2.55 GiB)</span>\n<span class="tok-fn">hf</span> download hellokaton/SiftJev-4B-GGUF SiftJev-4B-Q4_K_M.gguf --local-dir ./models\n\n<span class="tok-cm"># Serve locally with llama.cpp (Vulkan / Metal / CUDA, or -ngl 0 for CPU)</span>\nMODEL_PATH=./models/SiftJev-4B-Q4_K_M.gguf ./packages/sift-serve/scripts/start.sh\n\n<span class="tok-cm"># Health check</span>\n<span class="tok-fn">curl</span> http://127.0.0.1:8088/health`,
   },
   compile: {
     file: "terminal",
-    code: `# Compile 1-sentence spec + 40 labeled seeds into a <10 KB zero-dep TS file
-python3 packages/sift-compile/bin/sift-compile \\
-  --spec "Detect promotional ads or private-traffic bait in Chinese social posts." \\
-  --seeds ./seeds.jsonl \\
-  --val ./val.jsonl \\
-  --out ./compiled/promo-gate.ts`,
+    raw: `python3 packages/sift-compile/bin/sift-compile \\\n  --spec "Detect promotional ads in Chinese social posts." \\\n  --seeds ./seeds.jsonl --val ./val.jsonl --out ./compiled/promo-gate.ts`,
+    html: `<span class="tok-cm"># Compile 1-sentence spec + 40 seeds into a &lt;10 KB zero-dep TS file</span>\n<span class="tok-fn">python3</span> packages/sift-compile/bin/sift-compile \\\n  --spec <span class="tok-str">"Detect promotional ads in Chinese social posts."</span> \\\n  --seeds ./seeds.jsonl \\\n  --val ./val.jsonl \\\n  --out ./compiled/promo-gate.ts`,
   },
 };
 
 const I18N = {
   en: {
-    "nav.benchmarks": "Benchmarks",
-    "nav.simulator": "Cascade",
-    "nav.packages": "Packages",
-    "nav.quickstart": "Quickstart",
+    "nav.race": "Speed",
+    "nav.system": "Architecture",
+    "nav.bench": "Benchmarks",
+    "nav.code": "Code",
+    "hero.badge": "v0.1.0 · CI passing · 11/11 blind audits verified",
     "hero.title": "Treat LLMs as compilers,<br/>not runtimes.",
-    "hero.subtitle":
-      "Compile a one-sentence spec and forty examples into a sub-10 KB, zero-dependency TypeScript model — then route only ambiguous semantic judgments to a calibrated local 4B checkpoint and budget-capped fallback.",
-    "hero.ctaGithub": "Explore on GitHub",
-    "hero.ctaHf": "Download SiftJev-4B",
-    "hero.proof":
-      "Apache-2.0 · Zero npm dependencies · 11/11 tracks independently verified · 74/74 fresh OOS checks passed · Total lab spend ~$3.88",
-    "hero.diagramCap":
-      "Frontier models run offline to synthesize features and edge cases. At runtime, only calibrated uncertainty leaves your machine.",
+    "hero.sub": "Turn a one-sentence spec and 40 labeled examples into a sub-10 KB, zero-dependency TypeScript classifier — and route only calibrated uncertainty to a local 4B model or budget-capped fallback.",
+    "hero.ctaPrimary": "Star on GitHub",
+    "hero.ctaSecondary": "SiftJev-4B Weights",
     copy: "Copy",
     copied: "Copied",
-    "bench.title": "Locked Blind Benchmarks",
-    "bench.desc":
-      "Every suite was SHA-256 locked before feature engineering or training. Zero domain, author, or ID overlap. Losses are printed beside wins.",
-    "honest.label": "Known gaps (never hidden):",
-    "honest.siftdom":
-      "WCXB English body F1 is 0.8961 vs Defuddle (0.9252) and webxtract 0.0.7 (0.9202); WCXB title F1 is 0.9425 vs webxtract (0.9565); Defuddle's own unit-test fixtures score 0.8571 (-4.79 pp vs an earlier prototype).",
-    "honest.siftjev":
-      "Text-only (no vision projector). Standalone Q4_K_M scores 74.0% on the 100-item chronological V1 slice vs Gemini (81.0%), while Q8_0 ties at 81.0%. Viral engagement prediction from raw text alone caps around 30% for all models.",
-    "honest.compile":
-      "On 3-class unseen-repo GitHub issue triage with only 15 seeds per class, sift-compile trails keyword regex by -1.66 pp (49.17% vs 50.83%) — and Split Conformal truthfully abstains 100% to Tier 2 instead of guessing.",
-    "sim.title": "Interactive Cascade Simulator",
-    "sim.desc":
-      "Preview audited Split Conformal operating points from our blind evaluations. Slide monthly call volume to compare cost against commercial decision APIs.",
-    "sim.suiteLabel": "Evaluation Suite",
-    "sim.suiteB": "Generalist + Safety",
-    "sim.suiteA": "Cross-Domain Triage",
-    "sim.suiteC": "Real ZH Social",
-    "sim.modeLabel": "Routing Mode",
-    "sim.modeLocal": "Local only ($0)",
-    "sim.modeConformal": "Mondrian Conformal",
-    "sim.volumeLabel": "Monthly decisions",
-    "sim.splitLabel": "Traffic split (audited operating point)",
-    "sim.accLabel": "Blind Accuracy",
-    "sim.costLabel": "Monthly Cost (siftkit)",
-    "pkg.title": "Four Focused Packages",
-    "pkg.desc":
-      "Zero runtime bloat. Ship a single 6 KB classifier or run the full local calibrated gateway.",
-    "pkg.compile":
-      "Pass a one-sentence spec and 30–50 labeled seeds. Synthesizes pure-TS feature functions and boundary counterfactuals inside a hermetic node:vm sandbox, fits Split Conformal abstention, and emits a zero-dependency classifier running in 6–74 µs.",
-    "pkg.siftdom":
-      "Bilingual (ZH/EN) HTML article, Markdown, title, publish date, and isArticle extractor. Two-stage stacked GBDTs plus 1D Viterbi DP beat webxtract 0.0.7 and Defuddle on WebMainBench zero-shot (0.9011) and reject 92.2% of non-article traps.",
-    "pkg.router":
-      "Three-tier cascade SDK with noul / choice / score builders, LAC and Mondrian Split Conformal gating, Qwen3Guard safety integration, and a UTC+8 daily USD budget circuit breaker. Drop credentials to stay 100% air-gapped.",
-    "pkg.serve":
-      "Dual-model local HTTP gateway (/v1/decisions, /v1/moderation) wrapping SiftJev-4B (single-prefill logits, zero output tokens) and Qwen3Guard-Gen-0.6B across Vulkan, Metal, CUDA, or CPU. Includes a MemoryMax=8G systemd unit.",
-    "pkg.source": "Source →",
-    "pkg.weights": "Weights on HF →",
-    "qs.title": "Quickstart",
-    "qs.desc": "Runs out of the box on Node 22.6+ or Node 24+ with zero installs.",
-    "pledge.title": "Anti-Cheat Pledge",
-    "pledge.1": "Blind suites are SHA-256 locked read-only before model or feature code is written.",
-    "pledge.2": "Zero registrable-domain, author, repo, or ID overlap across train, val, and blind eval.",
+    "strip.1": "Compiled pure-TS models, zero deps",
+    "strip.2": "Warm CPU inference, no GPU required",
+    "strip.3": "Cheaper via Conformal routing (Suite B)",
+    "strip.4": "Total training + benchmark lab spend",
+    "race.title": "Feel the latency gap.",
+    "race.sub": "Same HTML corpus, same CPU, warm Markdown extraction. Hit run to replay real measured p50 latencies at 16× slow motion.",
+    "race.btn": "Run latency race",
+    "race.note": "Warm CPU p50 on locked 442-page blind benchmark (idle siftdom drops to 2.72 ms). 14.3× faster than Defuddle, 22.9% faster than webxtract.",
+    "bento.title": "Four sharp tools. Zero runtime bloat.",
+    "bento.sub": "Use a single 6 KB TypeScript file in a Worker, or run the full calibrated local System-1 stack.",
+    "bento.router": "Split Conformal escalation with UTC+8 daily USD circuit breaker.",
+    "sim.B": "Safety + Unseen",
+    "sim.A": "Triage V1",
+    "sim.C": "ZH Social",
+    "sim.local": "Local $0",
+    "sim.vol": "Monthly calls",
+    "bento.compile": "One-sentence spec + 40 seeds → <10 KB pure TS.",
+    "bento.compileNote": "Hermetic node:vm sandbox, SHA-256 locked holdouts, zero hand-written task features. When 15 seeds/class aren't enough, Split Conformal honestly refuses to guess.",
+    "bento.siftdom": "ZH/EN HTML extraction + trap rejection.",
+    "bento.siftdomNote": "Two-stage stacked quantized GBDTs + 1D Viterbi DP in 65.67 KB gzipped with zero npm dependencies. Runs in Node, Bun, browsers, and Cloudflare Workers.",
+    "bento.serve": "Local single-prefill System-1 gateway on llama.cpp (0 output tokens).",
+    "bento.q4": "68.22% Real Social (#1) · 95.63% Safety+Unseen · ~595 ms",
+    "bento.q8": "92.86% V1 Cross-domain · 81.0% Real Chrono (ties Gemini)",
+    "bento.serveNote": "Runs on Vulkan iGPU, Apple Silicon Metal, CUDA, or AVX-512 CPU. Pairs optionally with Qwen3Guard-Gen-0.6B behind /v1/decisions & /v1/moderation.",
+    "bench.title": "Locked blind benchmarks.",
+    "bench.sub": "SHA-256 locked before coding. Zero domain/author/ID overlap. Losses published next to wins.",
+    "gap.lbl": "Honest gaps:",
+    "gap.siftdom": "WCXB English body F1 is 0.8961 vs Defuddle (0.9252) and webxtract 0.0.7 (0.9202); WCXB title F1 is 0.9425 vs webxtract (0.9565); Defuddle's own unit tests score 0.8571 (-4.79 pp vs an earlier prototype).",
+    "gap.siftjev": "Text-only (no vision projector). Standalone Q4_K_M scores 74.0% on the 100-item chronological V1 slice vs Gemini (81.0%), while Q8_0 ties at 81.0%. Viral engagement prediction from raw text alone caps around 30% for all models.",
+    "gap.compile": "On 3-class unseen-repo GitHub issue triage with only 15 seeds/class, sift-compile trails keyword regex by -1.66 pp (49.17% vs 50.83%) — and Split Conformal truthfully abstains 100% to Tier 2 instead of guessing.",
+    "code.title": "Drop it in. Zero installs.",
+    "code.sub": "Runs directly on Node 22.6+ or Node 24+.",
+    "pledge.title": "Anti-cheat pledge",
+    "pledge.1": "Blind suites are SHA-256 locked read-only before model or feature code exists.",
+    "pledge.2": "Zero registrable-domain, author, repo, or ID overlap across train, val, and test.",
     "pledge.3": "Zero hardcoded site selectors or benchmark-fixture special cases.",
-    "pledge.4": "Zero same-source teacher grading — losses ship in the same table as wins.",
+    "pledge.4": "Zero same-source teacher grading — regressions ship beside wins.",
     "ack.title": "Acknowledgements",
-    "footer.bench": "Full Benchmarks",
-    "footer.card": "Model Card",
   },
   zh: {
-    "nav.benchmarks": "基准测试",
-    "nav.simulator": "级联模拟",
-    "nav.packages": "核心组件",
-    "nav.quickstart": "快速上手",
+    "nav.race": "速度实测",
+    "nav.system": "架构",
+    "nav.bench": "基准榜单",
+    "nav.code": "上手代码",
+    "hero.badge": "v0.1.0 · CI 全绿 · 11/11 盲测审计通过",
     "hero.title": "把大模型当编译器，<br/>而不是运行时。",
-    "hero.subtitle":
-      "用一句话规则和 40 条样本，自动编译出不到 10 KB、零依赖的纯 TypeScript 微模型；只有真正拿不准的开放语义题，才交给校准后的本地 4B 模型和带预算熔断的云端兜底。",
-    "hero.ctaGithub": "前往 GitHub",
-    "hero.ctaHf": "下载 SiftJev-4B",
-    "hero.proof":
-      "Apache-2.0 · 零 npm 依赖 · 11/11 模块独立验收 PASS · 74/74 全新 OOS 测试通过 · 全程总成本约 $3.88",
-    "hero.diagramCap":
-      "强模型只离线跑一次用来写特征和造边界反例；线上运行时，只有校准后仍不确定的灰区样本才会离开本机。",
+    "hero.sub": "一句话规则 + 40 条样本，自动编译出不到 10 KB、零依赖的纯 TypeScript 分类器；只有校准后仍拿不准的开放语义题，才交给本地 4B 模型或带预算熔断的云端兜底。",
+    "hero.ctaPrimary": "GitHub 标星",
+    "hero.ctaSecondary": "下载 SiftJev-4B",
     copy: "复制",
     copied: "已复制",
-    "bench.title": "锁死盲测基准",
-    "bench.desc":
-      "全部盲测集在特征工程和训练开始前 SHA-256 只读锁死，域名、作者与 ID 零重叠，短板与胜绩同表公开。",
-    "honest.label": "如实披露的短板：",
-    "honest.siftdom":
-      "WCXB 英文正文 F1 为 0.8961（低于 Defuddle 0.9252 和 webxtract 0.0.7 的 0.9202）；WCXB 标题 F1 为 0.9425（低于 webxtract 0.9565）；Defuddle 自家单测集为 0.8571（较早期原型 -4.79 pp）。",
-    "honest.siftjev":
-      "当前版本纯文本（不含视觉投影头）；100 条 V1 真实时序子集上 Q4_K_M 为 74.0%（Gemini 81.0%），Q8_0 以 81.0% 追平；纯文本预测社媒爆款热度对所有模型都在 30% 左右封顶。",
-    "honest.compile":
-      "三分类未见仓库 GitHub Issue 分流（每类仅 15 条种子）为 49.17%，略低于关键词正则 50.83%（-1.66 pp）——Split Conformal 如实 100% 触发拒识并转交二层，绝不瞎蒙。",
-    "sim.title": "交互式级联模拟器",
-    "sim.desc":
-      "直接基于真实盲测验收的 Split Conformal 工作点，拖动月调用量直观对比商用决策 API 账单。",
-    "sim.suiteLabel": "评测套件",
-    "sim.suiteB": "未见通用 + 安全",
-    "sim.suiteA": "跨业务域分诊",
-    "sim.suiteC": "真实中文社媒",
-    "sim.modeLabel": "路由模式",
-    "sim.modeLocal": "纯本地（$0）",
-    "sim.modeConformal": "Mondrian Conformal",
-    "sim.volumeLabel": "每月决策调用量",
-    "sim.splitLabel": "流量分配（已验收工作点）",
-    "sim.accLabel": "盲测准确率",
-    "sim.costLabel": "siftkit 月成本",
-    "pkg.title": "四个极简核心包",
-    "pkg.desc": "零运行时臃肿。既可只引一个 6 KB 分类器，也可起完整的本地校准网关。",
-    "pkg.compile":
-      "传入一句话规则和 30–50 条种子样本，在 node:vm 安全沙箱里自动生成纯 TS 特征和边界反例，拟合 Split Conformal 拒识阈值，输出 6–74 µs 运行的零依赖分类器。",
-    "pkg.siftdom":
-      "中英双语网页正文、Markdown、标题、发布日期与正文页判别提取器。两阶段堆叠 GBDT + 一维维特比平滑在 WebMainBench 零样本拿 0.9011 第一，非文章陷阱拦截率 92.2%。",
-    "pkg.router":
-      "三级级联 SDK，内置 noul / choice / score 构造器、LAC 与 Mondrian Split Conformal 门控、Qwen3Guard 安全接入及 UTC+8 日预算熔断。不配密钥即可 100% 离线运行。",
-    "pkg.serve":
-      "双模型本地 HTTP 网关（/v1/decisions、/v1/moderation），封装 SiftJev-4B（单次 prefill 零输出 token）与 Qwen3Guard-Gen-0.6B，支持 Vulkan / Metal / CUDA / CPU 与 systemd 限内存常驻。",
-    "pkg.source": "查看源码 →",
-    "pkg.weights": "HF 下载权重 →",
-    "qs.title": "快速上手",
-    "qs.desc": "Node 22.6+ / Node 24+ 开箱即跑，无需 npm install。",
+    "strip.1": "编译产物纯 TS，零外部依赖",
+    "strip.2": "纯 CPU 毫秒级推理，免显卡",
+    "strip.3": "Conformal 级联省下 API 成本（Suite B）",
+    "strip.4": "全部训练与盲测实验总花费",
+    "race.title": "亲眼感受延迟代差。",
+    "race.sub": "同一批 HTML 网页、同一颗 CPU、热态 Markdown 提取。点击开跑，按 16× 慢动作回放真实 p50 耗时。",
+    "race.btn": "开始延迟竞速",
+    "race.note": "基于 442 页锁死盲测热态 CPU p50（siftdom 空载低至 2.72 ms）。比 Defuddle 快 14.3×，比 webxtract 快 22.9%。",
+    "bento.title": "四个锋利组件，零运行时冗余。",
+    "bento.sub": "既可以只把 6 KB 文件扔进 Worker，也可以起整套本地校准 System-1 网关。",
+    "bento.router": "Split Conformal 灰区升级，内置 UTC+8 日预算熔断。",
+    "sim.B": "安全 + 未见",
+    "sim.A": "V1 跨业务",
+    "sim.C": "中文社媒",
+    "sim.local": "纯本地 $0",
+    "sim.vol": "月调用量",
+    "bento.compile": "一句话规则 + 40 种子 → <10 KB 纯 TS。",
+    "bento.compileNote": "node:vm 沙箱 + SHA-256 锁盲测 + 零手写特征。当每类 15 条种子确实不够学时，Conformal 如实拒识交给二层，绝不瞎猜。",
+    "bento.siftdom": "中英网页提取 + 非文章陷阱拦截。",
+    "bento.siftdomNote": "两阶段堆叠量化 GBDT + 一维维特比 DP，压缩后 65.67 KB 零依赖，直跑 Node / Bun / 浏览器 / CF Worker。",
+    "bento.serve": "基于 llama.cpp 的本地单次 prefill 决策网关（0 输出 token）。",
+    "bento.q4": "中文社媒 68.22%（第一）· 安全+未见 95.63% · ~595 ms",
+    "bento.q8": "V1 跨业务 92.86% · 真实时序 81.0%（追平 Gemini）",
+    "bento.serveNote": "支持 Vulkan 核显 / Apple Silicon Metal / CUDA / AVX-512 CPU，可挂 Qwen3Guard-Gen-0.6B 提供合规审核。",
+    "bench.title": "锁死盲测基准。",
+    "bench.sub": "写代码前 SHA-256 只读锁定，域名/作者/ID 零重叠，短板与胜绩同表公开。",
+    "gap.lbl": "如实短板：",
+    "gap.siftdom": "WCXB 英文正文 F1 为 0.8961（低于 Defuddle 0.9252 和 webxtract 0.9202）；WCXB 标题 F1 为 0.9425；Defuddle 自家单测集 0.8571（较早期原型 -4.79 pp）。",
+    "gap.siftjev": "纯文本（无视觉塔）。100 条 V1 时序子集 Q4_K_M 为 74.0%（Gemini 81.0%），Q8_0 以 81.0% 追平；纯文本预测爆款热度对所有模型都卡在 ~30%。",
+    "gap.compile": "三分类未见仓库 Issue 分流（每类 15 种子）49.17%，略输正则 50.83%（-1.66 pp）——Split Conformal 100% 诚实拒识转交二层。",
+    "code.title": "拿来就跑，零依赖安装。",
+    "code.sub": "Node 22.6+ / Node 24+ 直接运行。",
     "pledge.title": "反作弊承诺",
-    "pledge.1": "所有盲测集在写特征和训练代码前完成 SHA-256 只读锁定。",
-    "pledge.2": "训练、验证、盲测之间域名、作者、仓库与 ID 严格零重叠。",
+    "pledge.1": "所有盲测集在写特征与训练前完成 SHA-256 只读锁定。",
+    "pledge.2": "训练、验证、盲测之间域名、作者、仓库与 ID 零重叠。",
     "pledge.3": "严禁硬编码站点选择器或针对测试样例打补丁。",
-    "pledge.4": "严禁同源教师自评自夸，短板与回退同表如实公开。",
+    "pledge.4": "严禁同源教师自评，回退与短板同表公开。",
     "ack.title": "致谢",
-    "footer.bench": "完整基准报告",
-    "footer.card": "模型卡",
   },
 };
 
 let lang = "en";
-let benchTab = "siftdom";
+let stageKey = "compile";
+let benchKey = "siftdom";
 let simSuite = "suiteB";
 let simMode = "conformal";
-let codeTab = "siftdom";
+let codeKey = "siftdom";
+let raceTimers = [];
 
 function fmtUsd(v) {
   if (v === 0) return "$0.00";
@@ -426,123 +358,186 @@ function fmtUsd(v) {
   return "$" + v.toFixed(2);
 }
 
-function renderBench() {
-  const data = BENCH_DATA[benchTab];
-  const panel = document.getElementById("bench-panel");
-  const honest = document.getElementById("honest-copy");
-  honest.textContent = I18N[lang][data.honestKey];
+function renderStage() {
+  const s = STAGE_SCENES[stageKey];
+  document.getElementById("stage-stat-left").textContent = s.left;
+  document.getElementById("stage-stat-right").textContent = s.right;
+  const body = document.getElementById("stage-body");
+  body.innerHTML = "";
+  s.lines.forEach((ln, i) => {
+    const div = document.createElement("div");
+    div.className = "stage-line";
+    div.style.animationDelay = `${i * 75}ms`;
+    div.innerHTML = ln.html;
+    body.appendChild(div);
+  });
+}
 
-  panel.innerHTML = `<div class="bench-grid">${data.charts
-    .map((chart) => {
-      const title = lang === "zh" ? chart.titleZh : chart.titleEn;
-      const rows = chart.rows
+function renderBench() {
+  const d = BENCH[benchKey];
+  document.getElementById("gap-text").textContent = I18N[lang][d.gapKey];
+  document.getElementById("bench-box").innerHTML = `<div class="bench-grid">${d.charts
+    .map((ch) => {
+      const title = lang === "zh" ? ch.zh : ch.en;
+      const rows = ch.rows
         .map((r) => {
-          const pct = Math.max(3, Math.min(100, (r.value / chart.max) * 100));
-          const c = r.cls ? ` ${r.cls}` : "";
-          return `<div class="bar-row">
-            <span class="bar-label${c}">${r.label}</span>
-            <div class="bar-track"><div class="bar-fill${c}" style="width:${pct}%"></div></div>
-            <span class="bar-val${c}">${r.fmt}</span>
+          const pct = Math.max(3, Math.min(100, (r.v / ch.max) * 100));
+          const c = r.c ? ` ${r.c}` : "";
+          return `<div class="b-row">
+            <span class="b-lbl${c}">${r.l}</span>
+            <div class="b-track"><div class="b-fill${c}" style="width:${pct}%"></div></div>
+            <span class="b-val${c}">${r.f}</span>
           </div>`;
         })
         .join("");
-      return `<div class="bench-metric"><h3>${title}<span>${chart.unit}</span></h3>${rows}</div>`;
+      return `<div class="bench-item"><h3>${title}<span>${ch.unit}</span></h3>${rows}</div>`;
     })
     .join("")}</div>`;
 }
 
 function renderSim() {
-  const volIdx = Number(document.getElementById("volume-range").value);
-  const m = VOLUMES[volIdx];
-  const d = SIM_DATA[simSuite][simMode];
-  document.getElementById("volume-out").textContent = VOLUME_LABELS[volIdx];
-  document.getElementById("meter-local").style.width = `${d.share}%`;
-  document.getElementById("meter-cloud").style.width = `${100 - d.share}%`;
-  document.getElementById("sim-split-text").textContent =
-    lang === "zh"
-      ? `${d.share}% 本地 · ${100 - d.share}% 云端`
-      : `${d.share}% local · ${100 - d.share}% cloud`;
-  document.getElementById("sim-acc").textContent = d.acc;
-  document.getElementById("sim-cost").textContent = fmtUsd(d.costPerM * m);
-  document.getElementById("sim-gemini").textContent = fmtUsd(d.geminiPerM * m);
-  document.getElementById("sim-jev").textContent = fmtUsd(d.jevPerM * m);
-  document.getElementById("sim-note").textContent = lang === "zh" ? d.noteZh : d.noteEn;
+  const idx = Number(document.getElementById("vol-slider").value);
+  const m = VOLS[idx];
+  const d = SIM[simSuite][simMode];
+  document.getElementById("vol-out").textContent = VOL_LBLS[idx];
+  document.getElementById("split-local").style.width = `${d.share}%`;
+  document.getElementById("split-cloud").style.width = `${100 - d.share}%`;
+  document.getElementById("sim-split-lbl").textContent =
+    lang === "zh" ? `${d.share}% 本地 ($0) · ${100 - d.share}% 云端` : `${d.share}% local ($0) · ${100 - d.share}% cloud`;
+  document.getElementById("sim-acc").textContent = `${d.acc} acc`;
+  document.getElementById("cost-sift").textContent = fmtUsd(d.sift * m);
+  document.getElementById("cost-gem").textContent = fmtUsd(d.gem * m);
+  document.getElementById("cost-jev").textContent = fmtUsd(d.jev * m);
+  document.getElementById("sim-caption").textContent = lang === "zh" ? d.zh : d.en;
 }
 
 function renderCode() {
-  const item = CODE_SNIPPETS[codeTab];
-  document.getElementById("code-filename").textContent = item.file;
-  document.getElementById("code-content").textContent = item.code;
+  const c = CODE[codeKey];
+  document.getElementById("code-file").textContent = c.file;
+  document.getElementById("code-view").innerHTML = c.html;
+  document.getElementById("code-raw").value = c.raw;
+}
+
+function runRace() {
+  raceTimers.forEach(clearTimeout);
+  raceTimers = [];
+  const scale = 22; // 16x-22x human-readable slow motion
+  const entries = [
+    { id: "siftdom", ms: 5.32, w: 7.0 },
+    { id: "webxtract", ms: 6.9, w: 9.1 },
+    { id: "defuddle", ms: 75.91, w: 100 },
+  ];
+  const status = document.getElementById("race-status");
+  status.textContent = lang === "zh" ? "竞速中..." : "racing...";
+
+  entries.forEach((e) => {
+    const bar = document.getElementById(`race-${e.id}`);
+    const tm = document.getElementById(`race-t-${e.id}`);
+    bar.style.transition = "none";
+    bar.style.width = "0%";
+    tm.textContent = "0.00 ms";
+  });
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      entries.forEach((e) => {
+        const bar = document.getElementById(`race-${e.id}`);
+        const tm = document.getElementById(`race-t-${e.id}`);
+        const dur = Math.round(e.ms * scale);
+        bar.style.transition = `width ${dur}ms linear`;
+        bar.style.width = `${e.w}%`;
+        raceTimers.push(
+          setTimeout(() => {
+            tm.textContent = `${e.ms.toFixed(2)} ms${e.id === "siftdom" ? " ✓" : ""}`;
+            if (e.id === "defuddle") {
+              status.textContent = lang === "zh" ? "siftdom 领先 14.3× 完成" : "siftdom finished 14.3× faster";
+            }
+          }, dur),
+        );
+      });
+    });
+  });
 }
 
 function applyLang() {
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  document.getElementById("lang-toggle").textContent = lang === "zh" ? "EN" : "中文";
+  document.getElementById("lang-btn").textContent = lang === "zh" ? "EN" : "中文";
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (I18N[lang][key]) el.textContent = I18N[lang][key];
+    const k = el.getAttribute("data-i18n");
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
   });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-html");
-    if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+    const k = el.getAttribute("data-i18n-html");
+    if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
   });
   renderBench();
   renderSim();
 }
 
-document.getElementById("lang-toggle").addEventListener("click", () => {
+// Spotlight mouse tracking on glow cards
+document.querySelectorAll(".glow-card").forEach((card) => {
+  card.addEventListener("pointermove", (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+});
+
+document.getElementById("lang-btn").addEventListener("click", () => {
   lang = lang === "en" ? "zh" : "en";
   applyLang();
 });
 
-document.querySelectorAll("[data-bench-tab]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    benchTab = btn.getAttribute("data-bench-tab");
-    document.querySelectorAll("[data-bench-tab]").forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", String(on));
-    });
+document.querySelectorAll("[data-stage]").forEach((b) => {
+  b.addEventListener("click", () => {
+    stageKey = b.getAttribute("data-stage");
+    document.querySelectorAll("[data-stage]").forEach((x) => x.classList.toggle("active", x === b));
+    renderStage();
+  });
+});
+document.getElementById("stage-replay").addEventListener("click", renderStage);
+document.getElementById("race-btn").addEventListener("click", runRace);
+
+document.querySelectorAll("[data-suite]").forEach((b) => {
+  b.addEventListener("click", () => {
+    simSuite = b.getAttribute("data-suite");
+    document.querySelectorAll("[data-suite]").forEach((x) => x.classList.toggle("active", x === b));
+    renderSim();
+  });
+});
+document.querySelectorAll("[data-mode]").forEach((b) => {
+  b.addEventListener("click", () => {
+    simMode = b.getAttribute("data-mode");
+    document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("active", x === b));
+    renderSim();
+  });
+});
+document.getElementById("vol-slider").addEventListener("input", renderSim);
+
+document.querySelectorAll("[data-bench]").forEach((b) => {
+  b.addEventListener("click", () => {
+    benchKey = b.getAttribute("data-bench");
+    document.querySelectorAll("[data-bench]").forEach((x) => x.classList.toggle("active", x === b));
     renderBench();
   });
 });
 
-document.querySelectorAll("[data-sim-suite]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    simSuite = btn.getAttribute("data-sim-suite");
-    document.querySelectorAll("[data-sim-suite]").forEach((b) => b.classList.toggle("active", b === btn));
-    renderSim();
-  });
-});
-
-document.querySelectorAll("[data-sim-mode]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    simMode = btn.getAttribute("data-sim-mode");
-    document.querySelectorAll("[data-sim-mode]").forEach((b) => b.classList.toggle("active", b === btn));
-    renderSim();
-  });
-});
-
-document.getElementById("volume-range").addEventListener("input", renderSim);
-
-document.querySelectorAll("[data-code-tab]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    codeTab = btn.getAttribute("data-code-tab");
-    document.querySelectorAll("[data-code-tab]").forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", String(on));
-    });
+document.querySelectorAll("[data-code]").forEach((b) => {
+  b.addEventListener("click", () => {
+    codeKey = b.getAttribute("data-code");
+    document.querySelectorAll("[data-code]").forEach((x) => x.classList.toggle("active", x === b));
     renderCode();
   });
 });
 
-document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+document.querySelectorAll("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
-    const el = document.getElementById(btn.getAttribute("data-copy-target"));
+    const id = btn.getAttribute("data-copy");
+    const el = document.getElementById(id);
+    const val = el.tagName === "TEXTAREA" ? el.value : el.textContent;
     const span = btn.querySelector("span");
     try {
-      await navigator.clipboard.writeText(el.textContent);
+      await navigator.clipboard.writeText(val);
       btn.classList.add("copied");
       span.textContent = I18N[lang].copied;
       setTimeout(() => {
@@ -550,10 +545,11 @@ document.querySelectorAll("[data-copy-target]").forEach((btn) => {
         span.textContent = I18N[lang].copy;
       }, 1500);
     } catch {
-      span.textContent = "Error";
+      span.textContent = "Err";
     }
   });
 });
 
 applyLang();
+renderStage();
 renderCode();
