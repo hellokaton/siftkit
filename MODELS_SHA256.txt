@@ -1,0 +1,12 @@
+# siftkit — Verified Model & Compiled Artifact SHA-256 Manifest
+# Format: <sha256>  <size_bytes>  <artifact>
+
+c9040e3d096f87de0fa0159454ddbbf644eb30ddcfcd02cf2242508616ea1dc7         171956  packages/siftdom/src/index.ts
+179190963761edbfebb8f1afa14c93b4e6be537e1f671d1ffbeb348b70ec3a46          61117  packages/sift-router/src/index.ts
+00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4     2740937888  models/Qwen3.5-4B-Q4_K_M.gguf
+03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8     5680522464  models/Qwen3.5-9B-Q4_K_M.gguf
+127e8833aa16c6839613cd08df5409440302e8c61e90617914b3100f2141411a      804753920  models/Qwen3Guard-Gen-0.6B.Q8_0.gguf
+bfe34aef44b218cbb058c741674b5675231f2c6e08177c391fd53cbab8c5fc88      534707264  models/SiftJev-0.8B-Q4_K_M.gguf
+3a6048cca3755edca94572ce26dec1038ffac4c2bfaa8f8517a28faad76ff920      811841280  models/SiftJev-0.8B-Q8_0.gguf
+383af2750dbf64a87b8d2752ed0aa5b23d1bf9ee2f329316080a71dd757a90b9     2741249120  models/SiftJev-4B-Q4_K_M.gguf
+1745fc773c7d9b3e6c52141b76a14a49e95b28a3a04ca2bb00b3f37d81e6fa47     4482400128  models/SiftJev-4B-Q8_0.gguf

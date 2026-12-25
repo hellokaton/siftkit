@@ -1,0 +1,35 @@
+# Model weights & checkpoints
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+models/
+artifacts/
+
+# Raw / restricted datasets & archives
+data/raw/
+data/private/
+*real_social*.jsonl
+*blind*.jsonl
+*.tar.gz
+*.zip
+
+# Secrets & local config
+.env
+.env.*
+*.env
+*.pem
+*.key
+config.toml
+
+# Logs & scratch
+*.log
+watchdog_state.json
+__pycache__/
+.venv/
+node_modules/
+dist/
+coverage/
+.DS_Store

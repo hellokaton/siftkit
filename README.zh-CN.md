@@ -1,0 +1,83 @@
+# siftkit
+
+**面向 AI-native 应用的校准小模型与零依赖提取器。**  
+从 `6.4–65 KB`、纯 CPU `0.01–5 ms` 跑完的 TypeScript 量化决策树，到单次 prefill 出校准概率的本地 System-1 决策网关与 Split Conformal 级联路由。
+
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-brightgreen.svg)](docs/ROADMAP.md)
+[![Author: hellokaton](https://img.shields.io/badge/by-hellokaton-111111.svg)](https://github.com/hellokaton)
+
+[English](./README.md) · 简体中文
+
+---
+
+## 核心理念：把大模型当「编译器」，不当「运行时」
+
+业务里绝大多数高频 AI 调用不是开放式写作，而是**提取、过筛、路由、打分、审核**这类封闭判断。直接拿前沿大模型硬扛，又慢又贵又不稳定。
+
+**siftkit** 拆成三层：
+
+1. **Tier 1（`<70 KB` 纯 TS 量化决策树，零依赖、`0.01–5 ms` CPU）**：结构化网页提取（`siftdom`）与少样本任务一键编译（`sift-compile`），直接编译成单文件 TypeScript 跑在业务进程里，零运维、`$0` 边际成本。
+2. **Tier 2（`sift-serve` 本地 System-1 决策网关，单次 prefill、0 output tokens）**：开放语义封闭判断交给本地 `SiftJev-4B`（按需配 `Qwen3Guard-0.6B` 安全门禁），数据不出机。
+3. **Tier 3（`sift-router` 仅灰区兜底，硬日预算熔断）**：用 **Split Conformal Prediction** 找出真正没把握的样本（`|C(x)| != 1`），可选升云端 API（带 UTC+8 日上限）或标 `needsHumanReview=true` 交人工。
+
+## 核心组件（`packages/*`）
+
+| 包 / 权重 | 用途 | 体积与延迟 | 独立验收状态 |
+| :--- | :--- | :--- | :--- |
+| **[`packages/siftdom`](packages/siftdom)** | 中英网页正文、Markdown、标题、日期与正文页判别（两阶段堆叠 GBDT + 1D Viterbi DP） | 纯 TS · `65.67 KB` gz · 零依赖 · `2.7–5.3 ms` p50 | 独立防作弊验收 **`PASS`** |
+| **[`packages/sift-router`](packages/sift-router)** | 零依赖三级级联 SDK（`noul`/`choice`/`score`、Split Conformal / Mondrian 门控、日预算熔断） | 纯 TS · 零依赖 · Node / Bun / Workers | 独立验收 **`PASS`** |
+| **[`packages/sift-serve`](packages/sift-serve)** | 本地 `llama.cpp`（Vulkan / CPU / Metal）双模型网关（`/v1/decisions` + `/v1/moderation`） | 纯 TS · 零依赖 · 支持 `systemd MemoryMax=8G` | 独立验收 **`PASS`** |
+| **[`packages/sift-compile`](packages/sift-compile)** | 一句话任务描述 + 40 条种子样本 → 一键编译 `<50 KB` 零依赖 `.ts` 分类器（内置沙箱与 Conformal 拒识） | Python 编译 → `6.4–7.6 KB` gz TS（`6–74 µs` p50） | 独立验收 **`PASS`** |
+| **`SiftJev-4B`** | 基于 `Qwen/Qwen3.5-4B` 的中英校准决策 LoRA/GGUF（`CE + Brier + Ordinal RPS + KL` + WiSE-FT） | GGUF `Q4_K_M`（`2.55 GiB`）/ `Q8_0`（`4.18 GiB`） | 独立验收 **`PASS`**（见 [`MODEL_CARD.md`](docs/MODEL_CARD.md)） |
+
+## 已核验核心成绩
+
+全部来自**编码前 SHA-256 锁死、域名/作者零重叠的盲测集**，并经独立验收脚本清洁重跑与 `74/74` 全新样本外（OOS）实测核验（完整榜单、消融与短板见 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)）。
+
+### 1. `siftdom` v2 对比开源提取器（`442` 页盲测 / `296` 未见域名）
+
+| 指标 | 正则 | Defuddle (`+linkedom`) | webxtract `0.0.7` | **`siftdom` v2** |
+| :--- | :---: | :---: | :---: | :---: |
+| 压缩体积（gzip） | ~2.5 KB | 177 KB raw（含依赖） | 96.76 KB（零依赖） | **`65.67 KB`**（零依赖） |
+| CPU Markdown 延迟（`p50 / p95`） | 0.68 / 3.35 ms | 75.91 / 462.63 ms | 6.90 / 28.85 ms | **`5.32 / 22.20 ms`**（空闲 `2.72 ms`） |
+| `WebMainBench` 零样本全部（`n=158`） | 0.7342 | 0.7941 | 0.8870 | **`0.9011`**（第一） |
+| `WebMainBench` EN（85）/ ZH（73） | 0.7603 / 0.7039 | 0.8044 / 0.7820 | 0.8758 / 0.9000 | **`0.8948 / 0.9084`**（双第一） |
+| 留出中文新闻（`n=60`）正文 F1 | 0.6706 | 0.8589 | 0.9632 | **`0.9678`**（第一） |
+| `WCXB test`（`n=120`）正文页判别 F1 | 0.6667 | 0.6742 | 0.8108 | **`0.9355`**（第一） |
+| `WCXB test`（`n=53`）发布日期 ±1d | 45.28% | 60.38% | **86.79%** | **86.79%**（并列第一） |
+| 非文章陷阱页特异性（`n=77`） | 1.30% | 3.90% | 51.95% | **`92.21%`**（并列第一） |
+| 独立验收员全新活体盲测（28 页 / 13 未见域名） | — | F1 `0.6667` | F1 `0.7368` | **`28/28`（`F1 1.0000`）** |
+
+**如实披露的短板：**
+- `WCXB test` 英文正文（`n=60`）：`0.8961`（低于 `Defuddle` `0.9252` 与 `webxtract@0.0.7` `0.9202`）。
+- `WCXB test` 标题（`n=60`）：`0.9425`（低于 `webxtract@0.0.7` `0.9565`）。
+- `Defuddle` 自家单元测试集（`n=60`）：正文 F1 `0.8571`（较 v1 `0.9050` 回退 `-4.79 pp`）。
+
+### 2. `SiftJev-4B` + `sift-router` 对比收费决策 API
+
+| 盲测套件 | **`SiftJev-4B Q4_K_M`**（`$0` 本地 Vulkan） | **`SiftJev-4B Q8_0`**（`$0` 本地 Vulkan） | **`sift-router` Mondrian Conformal（`α=0.10`）** | `jev-1.16.0`（收费云端） | `gemini-decision-2`（收费云端） |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Suite C：真实中文社媒（`n=450`，425 未见作者，0 教师标签）** | **`68.22%`（单模型第一）**（`Brier 0.3615`，`627 ms` p50；2-ep BF16 `70.67%`） | `67.33%` *（`n=150` 子集，高于 Q4 `66.67%`）* | **`72.00%`**（54% 本地 / 46% 云端，`$19.47/1M`） | `63.11%`（`$26.62/1M`） | `65.56%`（`$36.72/1M`） |
+| **Suite B：未见通用 + 内容安全（`n=160`：70 安全 + 90 未见任务）** | **`95.63%`**（`0/18` 良性误杀、`18/18` 硬违规召回，`595 ms` p50；BF16 `96.25%`） | **`95.00%`**（`0/18` 误杀、`18/18` 召回，`598 ms` p50） | **`96.25%`**（91% 本地 / 9% 云端，**`$3.00/1M` — 便宜 `9.7×`**） | `95.00%`（`$22.67/1M`） | **`96.25%`**（`$28.98/1M`） |
+| **Suite A：跨场景封闭判断（`n=280`：100 时序真题 + 180 结构化）** | **`90.71%`**（`ECE 0.0200`，`604 ms` p50） | **`92.86%`**（时序真题 `81.00%` 追平 Gemini，`597 ms` p50） | **`93.57%`**（88% 本地 / 12% 云端，**`$3.69/1M` — 便宜 `8.4×`**） | `90.00%`（`$23.69/1M`） | `93.21%`（`$30.82/1M`） |
+
+### 3. `sift-compile` 一键小模型编译器（`40–45` 条种子样本，零手写任务特征）
+
+- **中文社媒软广识别（`40` 种子 → `n=100` 未见作者）**：**`81.00%` 准确率（选择性准确率 `85.37%`）**，`~2.6–7.2 KB` gz（`0.013–0.017 ms` p50），领先 `TF-IDF + LogReg`（`69.00%`）**`+12.00 pp`**。
+- **钓鱼链接与风险消息门禁（`40` 种子 → `n=120` 异源盲测）**：**`79.17%` 准确率（选择性准确率 `86.32%`，`ECE 0.0480`）**，`6.44 KB` gz（`0.006–0.010 ms` p50），校准误差较 `TF-IDF`（`0.2096`）降低 **`4.4×`**。
+- **三分类 DevOps Issue 分流（`45` 种子 → `n=120` 未见仓库）**：`49.17%`（Macro-F1 `0.4539` 领先 `TF-IDF` `+8.59 pp`，落后关键词正则 `-1.66 pp`），Split Conformal（`α=0.12`）**100% 诚实触发拒识**并交由二层 `SiftJev-4B` 处理。
+
+## 文档导航
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — 三层架构与预算模型
+- [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) — 防作弊锁规则、全量核验成绩单与短板
+- [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) — `SiftJev-4B` 模型卡与消融实验
+- [`docs/DATA_POLICY.md`](docs/DATA_POLICY.md) — 开源与私有数据硬边界
+- [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — 贡献与基准提交规范
+- [`docs/SECURITY.md`](docs/SECURITY.md) — 安全边界与漏洞反馈
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — 里程碑与演进路线
+
+## 许可协议
+
+Apache License 2.0，详见 [`LICENSE`](LICENSE)。基础模型权重遵循其各自上游协议。

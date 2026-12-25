@@ -1,0 +1,12 @@
+{
+  "name": "sift-router",
+  "version": "0.1.0",
+  "description": "Zero-dependency 3-tier calibrated decision cascade SDK with Split Conformal & Mondrian gating, Qwen3Guard safety check, and daily USD budget circuit breaker.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "test": "node ./tests/router.test.ts"
+  }
+}

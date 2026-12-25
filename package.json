@@ -1,0 +1,15 @@
+{
+  "name": "siftkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Calibrated tiny models, zero-dependency DOM extractors, and conformal cascade routing for AI-native apps.",
+  "license": "Apache-2.0",
+  "author": "hellokaton",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node packages/siftdom/tests/smoke.test.ts && node packages/sift-router/tests/router.test.ts && node packages/sift-serve/gateway/contract-test.ts"
+  }
+}
