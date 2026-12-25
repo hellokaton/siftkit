@@ -17,7 +17,7 @@
   <link rel="preload" href="./fonts/silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261225i" />
+  <link rel="stylesheet" href="./styles.css?v=20261226a" />
   <script>
     if (new URLSearchParams(location.search).get("lang") === "zh") {
       document.documentElement.classList.add("is-zh-pending");
@@ -80,6 +80,7 @@
             <button class="ghost" id="hero-install" type="button" data-copy="npm i siftdom">npm i siftdom</button>
             <a class="ghost" href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer" data-i18n="hero.ctaHf">HF WEIGHTS ↗</a>
           </div>
+          <a class="rel-link" href="#relations" data-i18n="rel.link">0.1.1 / Inspect 1,000 decisions ↓</a>
           <p class="hero-foot" data-i18n="hero.foot">*Local inference uses $0 API fees (hardware power excluded). Text-only checkpoint.</p>
         </div>
 
@@ -182,6 +183,37 @@
             <span data-i18n="batch.foot">Exact counts, accuracies, p50 latencies, and costs from locked blind suites (dot positions shuffled for display).</span>
             <a href="https://github.com/hellokaton/siftkit/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noreferrer">BENCHMARKS.md ↗</a>
           </div>
+        </div>
+      </section>
+
+      <section class="sec" id="relations">
+        <div class="sec-head">
+          <h2 data-i18n="rel.title">WHEN A SECOND LOOK HELPS</h2>
+          <p class="sec-desc" data-i18n="rel.desc">1,000 synthetic cases · 500 per language · One model solves the question before seeing the proposed answer.</p>
+        </div>
+        <div class="rel-stats">
+          <div><span data-i18n="rel.base">Previous recipe</span><strong>83.4%</strong></div>
+          <div><span data-i18n="rel.ship">Released adapter</span><strong>87.5%</strong></div>
+          <div><span data-i18n="rel.best">Best run · exploratory</span><strong>90.7%</strong></div>
+        </div>
+        <p class="rel-note" data-i18n="rel.note">The adapter rejected 55 fewer right answers but accepted 14 more wrong ones. It missed the 95% target. Separate from SiftJev GGUF.</p>
+        <div class="matrix-filters">
+          <button type="button" class="f-btn active" aria-pressed="true" id="rel-fixed" data-i18n="rel.fixed">Fixed</button>
+          <button type="button" class="f-btn" aria-pressed="false" id="rel-lost" data-i18n="rel.lost">Regressed</button>
+          <button type="button" class="f-btn" id="rel-next" data-i18n="rel.next">Next case →</button>
+        </div>
+        <div class="rel-case" aria-live="polite">
+          <small id="rel-index"></small>
+          <p id="rel-input"></p>
+          <div class="rel-proof">
+            <div><small data-i18n="rel.draft">Model draft</small><p id="rel-draft"></p></div>
+            <div><small data-i18n="rel.key">Reference calculation</small><p id="rel-reason"></p></div>
+          </div>
+          <p id="rel-verdict"></p>
+        </div>
+        <div class="batch-foot">
+          <a href="./relations.json" download data-i18n="rel.data">1,000 predictions × 7 runs · JSON ↓</a>
+          <a href="https://github.com/hellokaton/siftkit/tree/v0.1.1/examples/relations" data-i18n="rel.run">Run locally ↗</a>
         </div>
       </section>
 
@@ -369,6 +401,6 @@
     </footer>
   </div>
 
-  <script src="./app.js?v=20261225i" defer></script>
+  <script src="./app.js?v=20261226a" defer></script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+{"input": "材料：有 39 艘船报名，6 艘没有执照，5 艘未过年检，这两组重叠 2 艘。只允许有执照且过年检的船参赛。 问：计算合规占比时，用所有报名船的原始数量作分母，分子是多少艘？ 答：30。", "lang": "zh", "task": "qa"}
+{"input": "Passage: A station starts a daily sequence at 10:00 UTC and repeats every 3 hours. The receiving site uses UTC−3. Question: At repeat number 2 after the first broadcast, what local hour does a 24-hour clock show? Answer: 19.", "lang": "en", "task": "qa"}

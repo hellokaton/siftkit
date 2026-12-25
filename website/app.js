@@ -15,6 +15,20 @@ const I18N = {
     "spec.size": "SIZE",
     "spec.cost": "API / 1M",
     "hero.ctaLab": "OPEN LIVE LAB ↓",
+    "rel.link": "0.1.1 / Inspect 1,000 decisions ↓",
+    "rel.title": "WHEN A SECOND LOOK HELPS",
+    "rel.desc": "1,000 synthetic cases · 500 per language · For short QA, one model solves the question before seeing the proposed answer.",
+    "rel.base": "Previous recipe",
+    "rel.ship": "Released adapter",
+    "rel.best": "Best run · exploratory",
+    "rel.note": "The adapter rejected 55 fewer right answers but accepted 14 more wrong ones. It missed the 95% target. Separate from SiftJev GGUF.",
+    "rel.fixed": "Fixed",
+    "rel.lost": "Regressed",
+    "rel.next": "Next case →",
+    "rel.draft": "Model draft",
+    "rel.key": "Reference calculation",
+    "rel.data": "1,000 predictions × 7 runs · JSON ↓",
+    "rel.run": "Run locally ↗",
     "hero.ctaHf": "HF WEIGHTS ↗",
     "hero.foot": "*$0 in API fees (you still pay the power bill). Text-only checkpoint. Traditional Chinese uses --lang zh directly.",
     "canvas.drag": "DRAG TO ROTATE",
@@ -78,6 +92,20 @@ const I18N = {
     "spec.size": "体积",
     "spec.cost": "API / 百万次",
     "hero.ctaLab": "打开实操台 ↓",
+    "rel.link": "0.1.1 / 查看 1,000 道盲测题的判定 ↓",
+    "rel.title": "先自己算一遍，能少判错多少？",
+    "rel.desc": "中英文合成题各 500 道。遇到短问答，同一个模型先独立解题，再看候选答案并判断对错。",
+    "rel.base": "旧配方",
+    "rel.ship": "本次发布的适配器",
+    "rel.best": "探索最高分 · 未发布",
+    "rel.note": "少拒了 55 个正确答案，也多放过了 14 个错误答案。还没达到 95% 的目标。这组实验与 SiftJev GGUF 分开评测。",
+    "rel.fixed": "改对的题",
+    "rel.lost": "改错的题",
+    "rel.next": "下一题 →",
+    "rel.draft": "模型草稿",
+    "rel.key": "参考计算",
+    "rel.data": "下载 7 组逐题判定 · JSON ↓",
+    "rel.run": "本地复跑 ↗",
     "hero.ctaHf": "下载权重 ↗",
     "hero.foot": "*$0 指 API 费用（自备设备与电费）。当前权重仅支持纯文本。繁体中文直接传 --lang zh 即可。",
     "canvas.drag": "拖动旋转球体",
@@ -758,7 +786,62 @@ function renderLists() {
   ).join("");
 }
 
+// The 520 numerical cases are public. Only show cases whose decision changed.
+let relationRows, relationFailed = false, fixed = true, caseNumber = 0;
+const rel = key => document.getElementById("rel-" + key);
+function renderRelations() {
+  const zh = lang === "zh";
+  if (relationFailed) {
+    rel("input").textContent = zh ? "数据加载失败，请刷新或下载 JSON。" : "Could not load cases. Refresh or download the JSON.";
+    return;
+  }
+  if (!relationRows) return;
+  const cases = relationRows.filter(r => r.input && r.lang === lang &&
+    r.votes[0] !== r.votes[3] && (Number(r.votes[3]) === r.label) === fixed);
+  const i = caseNumber % cases.length;
+  const row = cases[i];
+  rel("index").textContent = "#" + row.id + "   /   " + (i + 1) + " / " + cases.length;
+  for (const k of ["input", "draft", "reason"]) rel(k).textContent = row[k];
+  const word = v => (zh ? ["拒绝", "接受"] : ["Reject", "Accept"])[v];
+  const labels = [I18N[lang]["rel.base"] + " · " + word(row.votes[0]),
+    I18N[lang]["rel.ship"] + " · " + word(row.votes[3]),
+    (zh ? "应当" : "Expected · ") + word(row.label)];
+  rel("verdict").replaceChildren(...labels.map(label => {
+    const span = document.createElement("span");
+    span.textContent = label;
+    return span;
+  }));
+  rel("verdict").style.color = fixed ? "var(--hit)" : "var(--miss)";
+}
+for (const key of ["fixed", "lost", "next"]) {
+  rel(key).onclick = () => {
+    if (key === "next") caseNumber++;
+    else {
+      caseNumber = 0;
+      fixed = key === "fixed";
+      for (const k of ["fixed", "lost"]) {
+        rel(k).classList.toggle("active", k === key);
+        rel(k).setAttribute("aria-pressed", String(k === key));
+      }
+    }
+    renderRelations();
+  };
+}
+const relationObserver = new IntersectionObserver(async entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  relationObserver.disconnect();
+  try {
+    const response = await fetch("./relations.json?v=011");
+    if (!response.ok) throw Error("Unavailable");
+    relationRows = (await response.json()).rows;
+  } catch { relationFailed = true; }
+  renderRelations();
+}, {rootMargin: "500px"});
+relationObserver.observe(document.getElementById("relations"));
+
 function applyLang() {
+  caseNumber = 0;
+  renderRelations();
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.getElementById("lang-btn").textContent = lang === "zh" ? "EN" : "中文";
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -952,7 +1035,7 @@ drawOrb();
   const cv = document.getElementById("batch-canvas");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const ASSET_VER = "20261225i";
+  const ASSET_VER = "20261226a";
   const BATCH_DATA = {
     suiteB: {
       total: 160, local: 145, cloud: 15, cols: 32,
