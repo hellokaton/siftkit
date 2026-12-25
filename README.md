@@ -30,6 +30,10 @@
 
 > **Honest demo first:** A customer asks *"When's the latest I can refund? Hold my spot."* Our model suggested cancelling. Tweaking the prompt fixed that one—then dropped 72 fresh items from **`69/72` → `68/72`** (`1` fixed, `2` broken). A locked single-pass threshold (`confidence >= 0.20`, **0 extra calls**) bumped 48 unseen EN/ZH checks from **`40/48` (`83.3%`) → `44/48` (`91.7%`)**, cutting false positives **`6 → 1`**. Warts stay right next to wins.
 
+## 0.1.1 · Can a second look catch a mistake?
+
+[Inspect fixes and regressions](https://siftkit.hellokaton.me/#relations) or [run the experimental CPU adapter](examples/relations). On 1,000 synthetic English and Chinese decisions it scored **875/1,000**, up from 834. It rejected 55 fewer correct answers and accepted 14 more wrong answers. The strongest exploratory run reached 907. The released weights were selected on a separate set. SiftJev GGUF stays unchanged.
+
 ## Install (Zero Runtime Dependencies · Full `.d.ts` Types)
 
 ```sh

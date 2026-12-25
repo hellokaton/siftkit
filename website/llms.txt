@@ -7,6 +7,11 @@ Repository: https://github.com/hellokaton/siftkit
 License: Apache-2.0
 Node requirement (repo scripts): ^22.18.0 || >=24.0.0
 
+## 0.1.1 offline verification experiment
+
+- https://siftkit.hellokaton.me/#relations shows paired fixes and regressions. Released adapter 875/1000 on synthetic decisions, QA 637/760. Separate from the GGUF.
+- https://github.com/hellokaton/siftkit/tree/v0.1.1/examples/relations contains a CPU runner and score checks.
+
 ## Published npm Packages (0 runtime dependencies, full .d.ts types)
 
 - `siftdom` (`npm install siftdom`): Bilingual (ZH/EN) HTML article, Markdown, title, `publishedAt`, and `isArticle` extractor (`65.67 KB` gzipped, `2.72–5.32 ms` warm CPU p50).

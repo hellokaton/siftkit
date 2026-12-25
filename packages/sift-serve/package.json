@@ -1,6 +1,6 @@
 {
   "name": "sift-serve",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Zero-dependency local System-1 decision & Qwen3Guard safety gateway wrapping llama.cpp (Vulkan/CPU/Metal).",
   "license": "Apache-2.0",

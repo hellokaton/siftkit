@@ -2,6 +2,12 @@
 
 All notable changes to `siftkit` are documented in this file.
 
+## [0.1.1] - 2026-12-26
+
+- Added an experimental offline Qwen3.5-4B adapter, CPU runner, bilingual examples and a checksum.
+- Published seven sets of predictions on 1,000 synthetic cases with an interactive comparison of improvements and regressions.
+- Updated package versions. The DOM model, router behavior and SiftJev GGUF are unchanged.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

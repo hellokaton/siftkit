@@ -1,0 +1,22 @@
+{
+  "qa": {
+    "zh": "仅根据给定材料，回答中的每个说法是否都有依据？",
+    "en": "Is every claim in the answer supported by the supplied passage? Use only the passage."
+  },
+  "support": {
+    "zh": "顾客现在要求取消预约吗？只咨询取消规则不算。",
+    "en": "Is the customer asking to cancel a booking now? A question about the cancellation policy alone does not count."
+  },
+  "research": {
+    "zh": "摘要是否报告了已完成实验的实测结果？实验计划和预测不算。",
+    "en": "Does the abstract report a measured outcome from a completed experiment? Exclude plans and predictions."
+  },
+  "meeting": {
+    "zh": "纪要中是否已敲定一项待办，并明确了负责人和截止时间？未定的提议不算。",
+    "en": "Does the meeting note record an agreed future task with both an owner and a deadline? Exclude tentative suggestions."
+  },
+  "release": {
+    "zh": "升级到所述版本后，用户必须修改原有配置才能继续使用吗？",
+    "en": "Must users change their existing configuration for it to work after the upgrade?"
+  }
+}
