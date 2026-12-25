@@ -242,6 +242,7 @@ async function runNativeSystemOne(
   answers: Record<string, DecisionAnswer>;
   inputTokens: number;
   promptEvalMs: number;
+  tokensCached?: number;
 }> {
   const { text, files } = normalizeInput(rawInput);
   const allFiles = [...explicitFiles, ...files];

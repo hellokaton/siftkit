@@ -36,8 +36,8 @@ const I18N = {
     "th.router": "CONFORMAL (α=0.10)",
     "th.savings": "SAVINGS",
     "suite.note": "Every standalone figure explicitly lists Q4_K_M or Q8_0. Suite A standalone Q4_K_M is 90.71% (ECE 0.0200); Q8_0 is 92.86% (tying Gemini on the 100-item chronological real slice at 81.0%).",
-    "cli.title": "RUN LOCALLY",
-    "cli.sub": "Runs directly on Node 22.18+ / Node 24+ from the cloned repo — zero npm installs, zero API keys, zero GPU required for Tier 1.",
+    "cli.title": "INSTALL & RUN",
+    "cli.sub": "Strict TypeScript packages on npm with full .d.ts types and zero runtime dependencies — or run all 170 EN/ZH examples locally on Node 22.18+ / 24+.",
     "ui.copy": "COPY",
     "ui.copied": "COPIED",
     "pledge.title": "ANTI-CHEAT PLEDGE",
@@ -78,8 +78,8 @@ const I18N = {
     "th.router": "Conformal (α=0.10)",
     "th.savings": "节省",
     "suite.note": "单模型均明确标注 Q4_K_M 或 Q8_0。Suite A 单模型 Q4_K_M 为 90.71%（ECE 0.0200）；Q8_0 为 92.86%（100 条真实时序子集 81.0% 追平 Gemini）。",
-    "cli.title": "本地复现",
-    "cli.sub": "克隆仓库后在 Node 22.18+ / 24+ 直接运行——无需安装 npm 依赖、无需密钥，一层工具免显卡。",
+    "cli.title": "安装与复现",
+    "cli.sub": "核心包已发布至 npm（严格 TypeScript、完整 .d.ts 类型、零运行时依赖）；也可在 Node 22.18+ / 24+ 直接本地复现全部 170 条中英文示例。",
     "ui.copy": "复制",
     "ui.copied": "已复制",
     "pledge.title": "反作弊承诺",
@@ -233,11 +233,12 @@ const SUITES = [
 ];
 
 const SNIPPETS = {
+  npm: `# Zero runtime deps · strict TypeScript · full .d.ts types\nnpm install siftdom        # 65.67 KB gz · ZH/EN HTML & trap extractor\nnpm install sift-router    # 3-tier Split Conformal cascade SDK\n\n# Or verify types & build inside the monorepo:\nnpm run typecheck && npm run build && npm test`,
   offline: `# Zero installs, zero weights, zero API keys (Node 22.18+ / 24+)\nnode examples/offline/run.ts triage --lang zh --show-input\nnode examples/decisions/run.mjs --scenario support --lang zh\nnode examples/decisions/compare.mjs --details\nnode examples/decisions/challenge.mjs`,
-  extract: `import { extractSync } from "./packages/siftdom/src/index.ts";\n\nconst res = extractSync(html, {\n  url: "https://example.com/post",\n  formats: ["text", "markdown"],\n});\n\n// isArticle: boolean  (92.21% trap rejection)\n// publishedAt: string | null  (±1d 86.79%)\n// 65.67 KB gz · 2.72–5.32 ms p50 · 0 npm deps`,
+  extract: `import { extractSync } from "siftdom";\n\nconst res = extractSync(html, {\n  url: "https://example.com/post",\n  formats: ["text", "markdown"],\n});\n\n// isArticle: boolean  (92.21% trap rejection)\n// publishedAt: string | null  (±1d 86.79%)\n// 65.67 KB gz · 2.72–5.32 ms p50 · 0 npm deps`,
   strict: `# Single-pass strict QA threshold (conf >= 0.20 for "yes")\nnode examples/decisions/calibrate.mjs --details\n\n# 48 fresh unseen EN/ZH QA items (0 extra inference calls):\n# Base:   40/48 (83.3%) · 6 false positives · 2 false negatives\n# Strict: 44/48 (91.7%) · 1 false positive  · 3 false negatives`,
   compile: `python3 packages/sift-compile/bin/sift-compile \\\n  --spec "Detect promo / private-traffic bait in ZH social posts." \\\n  --seeds ./seeds.jsonl --val ./val.jsonl \\\n  --out ./compiled/promo-gate.ts\n\n# 81.00% blind Acc (+12 pp vs TF-IDF), 7.17 KB gz, 0.017 ms`,
-  route: `import { CascadeRouter, choice, noul } from "./packages/sift-router/src/index.ts";\n\nconst router = new CascadeRouter({\n  tier2: { baseUrl: "http://127.0.0.1:8088" },\n  safetyGate: { enabled: true },\n  tier3: { provider: "gemini-relay", budget: { dailyCapUsd: 0.2 } },\n});\n\nconst out = await router.decide(message, {\n  cancel: noul("Is the user actually requesting cancellation?"),\n});`,
+  route: `import { CascadeRouter, choice, noul } from "sift-router";\n\nconst router = new CascadeRouter({\n  tier2: { baseUrl: "http://127.0.0.1:8088" },\n  safetyGate: { enabled: true },\n  tier3: { provider: "gemini-relay", budget: { dailyCapUsd: 0.2 } },\n});\n\nconst out = await router.decide(message, {\n  cancel: noul("Is the user actually requesting cancellation?"),\n});`,
 };
 
 const PLEDGES = {
@@ -266,7 +267,7 @@ const ACKS = [
 ];
 
 let curTier = "jev", target = TIERS.jev;
-let mFilter = "all", activeId = CASES[0].id, curCode = "offline";
+let mFilter = "all", activeId = CASES[0].id, curCode = "npm";
 let barsAnimated = false;
 
 // --- COBE-inspired 3D draggable dot-matrix sculpture ---
@@ -496,6 +497,18 @@ document.querySelectorAll("[data-code]").forEach(btn => {
     renderCode();
   });
 });
+
+const heroInstall = document.getElementById("hero-install");
+if (heroInstall) {
+  heroInstall.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(heroInstall.dataset.copy);
+      const prev = heroInstall.textContent;
+      heroInstall.textContent = lang === "zh" ? "已复制 ✓" : "Copied ✓";
+      setTimeout(() => { heroInstall.textContent = prev; }, 1200);
+    } catch {}
+  });
+}
 
 document.getElementById("copy-btn").addEventListener("click", async e => {
   try {

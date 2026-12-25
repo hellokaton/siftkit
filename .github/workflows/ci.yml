@@ -27,6 +27,21 @@ jobs:
       - name: Check sift-compile Node sandbox syntax
         run: node --check packages/sift-compile/sift/sandbox_eval.mjs
 
+  typecheck:
+    name: TypeScript Strict Check & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install devDependencies
+        run: npm install --no-audit --no-fund
+      - name: Typecheck (strict)
+        run: npm run typecheck
+      - name: Build npm packages (dist + .d.ts)
+        run: npm run build
+
   python-syntax:
     name: Python Compile Check
     runs-on: ubuntu-latest

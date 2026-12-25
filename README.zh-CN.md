@@ -4,25 +4,36 @@
 从 `6.4–65 KB`、纯 CPU `0.01–5 ms` 跑完的 TypeScript 量化决策树，到单次 prefill 出校准概率的本地 System-1 决策网关与 Split Conformal 级联路由。
 
 [![CI](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml/badge.svg)](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml)
+[![npm siftdom](https://img.shields.io/npm/v/siftdom.svg?label=siftdom)](https://www.npmjs.com/package/siftdom)
+[![npm sift-router](https://img.shields.io/npm/v/sift-router.svg?label=sift-router)](https://www.npmjs.com/package/sift-router)
 [![Hugging Face](https://img.shields.io/badge/HF-SiftJev--4B--GGUF-yellow.svg)](https://huggingface.co/hellokaton/SiftJev-4B-GGUF)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-brightgreen.svg)](docs/ROADMAP.md)
-[![Author: hellokaton](https://img.shields.io/badge/by-hellokaton-111111.svg)](https://github.com/hellokaton)
+[![TypeScript: strict](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](tsconfig.json)
 
 [English](./README.md) · 简体中文
 
+## 直接安装（零运行时依赖 · 完整 `.d.ts` 类型）
+
+```sh
+npm install siftdom       # 65.67 KB gz · 中英网页正文、日期与非文章陷阱提取
+npm install sift-router   # 三级 Split Conformal 级联路由 + 日预算熔断
+```
+
+核心包全部采用严格 TypeScript 编写（`npm run typecheck && npm run build`），发布包内置编译后的 `dist/index.js` + `dist/index.d.ts`（并保留 `src/index.ts`），Node / Bun / Vite / Workers 开箱即用。
+
 ## 先试一条会判错的请求
 
-顾客问最晚什么时候能退，同时要求保留名额。模型却建议取消。改写选项后这题答对了，换一批题却多错了一道。
+顾客问最晚什么时候能退，同时要求保留名额，模型却建议取消。改写选项说明后修好了这题，但换 72 道独立新题反而从 **`69/72` 掉到 `68/72`**（修 1 错 2）；而锁定的单次严格查证门槛（`yes` 需 `confidence >= 0.20`，**零额外推理**）在 48 道全新中英查证题上从 **`40/48`（`83.3%`）提升到 `44/48`（`91.7%`）**，误报 **`6 → 1`**（代价是漏报 `2 → 3`）。
 
 [看完整对照和方法](examples/README.zh-CN.md) · [试 12 个中英文场景](https://siftkit.hellokaton.me/?demo=support&lang=zh&case=2#lab)
 
 ```sh
 node examples/offline/run.ts feed --lang zh
 node examples/decisions/compare.mjs
+node examples/decisions/calibrate.mjs --details
 ```
 
-第一条在本机提取网页，第二条离线回放两种问法的实测回答。使用 Node 24 或 22.18+，无需下载模型。
+第一条在本机提取网页，后两条离线回放改写对照与严格查证结果。使用 Node 24 或 22.18+，无需下载模型。
 
 ---
 

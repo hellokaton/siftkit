@@ -43,6 +43,8 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node ./tests/smoke.test.ts"
+    "build": "tsc -p tsconfig.json",
+    "test": "node ./tests/smoke.test.ts",
+    "prepublishOnly": "npm run build && npm test"
   }
 }
