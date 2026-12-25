@@ -106,9 +106,9 @@ All scores below come from **cryptographically locked, domain/author-disjoint bl
 - On `WCXB test` title (`n=60`), `siftdom` scores `0.9425` vs `webxtract@0.0.7` (`0.9565`).
 - On `Defuddle`'s own unit-test fixtures (`n=60`), `siftdom` body F1 is `0.8571` (`-4.79 pp` vs an earlier prototype `0.9050`).
 
-### 2. `SiftJev-4B` + `sift-router` Split Conformal Cascade vs. Paid Decision APIs
+### 2. `SiftJev-4B` + `sift-router` Split Conformal Cascade vs. Decision APIs
 
-| Blind Suite | **`SiftJev-4B Q4_K_M`** (`$0` local Vulkan) | **`SiftJev-4B Q8_0`** (`$0` local Vulkan) | **`sift-router` Mondrian Conformal (`α=0.10`)** | `jev-1.16.0` (paid cloud) | `gemini-decision-2` (paid cloud) |
+| Blind Suite | **`SiftJev-4B Q4_K_M`** (`$0` local Vulkan) | **`SiftJev-4B Q8_0`** (`$0` local Vulkan) | **`sift-router` Mondrian Conformal (`α=0.10`)** | `jev-1.16.0` | `gemini-decision-2` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Suite C: Real Social (`n=450`, 425 unseen authors, `0` teacher labels)** | **`68.22%` (#1 standalone)** (`Brier 0.3615`, `627 ms` p50; `2-ep BF16` `70.67%`) | `67.33%` *(on `n=150` subset vs `Q4` `66.67%`)* | **`72.00%`** (`54%` local / `46%` cloud, `$19.47/1M`) | `63.11%` (`$26.62/1M`) | `65.56%` (`$36.72/1M`) |
 | **Suite B: Unseen Generalist + Safety (`n=160`: 70 Mod + 90 Unseen)** | **`95.63%`** (`0/18` Benign FPR, `18/18` Hard Recall, `595 ms` p50; `BF16` `96.25%`) | **`95.00%`** (`0/18` FPR, `18/18` Hard Recall, `598 ms` p50) | **`96.25%`** (`91%` local / `9%` cloud, **`$3.00/1M` — `9.7×` cheaper**) | `95.00%` (`$22.67/1M`) | **`96.25%`** (`$28.98/1M`) |

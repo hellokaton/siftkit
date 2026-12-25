@@ -68,8 +68,8 @@ Evaluated on local `llama.cpp` Vulkan (`AMD Radeon 890M` UMA, single-prefill cho
 | `MiniCPM5-15B-A2.5B Q4_K_M` (MoE) | `80.00%` | `93.13%` (`0/18` FPR, `18/18` Rec) | `59.56%` | `544–621 ms` | `$0.00` |
 | `Kev-4B Q4_K_M` (`/v1/systemone`) | `85.36%` | `70.00%` *(collapses on ZH safety)* | `62.44%` | `469–619 ms` | `$0.00` |
 | `SiftJev-0.8B Q8_0` (v1 compact) | `64.64%` | — | — | `135 ms` | `$0.00` |
-| `jev-1.16.0` (paid cloud) | `90.00%` (Real `76.0%`) | `95.00%` (`0/18` FPR, `18/18` Rec) | `63.11%` (`Brier 0.5174`) | `502–598 ms` | `$22.67–$26.62` |
-| `gemini-decision-2` (paid cloud) | **`93.21%`** (Real `81.0%`) | **`96.25%`** (`0/18` FPR, `18/18` Rec) | `65.56%` (`Brier 0.4472`) | `1,208–1,382 ms` | `$28.98–$36.72` |
+| `jev-1.16.0` | `90.00%` (Real `76.0%`) | `95.00%` (`0/18` FPR, `18/18` Rec) | `63.11%` (`Brier 0.5174`) | `502–598 ms` | `$22.67–$26.62` |
+| `gemini-decision-2` | **`93.21%`** (Real `81.0%`) | **`96.25%`** (`0/18` FPR, `18/18` Rec) | `65.56%` (`Brier 0.4472`) | `1,208–1,382 ms` | `$28.98–$36.72` |
 
 ### Key Verified `VAL` (`n=948`) Ablations (`SiftJev-4B`)
 1. **Clean Base vs. Pretrained Adapter Warm-Start**: Clean `Qwen/Qwen3.5-4B` (`70.89%` val acc, `0.4014` Brier) beat `JevAny-4B-Direct-Token-LoRA` (`68.46%` val acc, `0.4148` Brier) by `+2.43 pp` on bilingual validation.
