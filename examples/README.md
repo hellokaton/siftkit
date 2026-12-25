@@ -31,6 +31,8 @@ On 72 challenge items the baseline made 9 errors. Two items went to review, catc
 
 These are teaching examples with AI-authored labels, not independently verified production data. Agreement between two prompts on the same weights can still be wrong. Both accepted an answer claiming that eight of ten bicycles lacked baskets when three had baskets. Never combine the development and held-out results into a single accuracy claim.
 
+**One change held up on fresh examples.** After using the earlier QA items for development, we fixed a stricter threshold for positive answers. Correct answers rose from 40 to 44 on 48 fresh cases. Five fewer false positives came at the cost of one more false negative. [Try strict mode](decisions/README.md#strict-evidence-check).
+
 ## Adapt the experiment
 
 Write examples in each language with people who understand the workflow. Keep related sources and near duplicates in one split. Have two reviewers label independently, allow “unclear”, and resolve disagreements before evaluation. Keep a separate validation split for choosing thresholds. Lock rules before opening the test set. Track false positives, missed cases, review volume, and errors among suggestions by language. Recheck on new data after each change. Share synthetic reproductions and aggregate counts under the [data policy](../docs/DATA_POLICY.md).

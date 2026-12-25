@@ -81,3 +81,23 @@ for (const args of [
 await assert.rejects(run(["--live", "--save"], local(null), () => {}), /failed/);
 assert.equal(readFileSync(snapshotFile, "utf8"), initial);
 console.log(`Offline checks passed for ${rows.length} examples. Replay includes ${failures.length} mismatches.`);
+
+const strictOutput = [];
+await run(["--strict-qa", "--scenario", "qa", "--live", "--lang", "zh", "--input", "example"],
+  local({ type: "noul", noul: 0.61, confidence: 0.04 }), line => strictOutput.push(line));
+assert.ok(strictOutput.some(line => line.includes("original=yes")));
+assert.ok(strictOutput.some(line => line.includes("actual=no")));
+await assert.rejects(run(["--scenario", "support", "--strict-qa"], offline));
+await assert.rejects(run(["--scenario", "qa", "--criteria", "--strict-qa", "--live"], offline));
+
+// A reordered fixture would silently assign predictions to the wrong input.
+const { createHash } = await import("node:crypto");
+const manifest = JSON.parse(readFileSync(new URL("fixtures.json", import.meta.url), "utf8"));
+for (const [file, digest] of Object.entries(manifest)) {
+  const bytes = readFileSync(new URL(file, import.meta.url), "utf8").replaceAll("\r\n", "\n");
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), digest, "Changed fixture: " + file);
+}
+const { strictQA } = await import("./evidence.mjs");
+assert.equal(strictQA("yes", 0.2), "yes");
+assert.equal(strictQA("yes", 0.1999), "no");
+assert.equal(strictQA("no", 1), "no");

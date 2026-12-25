@@ -60,3 +60,29 @@ node examples/decisions/challenge.mjs --details
 ```
 
 Both scripts accept `--live` to repeat inference. With `--live --save` each replaces its own recording after a full run. Try `run.mjs` with `--live --scenario support --lang en --criteria` to run the alternative prompt. This also works for `ticket` and `qa`.
+
+## Strict evidence check
+
+[Inspect a changed decision](https://siftkit.hellokaton.me/?demo=qa&lang=en&case=17#lab) · [Inspect a new false negative in Chinese](https://siftkit.hellokaton.me/?demo=qa&lang=zh&case=37#lab)
+
+Does a warehouse pausing shipments mean customers cannot place orders? The original model accepted that inference. Strict mode rejects it, but also rejects a correct conversion of 1.2 km plus 850 m to 2,050 m.
+
+```sh
+node examples/decisions/calibrate.mjs --details
+node examples/decisions/run.mjs --scenario qa --lang en --strict-qa
+node examples/decisions/run.mjs --live --scenario qa --lang en --strict-qa --input 'Passage: Shipping stops on Wednesday. Question: Can I place an order that day? Answer: No.'
+```
+
+The first two commands replay local records. The last needs the local gateway. Strict mode adds a numeric comparison to a single inference. It keeps a yes only when gateway confidence, rounded to four decimals, is at least 0.20. Otherwise the answer fails the evidence check. Confidence measures concentration over choices. A cutoff of 0.20 does not imply a 20% chance of being right.
+
+We reused the 48 QA cases from the two previous rounds as development data. We maximized correct answers across 0, 0.05, 0.10, 0.20, 0.30, 0.40 and 0.50, preferring a smaller cutoff on ties. We fixed 0.20 before evaluating [48 fresh cases](qa-final.json) with 12 positive and 12 negative examples in each language. A separate comparison asked the reverse question about missing evidence and inverted the label.
+
+| Final test | Original correct | Strict correct | Reverse correct | False yes, original → strict | False no, original → strict |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Chinese | 21/24 | 22/24 | 21/24 | 2 → 0 | 1 → 2 |
+| English | 19/24 | 22/24 | 21/24 | 4 → 1 | 1 → 1 |
+| Total | 40/48 | 44/48 | 42/48 | 6 → 1 | 2 → 3 |
+
+[Development](calibration.json) and [final](qa-results.json) records store the original label, confidence and inverted reverse label in input order. Development uses the QA subset of holdout followed by challenge. Run `calibrate.mjs --fit --live` to repeat development or `calibrate.mjs --live` to evaluate the frozen cutoff and reverse prompt on the final set. Add `--live --save` only to replace the final recording. Each full comparison makes 96 local requests. These small, AI-authored samples warrant fresh evaluation on your own domain and model.
+
+The shorter custom example above returned no in strict mode in our English run. Its Chinese counterpart still returned an incorrect yes with confidence 0.3404. The longer Chinese test case included extra details about inventory and the order form and scored 0.0474. A threshold cannot guarantee consistent treatment of paraphrases.

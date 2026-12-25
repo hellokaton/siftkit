@@ -4,11 +4,12 @@ import { parseArgs } from "node:util";
 import assert from "node:assert/strict";
 import { selectCases } from "./scenarios.mjs";
 import { predict } from "./run.mjs";
-import { missingEvidence } from "./evidence.mjs";
+import { missingEvidence, strictQA, qaCut } from "./evidence.mjs";
 
 const { values: { live, save, fit, details } } = parseArgs({
   options: { live: { type: "boolean" }, save: { type: "boolean" }, fit: { type: "boolean" }, details: { type: "boolean" } },
 });
+if (save && fit) throw new Error("Keep calibration.json frozen. Run --fit --live without --save.");
 if (save && !live) throw new Error("Use --save with --live");
 const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
 const prior = [...read("holdout.json"), ...read("challenge.json")];
@@ -33,12 +34,12 @@ const record = async (rows, file, measure = live) => {
   if (measure && save) writeFileSync(new URL(file, import.meta.url), JSON.stringify(answers, null, 2) + "\n");
   return rows.map((r, i) => ({ ...r, answer: answers[i] }));
 };
-const classify = ([label, confidence], cut) => label === "yes" && confidence >= cut ? "yes" : "no";
+const classify = ([label, confidence], cut) => strictQA(label, confidence, cut);
 const hits = (rows, cut) => rows.filter(r => classify(r.answer, cut) === r.expected).length;
 const calibration = await record(dev, "calibration.json", live && fit);
 // One shared cutoff. Prefer the smaller change on ties. No new examples touched yet.
 const best = [0, .05, .1, .2, .3, .4, .5].reduce((a, b) => hits(calibration, b) > hits(calibration, a) ? b : a);
-const cut = 0.2; // Locked on 48 earlier examples before opening qa-final.json.
+const cut = qaCut; // Locked on 48 earlier examples before opening qa-final.json.
 if (!fit) assert.equal(best, cut, "Calibration changed. Keep the frozen development record.");
 console.log(live && fit ? "LOCAL" : "REPLAY", "development", hits(calibration, 0), "→", hits(calibration, cut), "of", dev.length, "cut", cut, "best on development", best);
 if (!fit) {

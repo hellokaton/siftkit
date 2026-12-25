@@ -3,12 +3,13 @@ import { request } from "node:http";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { scenarios, selectCases } from "./scenarios.mjs";
-
+import { strictQA } from "./evidence.mjs";
 import { withCriteria } from "./criteria.mjs";
 
 const snapshot = new URL("./snapshot.json", import.meta.url);
 const usage = `node examples/decisions/run.mjs [--scenario NAME] [--lang en|zh] [--live]
   --input TEXT   Run one new input with --live --scenario NAME --lang en|zh. Use - for stdin.
+  --strict-qa    Apply the stricter positive threshold with --scenario qa.
   --criteria     Use explicit descriptions for support, ticket or qa with --live.
   --save         Replace snapshot.json after a complete --live run of all built-in cases.
   NAME           ${Object.keys(scenarios).join(", ")}`;
@@ -64,11 +65,11 @@ export async function predict({ input, question }, send = post) {
 }
 
 export async function run(args, send = post, log = console.log) {
-  const { values: { scenario, lang, input, live, save, help, criteria } } = parseArgs({
+  const { values: { scenario, lang, input, live, save, help, criteria, "strict-qa": strict } } = parseArgs({
     args,
     options: {
       scenario: { type: "string" }, lang: { type: "string" }, input: { type: "string" },
-      criteria: { type: "boolean" }, live: { type: "boolean" }, save: { type: "boolean" }, help: { type: "boolean" },
+      "strict-qa": { type: "boolean" }, criteria: { type: "boolean" }, live: { type: "boolean" }, save: { type: "boolean" }, help: { type: "boolean" },
     },
   });
   if (help) return log(usage);
@@ -76,6 +77,7 @@ export async function run(args, send = post, log = console.log) {
   if (lang !== undefined && !["en", "zh"].includes(lang)) throw new Error("Choose --lang en or zh");
   if (save && (!live || scenario || lang || input !== undefined)) throw new Error("--save requires a full --live run");
 
+  if (strict && (scenario !== "qa" || criteria)) throw new Error("--strict-qa requires --scenario qa without --criteria");
   if (criteria && (!live || save || !["support", "ticket", "qa"].includes(scenario))) {
     throw new Error("--criteria requires --live and --scenario support, ticket or qa without --save");
   }
@@ -101,7 +103,9 @@ export async function run(args, send = post, log = console.log) {
       throw new Error(`${id} failed. Check ${live ? "the local gateway on port 8088" : "snapshot.json"}.`);
     }
     results[id] = result;
-    const { label, confidence } = result;
+    const { confidence } = result;
+    const label = strict ? strictQA(result.label, confidence) : result.label;
+    if (strict) log("Strict QA / 严格查证 · original=" + result.label);
     const status = !expected ? "UNSCORED" : label === expected ? "PASS" : "FAIL";
     if (status === "PASS") matches++;
     log(`\n[${status}] ${id}  expected=${expected ?? "-"}  actual=${label}  confidence=${confidence.toFixed(4)}`);

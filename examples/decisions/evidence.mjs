@@ -15,3 +15,9 @@ export function missingEvidence(lang) {
     },
   };
 }
+
+// confidence is normalized entropy concentration, not P(correct).
+export const qaCut = 0.2;
+export function strictQA(label, confidence, cut = qaCut) {
+  return label === "yes" && confidence >= cut ? "yes" : "no";
+}

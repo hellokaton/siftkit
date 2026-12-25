@@ -54,9 +54,9 @@
     const primary = live ? rows : rows.filter(r => !r.heldOut);
     el("extra").hidden = primary.length === rows.length;
     el("more").setAttribute("aria-label", t("Independent cases", "独立题目"));
-    el("more").replaceChildren(new Option(t("Explore 12 held-out cases", "另看 12 条独立测试题"), "", false, index < primary.length),
+    el("more").replaceChildren(new Option(t("Explore held-out cases", "另看独立测试题"), "", false, index < primary.length),
       ...rows.slice(primary.length).map((r, i) => new Option(
-        t("Test ", "独立题 ") + (i + 1) + (r.observed !== r.revised ? t(" · votes differ", " · 两次答案不同") : ""),
+        (r.strict ? t("Strict QA ", "严格查证 ") + (i + 1 - rows.filter(item => item.heldOut && !item.strict).length) : t("Test ", "独立题 ") + (i + 1)) + (r.observed !== r.revised ? t(" · changed", " · 结果变化") : ""),
         i + primary.length, false, index === i + primary.length)));
     el("pair").replaceChildren(...primary.map((_, i) => {
       const button = document.createElement("button");
@@ -90,11 +90,15 @@
       el("output").classList.toggle("lab-error", row.expected !== row.observed);
       const lines = [t("Expected", "预期") + "   " + row.expected,
         t("Original", "原始回答") + "   " + row.observed + (row.expected === row.observed ? "  ✓" : t("  ✕ mismatch", "  ✕ 误判"))];
-      if (row.revised) lines.push(t("Explicit criteria", "写清选项后") + "   " + row.revised +
+      if (row.strict) lines.push(t("Strict QA", "严格查证") + "   " + row.revised + (row.revised === row.expected ? "  ✓" : "  ✕"),
+        t("Confidence", "置信度") + "   " + row.confidence.toFixed(4), "",
+        t("Keep yes only at confidence ≥ 0.20. On 48 fresh cases, correct answers rose from 40 to 44.",
+          "置信度达到 0.20 才保留 yes。另测 48 题，答对数从 40 提到 44。"));
+      else if (row.revised) lines.push(t("Explicit criteria", "写清选项后") + "   " + row.revised +
         (row.revised === row.expected ? "  ✓" : "  ✕"), "", row.heldOut ? t("Held out. Original 69/72, revised 68/72 across three tasks.", "独立题。三个场景合计，原版 69/72，改写后 68/72。") : t("Development case. On 72 new cases the original got 69 right and the revision got 68.", "这是开发题。另测 72 道新题，原版答对 69 道，改写后答对 68 道。"));
       else if (row.question.criteria) lines.push("", ...Object.entries(row.question.criteria).map(([k, v]) => k + " — " + v));
       el("output").textContent = lines.join("\n");
-      el("command").textContent = row.revised ? "node examples/decisions/compare.mjs --details" : "node examples/decisions/run.mjs --scenario " + task + " --lang " + lang;
+      el("command").textContent = row.strict ? "node examples/decisions/calibrate.mjs --details" : row.revised ? "node examples/decisions/compare.mjs --details" : "node examples/decisions/run.mjs --scenario " + task + " --lang " + lang;
     }
   }
   const choose = name => { task = name; index = 0; show(); };

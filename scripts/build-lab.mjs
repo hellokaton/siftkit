@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { sample, scenarios } from "../examples/offline/samples.ts";
 import { selectCases } from "../examples/decisions/scenarios.mjs";
+import { strictQA } from "../examples/decisions/evidence.mjs";
 import { run } from "../examples/offline/recipes.ts";
 import { strict as assert } from "node:assert";
 import { runInNewContext } from "node:vm";
@@ -19,6 +20,13 @@ for (const [i, row] of JSON.parse(read("examples/decisions/holdout.json")).entri
   const id = [scenario, lang, i].join(".");
   const [observed, revised] = comparison[id];
   cases.push({ id, question: selectCases(scenario, lang)[0].question, expected, input, observed, revised, heldOut: true });
+}
+const qaAnswers = JSON.parse(read("examples/decisions/qa-results.json"));
+for (const [i, row] of JSON.parse(read("examples/decisions/qa-final.json")).entries()) {
+  const [observed, confidence] = qaAnswers[i];
+  cases.push({ id: "qa." + row.lang + ".final" + i, question: selectCases("qa", row.lang)[0].question,
+    expected: row.expected, input: row.input, observed, revised: strictQA(observed, confidence),
+    heldOut: true, strict: true, confidence });
 }
 const samples = {};
 for (const key of Object.keys(scenarios)) {
