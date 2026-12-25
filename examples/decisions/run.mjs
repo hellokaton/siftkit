@@ -4,9 +4,12 @@ import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { scenarios, selectCases } from "./scenarios.mjs";
 
+import { withCriteria } from "./criteria.mjs";
+
 const snapshot = new URL("./snapshot.json", import.meta.url);
 const usage = `node examples/decisions/run.mjs [--scenario NAME] [--lang en|zh] [--live]
   --input TEXT   Run one new input with --live --scenario NAME --lang en|zh. Use - for stdin.
+  --criteria     Use explicit descriptions for support, ticket or qa with --live.
   --save         Replace snapshot.json after a complete --live run of all built-in cases.
   NAME           ${Object.keys(scenarios).join(", ")}`;
 
@@ -61,11 +64,11 @@ export async function predict({ input, question }, send = post) {
 }
 
 export async function run(args, send = post, log = console.log) {
-  const { values: { scenario, lang, input, live, save, help } } = parseArgs({
+  const { values: { scenario, lang, input, live, save, help, criteria } } = parseArgs({
     args,
     options: {
       scenario: { type: "string" }, lang: { type: "string" }, input: { type: "string" },
-      live: { type: "boolean" }, save: { type: "boolean" }, help: { type: "boolean" },
+      criteria: { type: "boolean" }, live: { type: "boolean" }, save: { type: "boolean" }, help: { type: "boolean" },
     },
   });
   if (help) return log(usage);
@@ -73,6 +76,9 @@ export async function run(args, send = post, log = console.log) {
   if (lang !== undefined && !["en", "zh"].includes(lang)) throw new Error("Choose --lang en or zh");
   if (save && (!live || scenario || lang || input !== undefined)) throw new Error("--save requires a full --live run");
 
+  if (criteria && (!live || save || !["support", "ticket", "qa"].includes(scenario))) {
+    throw new Error("--criteria requires --live and --scenario support, ticket or qa without --save");
+  }
   let rows = selectCases(scenario, lang);
   if (input !== undefined) {
     if (!live || !scenario || !lang) throw new Error("--input requires --live --scenario NAME --lang en|zh");
@@ -81,6 +87,7 @@ export async function run(args, send = post, log = console.log) {
     rows = [{ id: `${scenario}.${lang}.custom`, question: rows[0].question, input: text }];
   }
 
+  if (criteria) rows = rows.map(withCriteria);
   const recorded = live ? null : JSON.parse(readFileSync(snapshot, "utf8"));
   const results = {};
   let matches = 0;

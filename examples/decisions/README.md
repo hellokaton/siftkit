@@ -51,3 +51,12 @@ node examples/decisions/run.mjs --live --scenario ticket --lang en --input 'Can 
 Custom input needs both filters and appears as `UNSCORED`. The client neither echoes nor saves your text. Use synthetic or redacted text and check your own server's logging policy. No result triggers a business action.
 
 Run `node examples/decisions/run.mjs --live` for a fresh comparison. Add `--save` **only** to replace the snapshot after a complete run of all built-in cases. Review any changes and update both tables before publishing. The snapshot retains just the label and confidence per case. A disagreement prints `FAIL` and the run continues. Invalid arguments, gateway errors or invalid answers stop the command with a nonzero exit code. The offline test checks the replay and client behavior, including the display of disagreements.
+
+[See the experiment and its regressions](../README.md). Replay the original and revised prompts side by side, then count how many disagreements go to review.
+
+```sh
+node examples/decisions/compare.mjs --details
+node examples/decisions/challenge.mjs --details
+```
+
+Both scripts accept `--live` to repeat inference. With `--live --save` each replaces its own recording after a full run. Try `run.mjs` with `--live --scenario support --lang en --criteria` to run the alternative prompt. This also works for `ticket` and `qa`.

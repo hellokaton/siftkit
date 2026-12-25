@@ -201,7 +201,7 @@ const BENCH = {
 const SIM = {
   suiteB: {
     local: { share: 100, acc: "95.63%", sift: 0, gem: 28.98, jev: 22.67, en: "100% local on Vulkan ($0 API cost). 0/18 benign FPR and 18/18 hard recall.", zh: "100% 本地核显推理（$0），良性误杀 0/18，高危召回 18/18。" },
-    conformal: { share: 91, acc: "96.25%", sift: 3.0, gem: 28.98, jev: 22.67, en: "9.7× cheaper than Gemini at identical 96.25% accuracy (0/18 benign FPR, 18/18 hard recall).", zh: "与 Gemini 持平 96.25% 准确率，API 月账单直降 9.7×。" },
+    conformal: { share: 91, acc: "96.25%", sift: 3.0, gem: 28.98, jev: 22.67, en: "9.7× cheaper than Gemini at identical 96.25% accuracy (0/18 benign FPR, 18/18 hard recall).", zh: "这组测试均为 96.25%，调用费约为 Gemini 的十分之一。" },
   },
   suiteA: {
     local: { share: 100, acc: "92.86%", sift: 0, gem: 30.82, jev: 23.69, en: "SiftJev-4B Q8_0 locally ties Gemini on the 100-item chronological real slice (81.0%) at $0.", zh: "本地 Q8_0 在 100 条真实时序子集上以 $0 追平 Gemini（81.0%）。" },
@@ -241,14 +241,18 @@ const CODE = {
 
 const I18N = {
   en: {
+    "nav.lab": "Try it",
+    "illustration": "Illustration · preset output",
+    "lab.title": "Try a real input.",
+    "lab.sub": "Run four HTML tools in your browser or inspect eight recorded decision tasks, including mistakes.",
     "nav.race": "Speed",
     "nav.system": "Architecture",
     "nav.bench": "Benchmarks",
     "nav.code": "Code",
-    "hero.badge": "v0.1.0 · CI passing · 11/11 blind audits verified",
+    "hero.badge": "v0.1.0 · View CI results",
     "hero.title": "Treat LLMs as compilers,<br/>not runtimes.",
     "hero.sub": "Turn a one-sentence spec and 40 labeled examples into a sub-10 KB, zero-dependency TypeScript classifier — and route only calibrated uncertainty to a local 4B model or budget-capped fallback.",
-    "hero.ctaPrimary": "Star on GitHub",
+    "hero.ctaPrimary": "Try the examples",
     "hero.ctaSecondary": "SiftJev-4B Weights",
     copy: "Copy",
     copied: "Copied",
@@ -292,14 +296,18 @@ const I18N = {
     "ack.title": "Acknowledgements",
   },
   zh: {
+    "nav.lab": "动手试",
+    "illustration": "流程示意 · 预设输出",
+    "lab.title": "自己动手试",
+    "lab.sub": "4 个网页处理场景可在浏览器里直接运行。另有 8 个判断场景，保留了本机实测的正确和错误回答。",
     "nav.race": "速度实测",
     "nav.system": "架构",
     "nav.bench": "基准榜单",
     "nav.code": "上手代码",
-    "hero.badge": "v0.1.0 · CI 全绿 · 11/11 盲测审计通过",
+    "hero.badge": "v0.1.0 · 查看 CI 结果",
     "hero.title": "把大模型当编译器，<br/>而不是运行时。",
     "hero.sub": "一句话规则 + 40 条样本，自动编译出不到 10 KB、零依赖的纯 TypeScript 分类器；只有校准后仍拿不准的开放语义题，才交给本地 4B 模型或带预算熔断的云端兜底。",
-    "hero.ctaPrimary": "GitHub 标星",
+    "hero.ctaPrimary": "试用中英文示例",
     "hero.ctaSecondary": "下载 SiftJev-4B",
     copy: "复制",
     copied: "已复制",
@@ -311,7 +319,7 @@ const I18N = {
     "race.sub": "同一批 HTML 网页、同一颗 CPU、热态 Markdown 提取。点击开跑，按 16× 慢动作回放真实 p50 耗时。",
     "race.btn": "开始延迟竞速",
     "race.note": "基于 442 页锁死盲测热态 CPU p50（siftdom 空载低至 2.72 ms）。比 Defuddle 快 14.3×，比 webxtract 快 22.9%。",
-    "bento.title": "四个锋利组件，零运行时冗余。",
+    "bento.title": "四个组件，各做一件事",
     "bento.sub": "既可以只把 6 KB 文件扔进 Worker，也可以起整套本地校准 System-1 网关。",
     "bento.router": "Split Conformal 灰区升级，内置 UTC+8 日预算熔断。",
     "sim.B": "安全 + 未见",
@@ -319,9 +327,9 @@ const I18N = {
     "sim.C": "中文社媒",
     "sim.local": "纯本地 $0",
     "sim.vol": "月调用量",
-    "bento.compile": "一句话规则 + 40 种子 → <10 KB 纯 TS。",
+    "bento.compile": "40 条样本生成小于 10 KB 的 TS 文件。",
     "bento.compileNote": "node:vm 沙箱 + SHA-256 锁盲测 + 零手写特征。当每类 15 条种子确实不够学时，Conformal 如实拒识交给二层，绝不瞎猜。",
-    "bento.siftdom": "中英网页提取 + 非文章陷阱拦截。",
+    "bento.siftdom": "提取中英文正文，筛掉目录页。",
     "bento.siftdomNote": "两阶段堆叠量化 GBDT + 一维维特比 DP，压缩后 65.67 KB 零依赖，直跑 Node / Bun / 浏览器 / CF Worker。",
     "bento.serve": "基于 llama.cpp 的本地单次 prefill 决策网关（0 输出 token）。",
     "bento.q4": "中文社媒 68.22%（第一）· 安全+未见 95.63% · ~595 ms",
@@ -333,18 +341,18 @@ const I18N = {
     "gap.siftdom": "WCXB 英文正文 F1 为 0.8961（低于 Defuddle 0.9252 和 webxtract 0.9202）；WCXB 标题 F1 为 0.9425；Defuddle 自家单测集 0.8571（较早期原型 -4.79 pp）。",
     "gap.siftjev": "纯文本（无视觉塔）。100 条 V1 时序子集 Q4_K_M 为 74.0%（Gemini 81.0%），Q8_0 以 81.0% 追平；纯文本预测爆款热度对所有模型都卡在 ~30%。",
     "gap.compile": "三分类未见仓库 Issue 分流（每类 15 种子）49.17%，略输正则 50.83%（-1.66 pp）——Split Conformal 100% 诚实拒识转交二层。",
-    "code.title": "拿来就跑，零依赖安装。",
+    "code.title": "免安装示例",
     "code.sub": "Node 22.6+ / Node 24+ 直接运行。",
     "pledge.title": "反作弊承诺",
-    "pledge.1": "所有盲测集在写特征与训练前完成 SHA-256 只读锁定。",
+    "pledge.1": "先用 SHA-256 固定盲测集，再做特征和训练。",
     "pledge.2": "训练、验证、盲测之间域名、作者、仓库与 ID 零重叠。",
-    "pledge.3": "严禁硬编码站点选择器或针对测试样例打补丁。",
+    "pledge.3": "禁用站点专属选择器，也不为单题改规则。",
     "pledge.4": "严禁同源教师自评，回退与短板同表公开。",
     "ack.title": "致谢",
   },
 };
 
-let lang = "en";
+let lang = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en";
 let stageKey = "compile";
 let benchKey = "siftdom";
 let simSuite = "suiteB";

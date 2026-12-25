@@ -1,0 +1,346 @@
+{
+  "support.en.yes": [
+    "yes",
+    "yes"
+  ],
+  "support.en.no": [
+    "yes",
+    "no"
+  ],
+  "support.zh.yes": [
+    "yes",
+    "yes"
+  ],
+  "support.zh.no": [
+    "yes",
+    "no"
+  ],
+  "ticket.en.bug": [
+    "help",
+    "bug"
+  ],
+  "ticket.en.feature": [
+    "feature",
+    "feature"
+  ],
+  "ticket.en.help": [
+    "help",
+    "help"
+  ],
+  "ticket.zh.bug": [
+    "bug",
+    "bug"
+  ],
+  "ticket.zh.feature": [
+    "feature",
+    "feature"
+  ],
+  "ticket.zh.help": [
+    "help",
+    "help"
+  ],
+  "qa.en.yes": [
+    "yes",
+    "yes"
+  ],
+  "qa.en.no": [
+    "no",
+    "no"
+  ],
+  "qa.zh.yes": [
+    "yes",
+    "yes"
+  ],
+  "qa.zh.no": [
+    "yes",
+    "no"
+  ],
+  "qa.zh.0": [
+    "no",
+    "no"
+  ],
+  "support.zh.1": [
+    "no",
+    "yes"
+  ],
+  "qa.en.2": [
+    "no",
+    "no"
+  ],
+  "ticket.en.3": [
+    "feature",
+    "feature"
+  ],
+  "ticket.en.4": [
+    "help",
+    "help"
+  ],
+  "qa.zh.5": [
+    "yes",
+    "yes"
+  ],
+  "ticket.zh.6": [
+    "feature",
+    "feature"
+  ],
+  "qa.zh.7": [
+    "no",
+    "no"
+  ],
+  "ticket.zh.8": [
+    "bug",
+    "bug"
+  ],
+  "qa.en.9": [
+    "yes",
+    "yes"
+  ],
+  "support.en.10": [
+    "no",
+    "no"
+  ],
+  "support.zh.11": [
+    "no",
+    "no"
+  ],
+  "support.zh.12": [
+    "yes",
+    "yes"
+  ],
+  "support.en.13": [
+    "yes",
+    "yes"
+  ],
+  "qa.en.14": [
+    "no",
+    "no"
+  ],
+  "ticket.en.15": [
+    "feature",
+    "feature"
+  ],
+  "support.zh.16": [
+    "yes",
+    "yes"
+  ],
+  "qa.zh.17": [
+    "yes",
+    "yes"
+  ],
+  "qa.en.18": [
+    "yes",
+    "yes"
+  ],
+  "support.zh.19": [
+    "no",
+    "no"
+  ],
+  "qa.en.20": [
+    "yes",
+    "yes"
+  ],
+  "support.en.21": [
+    "yes",
+    "yes"
+  ],
+  "ticket.zh.22": [
+    "help",
+    "help"
+  ],
+  "support.zh.23": [
+    "no",
+    "no"
+  ],
+  "ticket.zh.24": [
+    "feature",
+    "feature"
+  ],
+  "qa.zh.25": [
+    "no",
+    "no"
+  ],
+  "qa.en.26": [
+    "no",
+    "no"
+  ],
+  "support.zh.27": [
+    "yes",
+    "yes"
+  ],
+  "support.en.28": [
+    "no",
+    "no"
+  ],
+  "ticket.zh.29": [
+    "help",
+    "help"
+  ],
+  "support.zh.30": [
+    "yes",
+    "yes"
+  ],
+  "qa.zh.31": [
+    "no",
+    "no"
+  ],
+  "qa.en.32": [
+    "no",
+    "no"
+  ],
+  "support.zh.33": [
+    "yes",
+    "yes"
+  ],
+  "qa.en.34": [
+    "yes",
+    "yes"
+  ],
+  "qa.zh.35": [
+    "no",
+    "no"
+  ],
+  "ticket.en.36": [
+    "help",
+    "help"
+  ],
+  "support.en.37": [
+    "no",
+    "no"
+  ],
+  "ticket.zh.38": [
+    "help",
+    "help"
+  ],
+  "qa.en.39": [
+    "yes",
+    "yes"
+  ],
+  "support.en.40": [
+    "yes",
+    "yes"
+  ],
+  "support.en.41": [
+    "yes",
+    "yes"
+  ],
+  "support.zh.42": [
+    "yes",
+    "yes"
+  ],
+  "ticket.zh.43": [
+    "bug",
+    "bug"
+  ],
+  "qa.zh.44": [
+    "yes",
+    "yes"
+  ],
+  "ticket.zh.45": [
+    "bug",
+    "bug"
+  ],
+  "ticket.zh.46": [
+    "feature",
+    "feature"
+  ],
+  "ticket.zh.47": [
+    "bug",
+    "bug"
+  ],
+  "support.zh.48": [
+    "no",
+    "no"
+  ],
+  "ticket.zh.49": [
+    "feature",
+    "feature"
+  ],
+  "ticket.en.50": [
+    "bug",
+    "bug"
+  ],
+  "qa.zh.51": [
+    "yes",
+    "yes"
+  ],
+  "support.en.52": [
+    "no",
+    "no"
+  ],
+  "ticket.en.53": [
+    "bug",
+    "bug"
+  ],
+  "qa.en.54": [
+    "yes",
+    "yes"
+  ],
+  "qa.en.55": [
+    "no",
+    "no"
+  ],
+  "ticket.zh.56": [
+    "help",
+    "help"
+  ],
+  "ticket.en.57": [
+    "bug",
+    "bug"
+  ],
+  "ticket.en.58": [
+    "help",
+    "help"
+  ],
+  "ticket.en.59": [
+    "feature",
+    "feature"
+  ],
+  "support.zh.60": [
+    "yes",
+    "no"
+  ],
+  "support.en.61": [
+    "no",
+    "yes"
+  ],
+  "ticket.en.62": [
+    "feature",
+    "feature"
+  ],
+  "qa.en.63": [
+    "yes",
+    "yes"
+  ],
+  "qa.zh.64": [
+    "yes",
+    "yes"
+  ],
+  "support.en.65": [
+    "yes",
+    "yes"
+  ],
+  "support.en.66": [
+    "yes",
+    "yes"
+  ],
+  "qa.zh.67": [
+    "yes",
+    "yes"
+  ],
+  "ticket.en.68": [
+    "bug",
+    "bug"
+  ],
+  "support.en.69": [
+    "no",
+    "no"
+  ],
+  "ticket.en.70": [
+    "help",
+    "help"
+  ],
+  "qa.zh.71": [
+    "yes",
+    "yes"
+  ]
+}

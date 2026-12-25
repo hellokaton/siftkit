@@ -11,6 +11,19 @@ From a `6.4–65 KB` pure-TypeScript GBDT running in `0.01–5 ms` on CPU to a l
 
 English · [简体中文](./README.zh-CN.md)
 
+## Start with a mistake
+
+A customer asks about a deadline and wants to keep a booking. The model suggests cancelling it. A change to the options fixed this case but got one fewer answer right on fresh examples.
+
+[Read the experiment and reproduce it](examples/README.md) · [Try 12 bilingual recipes](https://siftkit.hellokaton.me/?demo=support&lang=en&case=2#lab)
+
+```sh
+node examples/offline/run.ts feed --lang en
+node examples/decisions/compare.mjs
+```
+
+The first command runs extraction locally. The second replays a paired experiment. Use Node 24 or 22.18+ with no model download.
+
 ---
 
 ## Thesis
@@ -98,7 +111,7 @@ All scores below come from **cryptographically locked, domain/author-disjoint bl
 
 ## Quickstart
 
-### 1. Run all package smoke & contract tests (`0` npm installs required on Node 22.6+ / 24+)
+### 1. Run all package smoke & contract tests (`0` npm installs required on Node 22.18+ / 24+)
 
 ```bash
 node packages/siftdom/tests/smoke.test.ts

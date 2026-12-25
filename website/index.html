@@ -31,6 +31,7 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
+        <a href="#lab" data-i18n="nav.lab">Try it</a>
         <a href="#race" data-i18n="nav.race">Speed</a>
         <a href="#bento" data-i18n="nav.system">Architecture</a>
         <a href="#benchmarks" data-i18n="nav.bench">Benchmarks</a>
@@ -55,7 +56,7 @@
       <div class="hero-copy">
         <a class="status-pill" href="https://github.com/hellokaton/siftkit/actions/workflows/ci.yml" target="_blank" rel="noreferrer">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.badge">v0.1.0 · CI passing · 11/11 blind audits verified</span>
+          <span data-i18n="hero.badge">v0.1.0 · View CI results</span>
         </a>
 
         <h1 class="hero-title" data-i18n-html="hero.title">
@@ -67,8 +68,8 @@
         </p>
 
         <div class="hero-cta">
-          <a class="btn-primary" href="https://github.com/hellokaton/siftkit" target="_blank" rel="noreferrer">
-            <span data-i18n="hero.ctaPrimary">Star on GitHub</span>
+          <a class="btn-primary" href="#lab">
+            <span data-i18n="hero.ctaPrimary">Try the examples</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6"/>
             </svg>
@@ -95,7 +96,7 @@
       <div class="hero-stage glow-card">
         <div class="stage-chrome">
           <div class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="stage-tabs" role="tablist" aria-label="Live preview mode">
+          <div class="stage-tabs" role="tablist" aria-label="Illustrated examples">
             <button class="stage-tab active" type="button" data-stage="compile">sift-compile</button>
             <button class="stage-tab" type="button" data-stage="extract">siftdom</button>
             <button class="stage-tab" type="button" data-stage="decide">SiftJev-4B</button>
@@ -107,6 +108,7 @@
           </button>
         </div>
 
+        <small class="stage-note" data-i18n="illustration">Illustration · preset output</small>
         <div id="stage-body" class="stage-body" aria-live="polite"></div>
 
         <div class="stage-footer">
@@ -134,6 +136,45 @@
         <span class="proof-val mono">~$3.88</span>
         <span class="proof-lbl" data-i18n="strip.4">Total training + benchmark lab spend</span>
       </div>
+    </section>
+
+    <section id="lab" class="section container" aria-labelledby="lab-title">
+      <div class="section-head">
+        <div>
+          <h2 id="lab-title" data-i18n="lab.title">Try a real input.</h2>
+          <p class="section-sub" data-i18n="lab.sub">Run four HTML tools in your browser or inspect eight recorded decision tasks, including mistakes.</p>
+        </div>
+        <a id="lab-guide" class="lab-link" href="https://github.com/hellokaton/siftkit/tree/main/examples">Code &amp; method ↗</a>
+      </div>
+      <div id="lab-frame" hidden>
+        <div class="lab-bar">
+          <div id="lab-modes" class="lab-group">
+            <button type="button" id="lab-local">siftdom</button>
+            <button type="button" id="lab-replay">SiftJev-4B</button>
+          </div>
+          <select id="lab-task" aria-label="Task"></select>
+          <div class="lab-group" id="lab-pair"></div>
+        </div>
+        <div id="lab-extra" hidden><select id="lab-more"></select></div>
+        <p id="lab-prompt"></p>
+        <div class="lab-panels">
+          <div>
+            <label for="lab-input" id="lab-input-label"></label>
+            <textarea id="lab-input" spellcheck="false" maxlength="24000" autocomplete="off"></textarea>
+          </div>
+          <div>
+            <div id="lab-result-label"></div>
+            <pre id="lab-output" aria-live="polite"></pre>
+          </div>
+        </div>
+        <div class="lab-bar lab-bottom">
+          <button id="lab-run" class="btn-primary" type="button">Run</button>
+          <button id="lab-restore" type="button"></button>
+          <a class="lab-link" id="lab-link"></a>
+        </div>
+        <div class="lab-cli"><code id="lab-command"></code></div>
+      </div>
+      <p id="lab-missing">Build the local lab with <code>npm run build:lab</code> · 请先在仓库根目录运行构建命令。</p>
     </section>
 
     <!-- INTERACTIVE LATENCY RACE -->
@@ -423,5 +464,7 @@
   </footer>
 
   <script src="./app.js" defer></script>
+  <script src="./lab-data.js" defer></script>
+  <script src="./lab.js" defer></script>
 </body>
 </html>

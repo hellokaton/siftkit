@@ -21,7 +21,9 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "node packages/siftdom/tests/smoke.test.ts && node packages/sift-router/tests/router.test.ts && node packages/sift-serve/gateway/contract-test.ts",
-    "check:python": "python3 -m py_compile packages/sift-compile/sift/compiler.py packages/sift-compile/eval.py packages/sift-router/examples/04_python_client.py"
+    "test": "node packages/siftdom/tests/smoke.test.ts && node packages/sift-router/tests/router.test.ts && node packages/sift-serve/gateway/contract-test.ts && npm run test:examples",
+    "check:python": "python3 -m py_compile packages/sift-compile/sift/compiler.py packages/sift-compile/eval.py packages/sift-router/examples/04_python_client.py",
+    "build:lab": "node scripts/build-lab.mjs",
+    "test:examples": "node examples/offline/test.ts && node examples/decisions/test.mjs && node examples/decisions/compare.mjs && node examples/decisions/challenge.mjs && npm run build:lab && node --check website/lab.js"
   }
 }

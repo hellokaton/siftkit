@@ -11,6 +11,19 @@
 
 [English](./README.md) · 简体中文
 
+## 先试一条会判错的请求
+
+顾客问最晚什么时候能退，同时要求保留名额。模型却建议取消。改写选项后这题答对了，换一批题却多错了一道。
+
+[看完整对照和方法](examples/README.zh-CN.md) · [试 12 个中英文场景](https://siftkit.hellokaton.me/?demo=support&lang=zh&case=2#lab)
+
+```sh
+node examples/offline/run.ts feed --lang zh
+node examples/decisions/compare.mjs
+```
+
+第一条在本机提取网页，第二条离线回放两种问法的实测回答。使用 Node 24 或 22.18+，无需下载模型。
+
 ---
 
 ## 核心理念：把大模型当「编译器」，不当「运行时」

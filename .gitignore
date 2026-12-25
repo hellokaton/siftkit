@@ -33,3 +33,6 @@ node_modules/
 dist/
 coverage/
 .DS_Store
+
+# Built from the same sources as the CLI examples
+website/lab-data.js

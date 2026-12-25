@@ -51,3 +51,12 @@ node examples/decisions/run.mjs --live --scenario ticket --lang zh --input '能�
 自定义输入需要同时指定场景和语言，结果标为 `UNSCORED`，不计分。客户端不会回显或保存这段文本。请使用虚构或脱敏内容，并确认本机服务的日志设置。脚本不会根据结果执行任何业务操作。
 
 运行 `node examples/decisions/run.mjs --live` 可以重新实测全部样本。只有加上 `--save` 且全部内置样本跑完，才会替换快照。快照每条只保存标签和置信度。发布前请核对变化，同步更新两种语言的表格。预期与实测不符会显示 `FAIL` 并继续运行。参数错误、服务异常或返回值无效时，命令以非零状态退出。离线测试会验证回放和客户端行为，包括错例是否如实显示。
+
+[查看完整实验和失败案例](../README.zh-CN.md)。用下面的命令逐条回放原版和改写版，再检查两次判断不一致时的复核量。
+
+```sh
+node examples/decisions/compare.mjs --details
+node examples/decisions/challenge.mjs --details
+```
+
+两个脚本加 `--live` 可以重新推理，加 `--live --save` 会在全量完成后替换对应的实测记录。原始示例的 `run.mjs` 另支持 `--live --scenario support --lang zh --criteria`，把场景换成 `ticket` 或 `qa` 也可以。
