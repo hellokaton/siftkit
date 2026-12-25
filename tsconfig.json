@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": [
+    "packages/siftdom/src/**/*.ts",
+    "packages/sift-router/src/**/*.ts",
+    "packages/sift-serve/gateway/**/*.ts",
+    "examples/offline/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "**/dist/**"]
+}

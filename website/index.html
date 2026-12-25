@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>siftkit — Calibrated Tiny Models &amp; Zero-Dep Extractors</title>
+  <meta name="description" content="Save your LLM for writing. Run 6.4–65 KB zero-dep TypeScript classifiers &amp; extractors and a calibrated local 4B model in prod." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261225h" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261225h" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261225h" />
+  <link rel="manifest" href="./site.webmanifest?v=20261225h" />
+  <meta property="og:title" content="siftkit — Tiny Models in TS" />
+  <meta property="og:description" content="6.4–65 KB zero-dep TypeScript extractors &amp; calibrated local SiftJev-4B. 170 live EN/ZH examples &amp; public failure replays." />
+  <meta property="og:url" content="https://siftkit.hellokaton.me" />
+  <meta property="og:type" content="website" />
+  <link rel="preload" href="./fonts/silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css?v=20261225i" />
+  <script>
+    if (new URLSearchParams(location.search).get("lang") === "zh") {
+      document.documentElement.classList.add("is-zh-pending");
+      setTimeout(function () { document.documentElement.classList.remove("is-zh-pending"); }, 400);
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top"><svg class="brand-mark" viewBox="9 16.5 46 31" width="21" height="14" aria-hidden="true"><rect x="9.75" y="17.25" width="6.5" height="6.5" rx="1" fill="#898989"/><rect x="19.25" y="17.25" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/><rect x="28.75" y="17.25" width="6.5" height="6.5" rx="1" fill="#f5f5f5"/><rect x="38.25" y="17.25" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/><rect x="47.75" y="17.25" width="6.5" height="6.5" rx="1" fill="#898989"/><rect x="19.25" y="28.75" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/><rect x="28.75" y="28.75" width="6.5" height="6.5" rx="1" fill="#f5f5f5"/><rect x="38.25" y="28.75" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/><rect x="28.75" y="40.25" width="6.5" height="6.5" rx="1" fill="#f5f5f5"/></svg><span>SIFTKIT</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#lab" data-i18n="nav.lab">LAB</a>
+        <a href="#replay" data-i18n="nav.replay">REPLAY</a>
+        <a href="#bench" data-i18n="nav.bench">BENCH</a>
+        <a href="#cli" data-i18n="nav.cli">CLI</a>
+        <a href="https://github.com/hellokaton/siftkit" target="_blank" rel="noreferrer">GITHUB ↗</a>
+        <button class="sq-btn" id="lang-btn" type="button" aria-label="Switch language">中文</button>
+      </nav>
+    </header>
+    <nav class="mobile-nav" aria-label="Section shortcuts">
+      <a href="#lab" data-i18n="nav.lab">LAB</a>
+      <a href="#replay" data-i18n="nav.replay">REPLAY</a>
+      <a href="#bench" data-i18n="nav.bench">BENCH</a>
+      <a href="#cli" data-i18n="nav.cli">CLI</a>
+    </nav>
+
+    <main id="top">
+      <!-- COBE-inspired dark pixel hero -->
+      <section class="hero" aria-label="Overview">
+        <div class="hero-copy">
+          <h1 data-i18n-html="hero.title">TINY<br />MODELS<br />IN&nbsp;TS.</h1>
+          <p class="tagline" data-i18n="hero.sub">
+            Save your LLM for writing. Compile narrow jobs into 6.4–65 KB of zero-dep TypeScript, and only wake a local SiftJev-4B when it's genuinely unsure.
+          </p>
+
+          <div class="mode-switch" role="tablist" aria-label="Model tier preview">
+            <button class="m-btn active" type="button" role="tab" aria-selected="true" data-tier="siftdom" data-i18n="tier.siftdom">L1 · 65 KB</button>
+            <button class="m-btn" type="button" role="tab" aria-selected="false" data-tier="compile" data-i18n="tier.compile">L1 · 6.4 KB</button>
+            <button class="m-btn" type="button" role="tab" aria-selected="false" data-tier="jev" data-i18n="tier.jev">L2 · 4B Sphere</button>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-k" data-i18n="spec.size">SIZE</div>
+              <div class="spec-v" id="sp-size">65.67 KB</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">P50</div>
+              <div class="spec-v" id="sp-lat">2.7 ms</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k" data-i18n="spec.cost">API / 1M</div>
+              <div class="spec-v" id="sp-cost">$0.00</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="cta" href="#lab" data-i18n="hero.ctaLab">OPEN LIVE LAB ↓</a>
+            <button class="ghost" id="hero-install" type="button" data-copy="npm i siftdom">npm i siftdom</button>
+            <a class="ghost" href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer" data-i18n="hero.ctaHf">HF WEIGHTS ↗</a>
+          </div>
+          <p class="hero-foot" data-i18n="hero.foot">*Local inference uses $0 API fees (hardware power excluded). Text-only checkpoint.</p>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-frame">
+            <canvas id="orb" width="840" height="840" aria-label="Interactive 3D dot-matrix compression sculpture"></canvas>
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+          </div>
+          <div class="canvas-cap">
+            <span id="orb-label">L1 SIFTDOM · 480-NODE SHELL</span>
+            <span data-i18n="canvas.drag">DRAG TO ROTATE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clear 3-second value proposition for first-time visitors -->
+      <section class="sec compact" id="what">
+        <div class="sec-head">
+          <h2 data-i18n="what.title">WHAT IT DOES</h2>
+          <p class="sec-desc" data-i18n="what.sub">
+            Three practical jobs you can drop into any TypeScript app today — without waiting on a slow LLM API.
+          </p>
+        </div>
+        <div class="what-grid">
+          <div class="what-item">
+            <div class="what-tag">siftdom · 65.7 KB</div>
+            <h3 data-i18n="what.1.t">Clean articles out of messy HTML</h3>
+            <p data-i18n="what.1.d">Feed raw HTML, get Markdown, title, date, and a real-article check in ~3 ms on CPU. Rejects 92% of non-article traps.</p>
+          </div>
+          <div class="what-item">
+            <div class="what-tag">sift-compile · &lt;10 KB</div>
+            <h3 data-i18n="what.2.t">Compile 40 examples into pure TS</h3>
+            <p data-i18n="what.2.d">Describe a narrow rule plus 40 labeled samples, get a tiny zero-dep TypeScript classifier running in microseconds.</p>
+          </div>
+          <div class="what-item">
+            <div class="what-tag">sift-router + SiftJev-4B</div>
+            <h3 data-i18n="what.3.t">Escalate only when unsure</h3>
+            <p data-i18n="what.3.d">Run everyday yes/no and routing locally at $0 API cost. Uncertain items go to a fallback API (with a hard daily cap) or human review.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Locked-Suite Batch Throughput Visualizer (1 dot = 1 real item) -->
+      <section class="sec" id="batch">
+        <div class="sec-head">
+          <h2 data-i18n="batch.title">REAL BATCH REPLAY</h2>
+          <p class="sec-desc" data-i18n="batch.sub">
+            One dot equals one real locked-blind item. Watch how Split Conformal routing keeps routine traffic local at $0 and only escalates uncertain items.
+          </p>
+        </div>
+
+        <div class="batch-shell">
+          <div class="batch-bar">
+            <div class="batch-tabs" role="tablist" aria-label="Benchmark dataset">
+              <button class="c-tab active" type="button" role="tab" aria-selected="true" data-batch="suiteB">Suite B · 160</button>
+              <button class="c-tab" type="button" role="tab" aria-selected="false" data-batch="suiteA">Suite A · 280</button>
+              <button class="c-tab" type="button" role="tab" aria-selected="false" data-batch="suiteC">Suite C · 450</button>
+              <button class="c-tab" type="button" role="tab" aria-selected="false" data-batch="html">HTML · 442</button>
+            </div>
+            <button class="sq-btn" id="batch-replay" type="button" data-i18n="batch.replay">↻ REPLAY</button>
+          </div>
+
+          <div class="batch-canvas-wrap">
+            <canvas id="batch-canvas" width="960" height="196" aria-label="Batch routing dot matrix visualization"></canvas>
+          </div>
+
+          <div class="batch-legend">
+            <span class="bl-item"><i class="bl-sq local" aria-hidden="true"></i><span data-i18n="batch.legLocal">LOCAL ($0 API)</span></span>
+            <span class="bl-item"><i class="bl-sq cloud" aria-hidden="true"></i><span data-i18n="batch.legCloud">ESCALATED (API)</span></span>
+            <span class="bl-item bl-note" id="batch-note"></span>
+          </div>
+
+          <div class="batch-kpis">
+            <div class="bk-cell">
+              <div class="bk-k" data-i18n="batch.kTotal">PROCESSED</div>
+              <div class="bk-v" id="bk-total">0</div>
+              <div class="bk-sub" id="bk-total-sub"></div>
+            </div>
+            <div class="bk-cell">
+              <div class="bk-k" data-i18n="batch.kLocal">LOCAL ($0)</div>
+              <div class="bk-v" id="bk-local">0%</div>
+              <div class="bk-sub" id="bk-local-sub"></div>
+            </div>
+            <div class="bk-cell">
+              <div class="bk-k" data-i18n="batch.kAcc">ACCURACY</div>
+              <div class="bk-v" id="bk-acc">—</div>
+              <div class="bk-sub" id="bk-acc-sub"></div>
+            </div>
+            <div class="bk-cell">
+              <div class="bk-k" id="bk-eff-k" data-i18n="batch.kEff">COST / 1M</div>
+              <div class="bk-v" id="bk-eff">—</div>
+              <div class="bk-sub" id="bk-eff-sub"></div>
+            </div>
+          </div>
+
+          <div class="batch-foot">
+            <span data-i18n="batch.foot">Exact counts, accuracies, p50 latencies, and costs from locked blind suites (dot positions shuffled for display).</span>
+            <a href="https://github.com/hellokaton/siftkit/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noreferrer">BENCHMARKS.md ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Failure & Strict QA Highlights Matrix -->
+      <section class="sec" id="replay">
+        <div class="sec-head">
+          <h2 data-i18n="replay.title">WHERE IT SHINES &amp; SLIPS</h2>
+          <p class="sec-desc" data-i18n="replay.sub">
+            Real EN/ZH runs showing why we pair tiny models with deterministic checks and human confirmation. Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), Strict QA (40/48 → 44/48).
+          </p>
+        </div>
+
+        <div class="matrix-filters" role="group" aria-label="Filter highlights">
+          <button class="f-btn active" type="button" data-mfilter="all" data-i18n="mf.all">ALL (9)</button>
+          <button class="f-btn" type="button" data-mfilter="qa" data-i18n="mf.qa">STRICT QA +8.3 PP</button>
+          <button class="f-btn" type="button" data-mfilter="reg" data-i18n="mf.reg">REGRESSIONS</button>
+          <button class="f-btn" type="button" data-mfilter="miss" data-i18n="mf.miss">HARD MISSES</button>
+        </div>
+
+        <div class="matrix" id="matrix"></div>
+        <div class="detail-strip" id="detail-strip" aria-live="polite"></div>
+      </section>
+
+      <!-- Live Interactive Lab (real browser siftdom + 170 EN/ZH cases via lab.js) -->
+      <section class="sec" id="lab">
+        <div class="sec-head">
+          <h2 data-i18n="lab.title">INTERACTIVE LAB</h2>
+          <p class="sec-desc" data-i18n="lab.sub">
+            Edit HTML live in your browser with the real 65 KB siftdom engine (nothing leaves your device), or replay 170 recorded SiftJev-4B Q4_K_M decisions.
+          </p>
+        </div>
+
+        <p class="lab-missing" id="lab-missing" data-i18n="lab.loading">
+          Loading interactive browser engine &amp; 170 EN/ZH cases on demand…
+        </p>
+
+        <div class="lab-frame" id="lab-frame" hidden>
+          <div class="lab-toolbar">
+            <div class="lab-toolbar-left">
+              <div class="lab-mode" role="group" aria-label="Lab mode">
+                <button class="mode-opt" id="lab-local" type="button" aria-pressed="true">Run in browser</button>
+                <button class="mode-opt" id="lab-replay" type="button" aria-pressed="false">4B replay</button>
+              </div>
+              <div class="lab-selects">
+                <div class="select-wrap">
+                  <select class="lab-select" id="lab-task" aria-label="Task"></select>
+                </div>
+                <span class="select-wrap" id="lab-extra" hidden>
+                  <select class="lab-select" id="lab-more" aria-label="Independent cases"></select>
+                </span>
+              </div>
+            </div>
+            <div class="lab-toolbar-right">
+              <button class="ghost sm" id="lab-restore" type="button">Reset</button>
+              <button class="cta sm" id="lab-run" type="button">Run HTML</button>
+            </div>
+          </div>
+
+          <div class="lab-subbar">
+            <div class="lab-pair" id="lab-pair"></div>
+            <span class="lab-live-badge"><span class="pulse-dot" id="lab-pulse" aria-hidden="true"></span><span id="lab-prompt"></span></span>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-pane">
+              <div class="lab-head-row">
+                <div class="lab-label" id="lab-input-label">HTML · editable · stays on device</div>
+                <span class="lab-auto-hint" id="lab-auto-hint" data-i18n="lab.autoHint">Auto-runs as you edit</span>
+              </div>
+              <textarea class="lab-textarea" id="lab-input" spellcheck="false" maxlength="24000" autocomplete="off" aria-labelledby="lab-input-label"></textarea>
+            </div>
+            <div class="lab-pane">
+              <div class="lab-head-row">
+                <div class="lab-label-group">
+                  <div class="lab-label" id="lab-result-label">Local output · siftdom</div>
+                  <span class="lab-status-chip" id="lab-status-chip" aria-hidden="true">LIVE</span>
+                </div>
+                <button class="mini-btn" id="lab-copy-out" type="button" data-i18n="ui.copy">COPY</button>
+              </div>
+              <!-- Dual-block syntax-highlighted renderer fed safely from #lab-output textContent -->
+              <div class="lab-cards" id="lab-cards" aria-live="polite"></div>
+              <pre class="lab-output" id="lab-output" hidden></pre>
+            </div>
+          </div>
+
+          <div class="lab-footer">
+            <div class="lab-cmd-wrap">
+              <span class="lab-cmd-prompt" aria-hidden="true">$</span>
+              <code class="lab-cmd" id="lab-command"></code>
+              <button class="mini-btn" id="lab-copy-cmd" type="button" data-i18n="ui.copy">COPY</button>
+            </div>
+            <div class="lab-links">
+              <a id="lab-link" href="#lab">Link to original example ↗</a>
+              <a id="lab-guide" href="https://github.com/hellokaton/siftkit/blob/main/examples/README.md" target="_blank" rel="noreferrer">Source &amp; method ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benchmarks & Honest Gaps -->
+      <section class="sec" id="bench">
+        <div class="sec-head">
+          <h2 data-i18n="bench.title">BLIND SCORES &amp; GAPS</h2>
+          <p class="sec-desc" data-i18n="bench.sub">
+            SHA-256 locked before coding. Zero domain, author, or ID overlap. Losses and quantization levels are shown next to wins.
+          </p>
+        </div>
+
+        <div class="b-grid" id="bench-grid"></div>
+
+        <div class="suite-wrap">
+          <div class="suite-head">
+            <h3 data-i18n="suite.title">SiftJev-4B + Conformal Cascade vs Decision APIs</h3>
+            <span class="swipe-hint" data-i18n="ui.swipe">← swipe table →</span>
+          </div>
+          <div class="tbl-scroll">
+            <table class="data-tbl">
+              <thead>
+                <tr>
+                  <th data-i18n="th.suite">BLIND SUITE</th>
+                  <th class="num" data-i18n="th.local">LOCAL 4B ($0)</th>
+                  <th class="num" data-i18n="th.router">CONFORMAL (α=0.10)</th>
+                  <th class="num">gemini-decision-2</th>
+                  <th class="num">jev-1.16.0</th>
+                  <th class="num" data-i18n="th.savings">SAVINGS</th>
+                </tr>
+              </thead>
+              <tbody id="suite-body"></tbody>
+            </table>
+          </div>
+          <p class="suite-note" data-i18n="suite.note">
+            Every standalone figure explicitly lists Q4_K_M or Q8_0. Suite A standalone Q4_K_M is 90.71% (ECE 0.0200); Q8_0 is 92.86% (tying Gemini on the 100-item chronological real slice at 81.0%).
+          </p>
+        </div>
+      </section>
+
+      <!-- CLI Quickstart -->
+      <section class="sec" id="cli">
+        <div class="sec-head">
+          <h2 data-i18n="cli.title">RUN LOCALLY</h2>
+          <p class="sec-desc" data-i18n="cli.sub">
+            Runs directly on Node 22.18+ / Node 24+ from the cloned repo — zero npm installs, zero API keys, zero GPU required for Tier 1.
+          </p>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-bar">
+            <div class="code-tabs" role="tablist">
+              <button class="c-tab active" type="button" data-code="npm">npm</button>
+              <button class="c-tab" type="button" data-code="agent">agent</button>
+              <button class="c-tab" type="button" data-code="offline">examples</button>
+              <button class="c-tab" type="button" data-code="extract">siftdom.ts</button>
+              <button class="c-tab" type="button" data-code="strict">qa-strict</button>
+              <button class="c-tab" type="button" data-code="compile">sift-compile</button>
+              <button class="c-tab" type="button" data-code="route">router.ts</button>
+            </div>
+            <button class="sq-btn" id="copy-btn" type="button" data-i18n="ui.copy">COPY</button>
+          </div>
+          <pre class="code-view" id="code-view"></pre>
+          <div class="code-foot">
+            <a href="./llms.txt" target="_blank" rel="noreferrer">llms.txt ↗</a>
+            <a href="https://github.com/hellokaton/siftkit/blob/main/docs/AGENT_GUIDE.md" target="_blank" rel="noreferrer" data-i18n="cli.agentGuide">Agent Guide ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Anti-Cheat Pledge & Acknowledgements -->
+      <section class="sec last">
+        <div class="two-col">
+          <div>
+            <h2 class="sm-h2" data-i18n="pledge.title">ANTI-CHEAT PLEDGE</h2>
+            <ul class="mono-list" id="pledge-list"></ul>
+          </div>
+          <div>
+            <h2 class="sm-h2" data-i18n="ack.title">ACKNOWLEDGEMENTS</h2>
+            <ul class="mono-list" id="ack-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>APACHE-2.0 · <a href="https://github.com/hellokaton/siftkit" target="_blank" rel="noreferrer">HELLOKATON/SIFTKIT</a></span>
+      <span data-i18n="foot.right">VERIFIED BLIND SUITES · NO MARKETING GLOW</span>
+    </footer>
+  </div>
+
+  <script src="./app.js?v=20261225i" defer></script>
+</body>
+</html>

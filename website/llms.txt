@@ -1,0 +1,35 @@
+# siftkit
+
+> Calibrated tiny models, zero-dependency TypeScript extractors, and Split Conformal cascade routing for AI-native apps.
+
+Website: https://siftkit.hellokaton.me
+Repository: https://github.com/hellokaton/siftkit
+License: Apache-2.0
+Node requirement (repo scripts): ^22.18.0 || >=24.0.0
+
+## Published npm Packages (0 runtime dependencies, full .d.ts types)
+
+- `siftdom` (`npm install siftdom`): Bilingual (ZH/EN) HTML article, Markdown, title, `publishedAt`, and `isArticle` extractor (`65.67 KB` gzipped, `2.72–5.32 ms` warm CPU p50).
+  - Usage: `import { extractSync } from "siftdom"; const res = extractSync(html, { url, formats: ["text", "markdown"] });`
+- `sift-router` (`npm install sift-router`): 3-tier calibrated decision cascade SDK (`noul`, `choice`, `score`, Split Conformal & Mondrian gating, safety check, UTC+8 daily USD circuit breaker).
+  - Usage: `import { CascadeRouter, choice, noul } from "sift-router";`
+
+## Monorepo Components (source / self-hosted)
+
+- `packages/sift-serve`: Local HTTP gateway wrapping `llama.cpp` (Vulkan / Metal / CUDA / CPU) for `SiftJev-4B` (`/v1/decisions`) and optional `Qwen3Guard-Gen-0.6B` (`/v1/moderation`).
+- `packages/sift-compile`: Task-agnostic compiler (`1-sentence spec + 30–50 seeds -> <10 KB zero-dep .ts classifier` with Split Conformal abstention).
+- Model weights: https://huggingface.co/hellokaton/SiftJev-4B-GGUF (`Q4_K_M`, `2.55 GiB`, text-only, 0 output tokens).
+
+## Verified Key Facts & Honest Limits
+
+- `siftdom`: WebMainBench zero-shot Body F1 `0.9011` (`n=158`, #1 ZH & EN), Trap Specificity `92.21%` (`n=77`), ZH News `0.9678`. Honest gaps: WCXB EN body `0.8961` (vs Defuddle `0.9252`), WCXB title `0.9425` (vs webxtract `0.9565`).
+- `SiftJev-4B` + `sift-router` (`α=0.10`): Suite B Safety+Unseen `96.25%` (`9.7×` cheaper, `Q4_K_M` standalone `95.63%`), Suite A Cross-Domain `93.57%` (`8.4×` cheaper, `Q8_0` standalone `92.86%` / `Q4_K_M` `90.71%`), Suite C Real ZH Social `72.00%` (`1.9×` cheaper, `Q4_K_M` standalone `68.22%` #1).
+- Interactive bilingual lab (170 cases): Holdout `69/72 → 68/72` (prompt rewrite regressed 2 items), Challenge `63/72 → 63/72`, Strict QA single-pass (`confidence >= 0.20` for `yes`, 0 extra calls) `40/48 → 44/48` (`falseYes: 6 → 1`, `falseNo: 2 → 3`).
+
+## Agent Rules
+
+- Handle deterministic checks (URLs, regexes, arithmetic, exact date math) in code, not in a 4B single-prefill model.
+- Always require explicit user confirmation before executing high-stakes actions (cancel, refund, delete).
+- Full agent guide: https://github.com/hellokaton/siftkit/blob/main/docs/AGENT_GUIDE.md
+- Benchmarks: https://github.com/hellokaton/siftkit/blob/main/docs/BENCHMARKS.md
+- Releasing: https://github.com/hellokaton/siftkit/blob/main/docs/RELEASING.md

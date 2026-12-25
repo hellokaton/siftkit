@@ -1,0 +1,43 @@
+# systemd --user unit for sift-serve (SiftJev-4B + Qwen3Guard-Gen-0.6B on Vulkan/CPU).
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp systemd/sift-serve.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now sift-serve.service
+
+[Unit]
+Description=sift-serve Local System-1 Decision & Safety Gateway (SiftJev-4B + Qwen3Guard-0.6B)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+PIDFile=%h/siftkit/packages/sift-serve/.run/gateway.pid
+WorkingDirectory=%h/siftkit/packages/sift-serve
+Environment=MODEL_PATH=%h/siftkit/models/SiftJev-4B-Q4_K_M.gguf
+Environment=GUARD_MODEL_PATH=%h/siftkit/models/Qwen3Guard-Gen-0.6B.Q8_0.gguf
+Environment=DEVICE_MODE=vulkan
+Environment=THREADS=12
+Environment=CTX_SIZE=4096
+Environment=UBATCH_SIZE=2048
+Environment=GATEWAY_HOST=127.0.0.1
+Environment=GATEWAY_PORT=8088
+Environment=LLAMA_PORT=18090
+Environment=GUARD_PORT=18091
+Environment=SYSTEMONE_BACKEND=auto
+Environment=PROMPT_FORMAT=jevany-letter
+Environment=SAFETY_GATE_DEFAULT=off
+
+MemoryMax=8G
+MemoryHigh=6G
+OOMScoreAdjust=300
+
+ExecStart=%h/siftkit/packages/sift-serve/scripts/start.sh
+ExecStop=%h/siftkit/packages/sift-serve/scripts/stop.sh
+KillMode=control-group
+TimeoutStartSec=90
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

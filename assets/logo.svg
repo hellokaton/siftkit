@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="siftkit">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#050505" stroke="#2e2e2e" stroke-width="2"/>
+  <rect x="9.75" y="17.25" width="6.5" height="6.5" rx="1" fill="#898989"/>
+  <rect x="19.25" y="17.25" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/>
+  <rect x="28.75" y="17.25" width="6.5" height="6.5" rx="1" fill="#f5f5f5"/>
+  <rect x="38.25" y="17.25" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/>
+  <rect x="47.75" y="17.25" width="6.5" height="6.5" rx="1" fill="#898989"/>
+  <rect x="19.25" y="28.75" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/>
+  <rect x="28.75" y="28.75" width="6.5" height="6.5" rx="1" fill="#f5f5f5"/>
+  <rect x="38.25" y="28.75" width="6.5" height="6.5" rx="1" fill="#c4c4c4"/>
+  <rect x="28.75" y="40.25" width="6.5" height="6.5" rx="1" fill="#f5f5f5"/>
+</svg>
