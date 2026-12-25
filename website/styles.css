@@ -699,3 +699,5 @@ h2 {
     scroll-behavior: auto !important;
   }
 }
+
+#lab-prompt:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }

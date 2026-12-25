@@ -87,13 +87,13 @@
         <div class="sec-head">
           <h2 data-i18n="replay.title">BREAK IT YOURSELF</h2>
           <p class="sec-desc" data-i18n="replay.sub">
-            Real recorded EN/ZH outputs from three separate suites: Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), and Strict QA (40/48 → 44/48). Click any cell.
+            Explore recorded results for Holdout (69/72 → 68/72), Challenge (63/72 → 63/72) and Strict QA (40/48 → 44/48). The first two sets share some similar inputs.
           </p>
         </div>
 
         <div class="matrix-filters" role="group" aria-label="Filter highlights">
           <button class="f-btn active" type="button" data-mfilter="all" data-i18n="mf.all">ALL (9)</button>
-          <button class="f-btn" type="button" data-mfilter="qa" data-i18n="mf.qa">STRICT QA +8.4 PP</button>
+          <button class="f-btn" type="button" data-mfilter="qa" data-i18n="mf.qa">STRICT QA +8.3 PP</button>
           <button class="f-btn" type="button" data-mfilter="reg" data-i18n="mf.reg">REGRESSIONS</button>
           <button class="f-btn" type="button" data-mfilter="miss" data-i18n="mf.miss">HARD MISSES</button>
         </div>
@@ -137,7 +137,7 @@
           <div class="lab-grid">
             <div class="lab-pane">
               <div class="lab-label" id="lab-input-label">HTML · editable · stays on device</div>
-              <textarea class="lab-textarea" id="lab-input" spellcheck="false" aria-label="Input"></textarea>
+              <textarea class="lab-textarea" id="lab-input" spellcheck="false" maxlength="24000" autocomplete="off" aria-labelledby="lab-input-label"></textarea>
               <div class="lab-pane-actions">
                 <button class="cta sm" id="lab-run" type="button">Run on this HTML</button>
                 <button class="ghost sm" id="lab-restore" type="button">Reset input</button>
@@ -145,7 +145,7 @@
             </div>
             <div class="lab-pane">
               <div class="lab-label" id="lab-result-label">Local output · siftdom</div>
-              <pre class="lab-output" id="lab-output"></pre>
+              <pre class="lab-output" id="lab-output" aria-live="polite"></pre>
             </div>
           </div>
 

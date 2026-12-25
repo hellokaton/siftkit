@@ -13,6 +13,9 @@ const rows = read("challenge.json");
 const votes = live ? [] : read("votes.json");
 const known = new Set([...selectCases(), ...read("holdout.json")].map(r => r.input.trim()));
 assert.equal(rows.length, 72);
+// One-based positions in the frozen file. Keep both in the primary report.
+const overlaps = new Set([45, 63]);
+const sensitivity = [0, 0, 0, 0, 0];
 const counts = { all: [0, 0, 0, 0, 0] };
 for (const [i, {scenario, lang, input, expected}] of rows.entries()) {
   assert.ok(input.trim() && !known.has(input.trim()));
@@ -30,7 +33,9 @@ for (const [i, {scenario, lang, input, expected}] of rows.entries()) {
   const wrong = decision.votes[0] !== expected;
   const reviewNeeded = decision.route === "review";
   if (reviewNeeded) assert.ok(!("label" in decision));
-  for (const acc of [counts[group], counts.all]) {
+  const groups = [counts[group], counts.all];
+  if (!overlaps.has(i + 1)) groups.push(sensitivity);
+  for (const acc of groups) {
     acc[0]++;
     acc[1] += Number(wrong);
     acc[2] += Number(reviewNeeded);
@@ -45,4 +50,6 @@ for (const [name, stats] of Object.entries(counts)) {
   if (name !== "all") assert.equal(stats[0], 12);
   console.log(name.padEnd(14), ...stats);
 }
+assert.equal(sensitivity[0], rows.length - overlaps.size);
+console.log("Post hoc check excluding challenge items 45 and 63", ...sensitivity);
 if (save) writeFileSync(new URL("votes.json", import.meta.url), JSON.stringify(votes, null, 2) + "\n");
