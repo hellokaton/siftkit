@@ -14,12 +14,12 @@ const read = name => JSON.parse(readFileSync(new URL(name, import.meta.url), "ut
 const prior = [...read("holdout.json"), ...read("challenge.json")];
 const dev = prior.filter(r => r.scenario === "qa");
 const used = new Set([...selectCases(), ...prior].map(r => r.input.trim()));
-const record = async (rows, file) => {
+const record = async (rows, file, measure = live) => {
   assert.equal(rows.length, 48);
-  const answers = live ? [] : read(file);
+  const answers = measure ? [] : read(file);
   for (const [i, { lang, input, expected }] of rows.entries()) {
     assert.ok(["en", "zh"].includes(lang) && ["yes", "no"].includes(expected) && input.trim());
-    if (live) {
+    if (measure) {
       const question = selectCases("qa", lang)[0].question;
       const a = await predict({ input, question });
       const b = await predict({ input, question: missingEvidence(lang) });
@@ -30,16 +30,19 @@ const record = async (rows, file) => {
     assert.ok(Number.isFinite(confidence) && confidence >= 0 && confidence <= 1);
   }
   assert.equal(answers.length, rows.length);
-  if (save) writeFileSync(new URL(file, import.meta.url), JSON.stringify(answers, null, 2) + "\n");
+  if (measure && save) writeFileSync(new URL(file, import.meta.url), JSON.stringify(answers, null, 2) + "\n");
   return rows.map((r, i) => ({ ...r, answer: answers[i] }));
 };
 const classify = ([label, confidence], cut) => label === "yes" && confidence >= cut ? "yes" : "no";
 const hits = (rows, cut) => rows.filter(r => classify(r.answer, cut) === r.expected).length;
-const calibration = await record(dev, "calibration.json");
+const calibration = await record(dev, "calibration.json", live && fit);
 // One shared cutoff. Prefer the smaller change on ties. No new examples touched yet.
-const cut = [0, .05, .1, .2, .3, .4, .5].reduce((a, b) => hits(calibration, b) > hits(calibration, a) ? b : a);
-console.log(live ? "LOCAL" : "REPLAY", "development", hits(calibration, 0), "→", hits(calibration, cut), "of", dev.length, "cut", cut);
+const best = [0, .05, .1, .2, .3, .4, .5].reduce((a, b) => hits(calibration, b) > hits(calibration, a) ? b : a);
+const cut = 0.2; // Locked on 48 earlier examples before opening qa-final.json.
+if (!fit) assert.equal(best, cut, "Calibration changed. Keep the frozen development record.");
+console.log(live && fit ? "LOCAL" : "REPLAY", "development", hits(calibration, 0), "→", hits(calibration, cut), "of", dev.length, "cut", cut, "best on development", best);
 if (!fit) {
+  console.log(live ? "LOCAL final" : "REPLAY final");
   const fresh = read("qa-final.json");
   for (const {input} of fresh) {
     assert.ok(!used.has(input.trim()));
