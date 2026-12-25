@@ -3,6 +3,8 @@
 **Calibrated tiny models and zero-dependency extractors for AI-native apps.**  
 From a `6.4–65 KB` pure-TypeScript GBDT running in `0.01–5 ms` on CPU to a local single-prefill System-1 decision gateway with Split Conformal escalation.
 
+[![CI](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml/badge.svg)](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml)
+[![Hugging Face](https://img.shields.io/badge/HF-SiftJev--4B--GGUF-yellow.svg)](https://huggingface.co/hellokaton/SiftJev-4B-GGUF)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-brightgreen.svg)](docs/ROADMAP.md)
 [![Author: hellokaton](https://img.shields.io/badge/by-hellokaton-111111.svg)](https://github.com/hellokaton)
@@ -61,9 +63,9 @@ Incoming item (HTML page, social post, document, ticket, candidate)
 
 All scores below come from **cryptographically locked, domain/author-disjoint blind suites** independently reproduced in clean-room verification plus `74/74` fresh post-freeze out-of-sample (OOS) checks. Full scorecards, ablations, and honest losses live in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
-### 1. `siftdom` v2 vs. open-source HTML extractors (`442` blind pages, `296` unseen domains)
+### 1. `siftdom` vs. open-source HTML extractors (`442` blind pages, `296` unseen domains)
 
-| Metric | Regex | Defuddle (`+linkedom`) | webxtract `0.0.7` | **`siftdom` v2** |
+| Metric | Regex | Defuddle (`+linkedom`) | webxtract `0.0.7` | **`siftdom`** |
 | :--- | :---: | :---: | :---: | :---: |
 | Bundle size (gzip) | ~2.5 KB | 177 KB raw (+deps) | 96.76 KB (0 deps) | **`65.67 KB`** (0 deps) |
 | Warm CPU Markdown (`p50 / p95`) | 0.68 / 3.35 ms | 75.91 / 462.63 ms | 6.90 / 28.85 ms | **`5.32 / 22.20 ms`** (`2.72 ms` idle) |
@@ -78,7 +80,7 @@ All scores below come from **cryptographically locked, domain/author-disjoint bl
 **Honest losses (never hidden):**
 - On `WCXB test` English body (`n=60`), `siftdom` scores `0.8961` vs `Defuddle` (`0.9252`) and `webxtract@0.0.7` (`0.9202`).
 - On `WCXB test` title (`n=60`), `siftdom` scores `0.9425` vs `webxtract@0.0.7` (`0.9565`).
-- On `Defuddle`'s own unit-test fixtures (`n=60`), `siftdom` body F1 is `0.8571` (`-4.79 pp` vs v1 `0.9050`).
+- On `Defuddle`'s own unit-test fixtures (`n=60`), `siftdom` body F1 is `0.8571` (`-4.79 pp` vs an earlier prototype `0.9050`).
 
 ### 2. `SiftJev-4B` + `sift-router` Split Conformal Cascade vs. Paid Decision APIs
 
@@ -176,13 +178,14 @@ if (out.status === "ok") {
 ## Acknowledgements
 
 Built standing on the shoulders of excellent open work:
-[SimpleJev/JevAny](https://github.com/SimpleJev/JevAny),
-[inclusionAI/AReno](https://github.com/inclusionAI/AReno),
-[taehnkim/webxtract](https://github.com/taehnkim/webxtract),
-[kepano/defuddle](https://github.com/kepano/defuddle),
-[opendatalab/WebMainBench](https://github.com/opendatalab/WebMainBench),
-[Qwen3.5](https://huggingface.co/Qwen/Qwen3.5-4B), and
-[llama.cpp](https://github.com/ggml-org/llama.cpp).
+
+- [SimpleJev/JevAny](https://github.com/SimpleJev/JevAny) — direct-token readout & System-1 decision training recipes
+- [inclusionAI/AReno](https://github.com/inclusionAI/AReno) — RL post-training patterns for lightweight decision models
+- [taehnkim/webxtract](https://github.com/taehnkim/webxtract) — pioneering pure-JS quantized GBDT HTML extraction
+- [kepano/defuddle](https://github.com/kepano/defuddle) — clean HTML extraction baseline & fixture inspiration
+- [opendatalab/WebMainBench](https://github.com/opendatalab/WebMainBench) — bilingual web main-content benchmark
+- [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) — strong bilingual base model backing `SiftJev-4B`
+- [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) — fast local GGUF inference across CPU, Vulkan, and Metal
 
 ## License
 

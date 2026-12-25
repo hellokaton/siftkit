@@ -4,7 +4,7 @@ Concrete, scoped milestones — no speculative vaporware.
 
 ## v0.1.0 (Completed Locally)
 
-- [x] `siftdom` v2 (`65.67 KB` gz, `0` deps, `#1` on `WebMainBench` zero-shot `0.9011` & `28/28` fresh live OOS, audited `PASS`)
+- [x] `siftdom` (`65.67 KB` gz, `0` deps, `#1` on `WebMainBench` zero-shot `0.9011` & `28/28` fresh live OOS, audited `PASS`)
 - [x] `sift-router` zero-dep 3-tier cascade SDK with `val`-only Split Conformal / Mondrian gating & UTC+8 USD circuit breaker (audited `PASS`)
 - [x] `sift-serve` dual-model local `llama.cpp` System-1 + `Qwen3Guard-0.6B` safety gateway with `systemd` `MemoryMax=8G` (audited `PASS`)
 - [x] `sift-compile` one-click task-agnostic tiny model compiler (`1-sentence spec + 40 seeds` -> `6.4–7.6 KB` gz `.ts` classifier in `node:vm` sandbox, audited `PASS`)

@@ -1,11 +1,41 @@
 {
   "name": "siftdom",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency bilingual (ZH/EN) HTML article, markdown, title, date, and isArticle extractor powered by 2-stage quantized GBDTs + 1D Viterbi DP.",
   "license": "Apache-2.0",
+  "author": "hellokaton",
+  "homepage": "https://github.com/hellokaton/siftkit/tree/main/packages/siftdom",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellokaton/siftkit.git",
+    "directory": "packages/siftdom"
+  },
+  "bugs": {
+    "url": "https://github.com/hellokaton/siftkit/issues"
+  },
+  "keywords": [
+    "html",
+    "extractor",
+    "markdown",
+    "readability",
+    "article-extraction",
+    "gbdt",
+    "zero-dependencies",
+    "chinese",
+    "typescript"
+  ],
   "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
   "main": "./src/index.ts",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
   "scripts": {
     "test": "node ./tests/smoke.test.ts"
   }

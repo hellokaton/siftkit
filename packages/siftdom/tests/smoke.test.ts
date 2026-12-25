@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { MODEL_VERSION, extractSync } from "../src/index.ts";
 
-assert.equal(MODEL_VERSION, "siftdom-2.0.0");
+assert.equal(MODEL_VERSION, "siftdom-0.1.0");
 
 // 1. Bilingual article extraction + date + title + markdown
 const articleHtml = `<!doctype html>
@@ -29,7 +29,7 @@ const art = extractSync(articleHtml, {
   url: "https://blog.example.com/2026/12/quantized-gbdt-dom-extraction",
   formats: ["text", "markdown"],
 });
-assert.equal(art.modelVersion, "siftdom-2.0.0");
+assert.equal(art.modelVersion, "siftdom-0.1.0");
 assert.equal(art.isArticle, true, "Expected real article HTML to classify as isArticle=true");
 assert.ok(art.title?.includes("GBDT"), "Expected extracted title to contain GBDT");
 assert.equal(art.publishedAt?.slice(0, 10), "2026-12-20");

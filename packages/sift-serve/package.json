@@ -1,9 +1,20 @@
 {
   "name": "sift-serve",
   "version": "0.1.0",
+  "private": true,
   "description": "Zero-dependency local System-1 decision & Qwen3Guard safety gateway wrapping llama.cpp (Vulkan/CPU/Metal).",
   "license": "Apache-2.0",
+  "author": "hellokaton",
+  "homepage": "https://github.com/hellokaton/siftkit/tree/main/packages/sift-serve",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellokaton/siftkit.git",
+    "directory": "packages/sift-serve"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
   "main": "./gateway/server.ts",
   "scripts": {
     "start": "node ./gateway/server.ts",

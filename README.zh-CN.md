@@ -3,6 +3,8 @@
 **面向 AI-native 应用的校准小模型与零依赖提取器。**  
 从 `6.4–65 KB`、纯 CPU `0.01–5 ms` 跑完的 TypeScript 量化决策树，到单次 prefill 出校准概率的本地 System-1 决策网关与 Split Conformal 级联路由。
 
+[![CI](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml/badge.svg)](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml)
+[![Hugging Face](https://img.shields.io/badge/HF-SiftJev--4B--GGUF-yellow.svg)](https://huggingface.co/hellokaton/SiftJev-4B-GGUF)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-brightgreen.svg)](docs/ROADMAP.md)
 [![Author: hellokaton](https://img.shields.io/badge/by-hellokaton-111111.svg)](https://github.com/hellokaton)
@@ -35,9 +37,9 @@
 
 全部来自**编码前 SHA-256 锁死、域名/作者零重叠的盲测集**，并经独立验收脚本清洁重跑与 `74/74` 全新样本外（OOS）实测核验（完整榜单、消融与短板见 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)）。
 
-### 1. `siftdom` v2 对比开源提取器（`442` 页盲测 / `296` 未见域名）
+### 1. `siftdom` 对比开源提取器（`442` 页盲测 / `296` 未见域名）
 
-| 指标 | 正则 | Defuddle (`+linkedom`) | webxtract `0.0.7` | **`siftdom` v2** |
+| 指标 | 正则 | Defuddle (`+linkedom`) | webxtract `0.0.7` | **`siftdom`** |
 | :--- | :---: | :---: | :---: | :---: |
 | 压缩体积（gzip） | ~2.5 KB | 177 KB raw（含依赖） | 96.76 KB（零依赖） | **`65.67 KB`**（零依赖） |
 | CPU Markdown 延迟（`p50 / p95`） | 0.68 / 3.35 ms | 75.91 / 462.63 ms | 6.90 / 28.85 ms | **`5.32 / 22.20 ms`**（空闲 `2.72 ms`） |
@@ -52,7 +54,7 @@
 **如实披露的短板：**
 - `WCXB test` 英文正文（`n=60`）：`0.8961`（低于 `Defuddle` `0.9252` 与 `webxtract@0.0.7` `0.9202`）。
 - `WCXB test` 标题（`n=60`）：`0.9425`（低于 `webxtract@0.0.7` `0.9565`）。
-- `Defuddle` 自家单元测试集（`n=60`）：正文 F1 `0.8571`（较 v1 `0.9050` 回退 `-4.79 pp`）。
+- `Defuddle` 自家单元测试集（`n=60`）：正文 F1 `0.8571`（较早期原型 `0.9050` 回退 `-4.79 pp`）。
 
 ### 2. `SiftJev-4B` + `sift-router` 对比收费决策 API
 
@@ -77,6 +79,18 @@
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — 贡献与基准提交规范
 - [`docs/SECURITY.md`](docs/SECURITY.md) — 安全边界与漏洞反馈
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — 里程碑与演进路线
+
+## 致谢
+
+站在以下优秀开源项目与研究工作之上：
+
+- [SimpleJev/JevAny](https://github.com/SimpleJev/JevAny) — direct-token 读出与 System-1 决策训练配方
+- [inclusionAI/AReno](https://github.com/inclusionAI/AReno) — 轻量决策模型的后训练思路
+- [taehnkim/webxtract](https://github.com/taehnkim/webxtract) — 开创纯 JS 量化 GBDT 网页提取范式
+- [kepano/defuddle](https://github.com/kepano/defuddle) — 网页正文提取基准与测试样例参考
+- [opendatalab/WebMainBench](https://github.com/opendatalab/WebMainBench) — 中英双语网页正文提取公开基准
+- [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) — `SiftJev-4B` 的中英基座模型
+- [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) — 跨 CPU / Vulkan / Metal 的高速本地 GGUF 推理引擎
 
 ## 许可协议
 

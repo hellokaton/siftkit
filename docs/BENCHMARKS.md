@@ -15,13 +15,13 @@ We treat benchmark integrity as a first-class engineering invariant. A high numb
 
 ---
 
-## 1. `siftdom` v2 — 5-Way Locked Blind Benchmark (`PASS`)
+## 1. `siftdom` — Locked Blind Benchmark (`PASS`)
 
 - **Dataset scale**: `442` blind pages across `296` unseen registrable domains (plus `28` brand-new live OOS pages across `13` unseen domains tested post-freeze by an independent verifier).
 - **Training set**: `1,947` train pages (`1,189` domains) + `382` val pages (`234` domains), `318,757` labeled DOM blocks.
-- **Baselines**: Regex baseline, `Defuddle 0.19.13` (`+ linkedom`), `webxtract@0.0.7`, `siftdom v1`, `siftdom v2`.
+- **Baselines**: Regex baseline, `Defuddle 0.19.13` (`+ linkedom`), `webxtract@0.0.7`, `siftdom` (prior prototype), `siftdom`.
 
-| Suite / Metric | Regex | `Defuddle` | `webxtract@0.0.7` | `siftdom` v1 | **`siftdom` v2** |
+| Suite / Metric | Regex | `Defuddle` | `webxtract@0.0.7` | Prior prototype | **`siftdom`** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Gzipped bundle (level 9) | ~2.5 KB | 177 KB raw (+deps) | 96.76 KB (0 deps) | 39.69 KB (0 deps) | **`65.67 KB`** (0 deps) |
 | Warm CPU Markdown (`p50 / p95 ms`) | 0.68 / 3.35 | 75.91 / 462.63 | 6.90 / 28.85 | 4.38 / 18.43 | **`5.32 / 22.20`** (`2.72` idle) |
@@ -42,12 +42,12 @@ We treat benchmark integrity as a first-class engineering invariant. A high numb
 | `defuddle_zeroshot` (`n=60`, Defuddle own tests) Title / Body F1 | 0.9252 / 0.9171 | **1.000 / 1.000** | 0.9906 / 0.9878 | 0.8520 / 0.9050 | 0.9298 / 0.8571 |
 
 ### Fresh Independent OOS Wave-2 (`28` pages, `13` unseen domains)
-- **`siftdom` v2**: **`28/28` (`100.0%` recall, `100.0%` trap specificity, `F1 = 1.0000`, `100%` date coverage)**
-- `siftdom` v1: `F1 = 0.9286`
+- **`siftdom`**: **`28/28` (`100.0%` recall, `100.0%` trap specificity, `F1 = 1.0000`, `100%` date coverage)**
+- Prior prototype: `F1 = 0.9286`
 - `webxtract@0.0.7`: `F1 = 0.7368` (`28.6%` trap specificity — `10/14` false positives)
 - `Defuddle 0.19.13`: `F1 = 0.6667` (`0.0%` trap specificity — `14/14` false positives, `9–16x` slower)
 
-### Honest Known Gaps (`siftdom` v2)
+### Honest Known Gaps (`siftdom`)
 - `WCXB test` EN body (`0.8961` vs `Defuddle 0.9252` / `webxtract 0.9202`) — gap narrowed by `+6.46 pp` from v1, still `-2.41 pp` vs `webxtract`.
 - `WCXB test` Title F1 (`0.9425` vs `webxtract 0.9565`) and Live Title F1 (`0.9507` vs `webxtract 0.9756`).
 - `defuddle_zeroshot` unit-test body F1 (`0.8571`, `-4.79 pp` regression vs v1 `0.9050`).

@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to `siftkit` are documented in this file.
+
+## [0.1.0] - 2026-12-25
+
+### Added
+- `siftdom`: Zero-dependency bilingual (ZH/EN) HTML article, Markdown, title, date, and `isArticle` extractor (`65.67 KB` gzipped, 2-stage stacked GBDT + 1D Viterbi DP).
+- `sift-compile`: One-click task-agnostic tiny model compiler turning a 1-sentence spec + 30–50 seeds into `<10 KB` zero-dependency TypeScript classifiers with Split Conformal abstention.
+- `sift-router`: Zero-dependency 3-tier calibrated cascade SDK (`noul`/`choice`/`score`, Split Conformal & Mondrian gating, safety check, daily USD circuit breaker).
+- `sift-serve`: Local dual-model `llama.cpp` gateway serving `SiftJev-4B` and `Qwen3Guard-0.6B` over HTTP with `systemd` reference unit.
+- `SiftJev-4B-GGUF` weights published on Hugging Face (`hellokaton/SiftJev-4B-GGUF`).
+- GitHub Actions CI workflow (Node 22/24 tests, Python syntax checks, hygiene/secret guard).

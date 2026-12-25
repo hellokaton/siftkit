@@ -5,11 +5,23 @@
   "description": "Calibrated tiny models, zero-dependency DOM extractors, and conformal cascade routing for AI-native apps.",
   "license": "Apache-2.0",
   "author": "hellokaton",
+  "homepage": "https://github.com/hellokaton/siftkit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hellokaton/siftkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hellokaton/siftkit/issues"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22.6.0"
+  },
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "test": "node packages/siftdom/tests/smoke.test.ts && node packages/sift-router/tests/router.test.ts && node packages/sift-serve/gateway/contract-test.ts"
+    "test": "node packages/siftdom/tests/smoke.test.ts && node packages/sift-router/tests/router.test.ts && node packages/sift-serve/gateway/contract-test.ts",
+    "check:python": "python3 -m py_compile packages/sift-compile/sift/compiler.py packages/sift-compile/eval.py packages/sift-router/examples/04_python_client.py"
   }
 }
