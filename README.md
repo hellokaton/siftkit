@@ -4,25 +4,36 @@
 From a `6.4–65 KB` pure-TypeScript GBDT running in `0.01–5 ms` on CPU to a local single-prefill System-1 decision gateway with Split Conformal escalation.
 
 [![CI](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml/badge.svg)](https://github.com/hellokaton/siftkit/actions/workflows/ci.yml)
+[![npm siftdom](https://img.shields.io/npm/v/siftdom.svg?label=siftdom)](https://www.npmjs.com/package/siftdom)
+[![npm sift-router](https://img.shields.io/npm/v/sift-router.svg?label=sift-router)](https://www.npmjs.com/package/sift-router)
 [![Hugging Face](https://img.shields.io/badge/HF-SiftJev--4B--GGUF-yellow.svg)](https://huggingface.co/hellokaton/SiftJev-4B-GGUF)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-brightgreen.svg)](docs/ROADMAP.md)
-[![Author: hellokaton](https://img.shields.io/badge/by-hellokaton-111111.svg)](https://github.com/hellokaton)
+[![TypeScript: strict](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](tsconfig.json)
 
 English · [简体中文](./README.zh-CN.md)
 
+## Install (Zero Runtime Dependencies · Full `.d.ts` Types)
+
+```sh
+npm install siftdom       # 65.67 KB gz · ZH/EN HTML article, date & trap extractor
+npm install sift-router   # 3-tier Split Conformal cascade + USD budget circuit breaker
+```
+
+Core packages are written in strict TypeScript (`npm run typecheck && npm run build`) and ship compiled ESM `dist/index.js` + `dist/index.d.ts` alongside `src/index.ts`.
+
 ## Start with a mistake
 
-A customer asks about a deadline and wants to keep a booking. The model suggests cancelling it. A change to the options fixed this case but got one fewer answer right on fresh examples.
+A customer asks about a deadline and wants to keep a booking. The model suggests cancelling it. Rewriting the option descriptions fixed that case, then dropped fresh 72-item holdout from **`69/72` → `68/72`** (`1` fixed, `2` broken) — while a locked single-pass strict QA threshold (`confidence >= 0.20` for `"yes"`, `0` extra inference calls) lifted 48 unseen EN/ZH grounding checks from **`40/48` (`83.3%`) → `44/48` (`91.7%`)**, cutting false positives from **`6 → 1`** (false negatives `2 → 3`).
 
 [Read the experiment and reproduce it](examples/README.md) · [Try 12 bilingual recipes](https://siftkit.hellokaton.me/?demo=support&lang=en&case=2#lab)
 
 ```sh
 node examples/offline/run.ts feed --lang en
 node examples/decisions/compare.mjs
+node examples/decisions/calibrate.mjs --details
 ```
 
-The first command runs extraction locally. The second replays a paired experiment. Use Node 24 or 22.18+ with no model download.
+The first command runs extraction locally. The next two replay the paired experiments and strict QA cutoff. Use Node 24 or 22.18+ with no model download.
 
 ---
 
