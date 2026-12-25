@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>siftkit — Treat LLMs as compilers, not runtimes</title>
+  <meta name="description" content="Compile 1-sentence specs and 40 examples into <10 KB zero-dependency TypeScript tiny models, plus calibrated local System-1 decisions with Split Conformal escalation." />
+  <meta property="og:title" content="siftkit — Treat LLMs as compilers, not runtimes" />
+  <meta property="og:description" content="Zero-dependency quantized GBDTs (6.4–65 KB, 0.01–5 ms CPU) + calibrated local SiftJev-4B System-1 gateway with Split Conformal routing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://siftkit.hellokaton.me" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Cpath d='M7 10h18M10 16h12M13 22h6' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='22' r='2.5' fill='%23D9480F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="siftkit home">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 6.5h18M6.5 12h11M9.5 17.5h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="19" cy="17.5" r="2.1" fill="#D9480F"/>
+        </svg>
+        <span>siftkit</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#benchmarks" data-i18n="nav.benchmarks">Benchmarks</a>
+        <a href="#simulator" data-i18n="nav.simulator">Cascade</a>
+        <a href="#packages" data-i18n="nav.packages">Packages</a>
+        <a href="#quickstart" data-i18n="nav.quickstart">Quickstart</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="btn-ghost" type="button" aria-label="Switch language">中文</button>
+        <a class="btn-link" href="https://github.com/hellokaton/siftkit" target="_blank" rel="noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero shell">
+      <div class="hero-copy">
+        <h1 class="display" data-i18n-html="hero.title">Treat LLMs as compilers,<br/>not runtimes.</h1>
+        <p class="lead" data-i18n="hero.subtitle">
+          Compile a one-sentence spec and forty examples into a sub-10 KB, zero-dependency TypeScript model — then route only ambiguous semantic judgments to a calibrated local 4B checkpoint and budget-capped fallback.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="https://github.com/hellokaton/siftkit" target="_blank" rel="noreferrer" data-i18n="hero.ctaGithub">Explore on GitHub</a>
+          <a class="btn-secondary" href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer" data-i18n="hero.ctaHf">Download SiftJev-4B</a>
+        </div>
+
+        <div class="cmd-strip" role="group" aria-label="Clone command">
+          <code id="hero-cmd">git clone https://github.com/hellokaton/siftkit.git &amp;&amp; cd siftkit &amp;&amp; npm test</code>
+          <button class="copy-btn" type="button" data-copy-target="hero-cmd" aria-label="Copy command">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span data-i18n="copy">Copy</span>
+          </button>
+        </div>
+
+        <p class="proof-line" data-i18n="hero.proof">
+          Apache-2.0 · Zero npm dependencies · 11/11 tracks independently verified · 74/74 fresh OOS checks passed · Total lab spend ~$3.88
+        </p>
+      </div>
+
+      <figure class="pipeline-diagram" aria-label="Three-tier calibrated cascade architecture">
+        <svg viewBox="0 0 600 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipe-title">
+          <title id="pipe-title">Three-tier siftkit decision architecture</title>
+
+          <!-- Vertical spine -->
+          <path d="M300 54V92" stroke="#141413" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <path d="M300 176V214" stroke="#141413" stroke-width="1.4"/>
+          <path d="M300 298V332" stroke="#D9480F" stroke-width="1.6"/>
+          <polygon points="295,88 305,88 300,95" fill="#141413"/>
+          <polygon points="295,210 305,210 300,217" fill="#141413"/>
+          <polygon points="295,328 305,328 300,335" fill="#D9480F"/>
+
+          <!-- Exit pills -->
+          <path d="M492 134H568" stroke="#141413" stroke-width="1.2"/>
+          <path d="M492 256H568" stroke="#141413" stroke-width="1.2"/>
+          <text x="530" y="126" text-anchor="middle" fill="#141413" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">$0</text>
+          <text x="530" y="248" text-anchor="middle" fill="#141413" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">$0</text>
+          <text x="530" y="150" text-anchor="middle" fill="#57534E" font-family="IBM Plex Sans, sans-serif" font-size="10.5">resolved</text>
+          <text x="530" y="272" text-anchor="middle" fill="#57534E" font-family="IBM Plex Sans, sans-serif" font-size="10.5">|C(x)| = 1</text>
+
+          <!-- Input node -->
+          <rect x="148" y="16" width="304" height="38" rx="19" fill="#FAF9F6" stroke="#141413" stroke-width="1.3"/>
+          <text x="300" y="40" text-anchor="middle" fill="#141413" font-family="JetBrains Mono, monospace" font-size="12">HTML · Social post · Ticket · URL</text>
+
+          <!-- Tier 1 -->
+          <rect x="44" y="96" width="448" height="80" rx="12" fill="#141413"/>
+          <text x="68" y="124" fill="#FAF9F6" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Tier 1 · Pure-TS Quantized GBDTs</text>
+          <text x="68" y="148" fill="#B5B2AA" font-family="JetBrains Mono, monospace" font-size="11.5">siftdom (65.7 KB, 2.7 ms)  ·  sift-compile (6.4 KB, 6–74 µs)</text>
+          <text x="468" y="124" text-anchor="end" fill="#F08C62" font-family="JetBrains Mono, monospace" font-size="11.5">0 deps</text>
+
+          <!-- Pass-through label -->
+          <text x="314" y="200" fill="#57534E" font-family="IBM Plex Sans, sans-serif" font-size="11">semantic / conformal abstain</text>
+
+          <!-- Tier 2 -->
+          <rect x="44" y="218" width="448" height="80" rx="12" fill="#FFFFFF" stroke="#141413" stroke-width="1.3"/>
+          <text x="68" y="246" fill="#141413" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Tier 2 · Local System-1 Gateway</text>
+          <text x="68" y="270" fill="#57534E" font-family="JetBrains Mono, monospace" font-size="11.5">SiftJev-4B Q4/Q8 (~595 ms)  ·  Qwen3Guard-0.6B</text>
+          <text x="468" y="246" text-anchor="end" fill="#141413" font-family="JetBrains Mono, monospace" font-size="11.5">0 out tok</text>
+
+          <!-- Gray zone label -->
+          <text x="314" y="319" fill="#C2410C" font-family="JetBrains Mono, monospace" font-size="10.5">|C(x)| ≠ 1  gray zone (~9–12%)</text>
+
+          <!-- Tier 3 -->
+          <rect x="44" y="336" width="448" height="58" rx="12" fill="#FFF4EE" stroke="#D9480F" stroke-width="1.3"/>
+          <text x="68" y="362" fill="#9A3412" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Tier 3 · Budget-Capped Escalation</text>
+          <text x="68" y="381" fill="#7C2D12" font-family="JetBrains Mono, monospace" font-size="11">policy: "cloud" (daily USD cap)  |  "human_review" (zero egress)</text>
+        </svg>
+        <figcaption data-i18n="hero.diagramCap">
+          Frontier models run offline to synthesize features and edge cases. At runtime, only calibrated uncertainty leaves your machine.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="benchmarks" class="section shell">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="bench.title">Locked Blind Benchmarks</h2>
+          <p class="section-desc" data-i18n="bench.desc">
+            Every suite was SHA-256 locked before feature engineering or training. Zero domain, author, or ID overlap. Losses are printed beside wins.
+          </p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Benchmark category">
+          <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-bench-tab="siftdom">siftdom</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-bench-tab="siftjev">SiftJev-4B</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-bench-tab="compile">sift-compile</button>
+        </div>
+      </div>
+
+      <div id="bench-panel" class="bench-panel" aria-live="polite"></div>
+
+      <div class="honest-band" role="note">
+        <strong data-i18n="honest.label">Known gaps (never hidden):</strong>
+        <span id="honest-copy" data-i18n="honest.siftdom">
+          WCXB English body F1 is 0.8961 vs Defuddle (0.9252) and webxtract 0.0.7 (0.9202); WCXB title F1 is 0.9425 vs webxtract (0.9565); Defuddle's own unit-test fixtures score 0.8571 (-4.79 pp vs an earlier prototype).
+        </span>
+      </div>
+    </section>
+
+    <section id="simulator" class="section shell">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="sim.title">Interactive Cascade Simulator</h2>
+          <p class="section-desc" data-i18n="sim.desc">
+            Preview audited Split Conformal operating points from our blind evaluations. Slide monthly call volume to compare cost against commercial decision APIs.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-surface">
+        <div class="sim-controls">
+          <fieldset class="field-group">
+            <legend data-i18n="sim.suiteLabel">Evaluation Suite</legend>
+            <div class="pill-row">
+              <button class="pill active" type="button" data-sim-suite="suiteB" data-i18n="sim.suiteB">Generalist + Safety</button>
+              <button class="pill" type="button" data-sim-suite="suiteA" data-i18n="sim.suiteA">Cross-Domain Triage</button>
+              <button class="pill" type="button" data-sim-suite="suiteC" data-i18n="sim.suiteC">Real ZH Social</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group">
+            <legend data-i18n="sim.modeLabel">Routing Mode</legend>
+            <div class="pill-row">
+              <button class="pill" type="button" data-sim-mode="local" data-i18n="sim.modeLocal">Local only ($0)</button>
+              <button class="pill active" type="button" data-sim-mode="conformal" data-i18n="sim.modeConformal">Mondrian Conformal</button>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="volume-range" class="range-label">
+              <span data-i18n="sim.volumeLabel">Monthly decisions</span>
+              <output id="volume-out" for="volume-range">5M / mo</output>
+            </label>
+            <input id="volume-range" type="range" min="0" max="4" step="1" value="2" />
+            <div class="range-ticks" aria-hidden="true">
+              <span>100K</span><span>1M</span><span>5M</span><span>20M</span><span>50M</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-meter">
+            <div class="meter-head">
+              <span data-i18n="sim.splitLabel">Traffic split (audited operating point)</span>
+              <span id="sim-split-text" class="mono">91% local · 9% cloud</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="meter-local" class="meter-local" style="width: 91%"></div>
+              <div id="meter-cloud" class="meter-cloud" style="width: 9%"></div>
+            </div>
+          </div>
+
+          <dl class="sim-table">
+            <div>
+              <dt data-i18n="sim.accLabel">Blind Accuracy</dt>
+              <dd id="sim-acc" class="mono">96.25%</dd>
+            </div>
+            <div>
+              <dt data-i18n="sim.costLabel">Monthly Cost (siftkit)</dt>
+              <dd id="sim-cost" class="mono accent-text">$15.00</dd>
+            </div>
+            <div>
+              <dt>gemini-decision-2</dt>
+              <dd id="sim-gemini" class="mono">$144.90</dd>
+            </div>
+            <div>
+              <dt>jev-1.16.0</dt>
+              <dd id="sim-jev" class="mono">$113.35</dd>
+            </div>
+          </dl>
+
+          <p id="sim-note" class="sim-note">
+            9.7× lower monthly API spend at identical 96.25% accuracy (0/18 benign FPR, 18/18 hard-violation recall).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" class="section shell">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="pkg.title">Four Focused Packages</h2>
+          <p class="section-desc" data-i18n="pkg.desc">
+            Zero runtime bloat. Ship a single 6 KB classifier or run the full local calibrated gateway.
+          </p>
+        </div>
+      </div>
+
+      <div class="editorial-list">
+        <article class="ed-row">
+          <div class="ed-name">
+            <h3><code>sift-compile</code></h3>
+            <span class="ed-meta">Python CLI → pure TS · 6.4–7.6 KB gz</span>
+          </div>
+          <p data-i18n="pkg.compile">
+            Pass a one-sentence spec and 30–50 labeled seeds. Synthesizes pure-TS feature functions and boundary counterfactuals inside a hermetic node:vm sandbox, fits Split Conformal abstention, and emits a zero-dependency classifier running in 6–74 µs.
+          </p>
+          <a href="https://github.com/hellokaton/siftkit/tree/main/packages/sift-compile" target="_blank" rel="noreferrer" data-i18n="pkg.source">Source →</a>
+        </article>
+
+        <article class="ed-row">
+          <div class="ed-name">
+            <h3><code>siftdom</code></h3>
+            <span class="ed-meta">Pure TS · 65.67 KB gz · 0 deps</span>
+          </div>
+          <p data-i18n="pkg.siftdom">
+            Bilingual (ZH/EN) HTML article, Markdown, title, publish date, and isArticle extractor. Two-stage stacked GBDTs plus 1D Viterbi DP beat webxtract 0.0.7 and Defuddle on WebMainBench zero-shot (0.9011) and reject 92.2% of non-article traps.
+          </p>
+          <a href="https://github.com/hellokaton/siftkit/tree/main/packages/siftdom" target="_blank" rel="noreferrer" data-i18n="pkg.source">Source →</a>
+        </article>
+
+        <article class="ed-row">
+          <div class="ed-name">
+            <h3><code>sift-router</code></h3>
+            <span class="ed-meta">Pure TS · 0 deps · Node / Bun / Workers</span>
+          </div>
+          <p data-i18n="pkg.router">
+            Three-tier cascade SDK with noul / choice / score builders, LAC and Mondrian Split Conformal gating, Qwen3Guard safety integration, and a UTC+8 daily USD budget circuit breaker. Drop credentials to stay 100% air-gapped.
+          </p>
+          <a href="https://github.com/hellokaton/siftkit/tree/main/packages/sift-router" target="_blank" rel="noreferrer" data-i18n="pkg.source">Source →</a>
+        </article>
+
+        <article class="ed-row">
+          <div class="ed-name">
+            <h3><code>sift-serve</code> + <code>SiftJev-4B</code></h3>
+            <span class="ed-meta">llama.cpp · GGUF Q4_K_M / Q8_0</span>
+          </div>
+          <p data-i18n="pkg.serve">
+            Dual-model local HTTP gateway (/v1/decisions, /v1/moderation) wrapping SiftJev-4B (single-prefill logits, zero output tokens) and Qwen3Guard-Gen-0.6B across Vulkan, Metal, CUDA, or CPU. Includes a MemoryMax=8G systemd unit.
+          </p>
+          <a href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer" data-i18n="pkg.weights">Weights on HF →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section shell">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="qs.title">Quickstart</h2>
+          <p class="section-desc" data-i18n="qs.desc">
+            Runs out of the box on Node 22.6+ or Node 24+ with zero installs.
+          </p>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Code example">
+          <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-code-tab="siftdom">siftdom</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-code-tab="router">sift-router</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-code-tab="serve">SiftJev-4B</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" data-code-tab="compile">sift-compile</button>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="code-bar">
+          <span id="code-filename" class="mono">extract.ts</span>
+          <button class="copy-btn copy-dark" type="button" data-copy-target="code-content" aria-label="Copy code snippet">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span data-i18n="copy">Copy</span>
+          </button>
+        </div>
+        <pre><code id="code-content"></code></pre>
+      </div>
+    </section>
+
+    <section class="section shell ack-section">
+      <div class="two-col">
+        <div>
+          <h2 data-i18n="pledge.title">Anti-Cheat Pledge</h2>
+          <ul class="clean-list">
+            <li data-i18n="pledge.1">Blind suites are SHA-256 locked read-only before model or feature code is written.</li>
+            <li data-i18n="pledge.2">Zero registrable-domain, author, repo, or ID overlap across train, val, and blind eval.</li>
+            <li data-i18n="pledge.3">Zero hardcoded site selectors or benchmark-fixture special cases.</li>
+            <li data-i18n="pledge.4">Zero same-source teacher grading — losses ship in the same table as wins.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 data-i18n="ack.title">Acknowledgements</h2>
+          <ul class="clean-list">
+            <li><a href="https://github.com/SimpleJev/JevAny" target="_blank" rel="noreferrer">SimpleJev/JevAny</a> — direct-token readout &amp; System-1 training recipes</li>
+            <li><a href="https://github.com/inclusionAI/AReno" target="_blank" rel="noreferrer">inclusionAI/AReno</a> — RL post-training patterns for lightweight decision models</li>
+            <li><a href="https://github.com/taehnkim/webxtract" target="_blank" rel="noreferrer">taehnkim/webxtract</a> — pure-JS quantized GBDT HTML extraction</li>
+            <li><a href="https://github.com/kepano/defuddle" target="_blank" rel="noreferrer">kepano/defuddle</a> — clean extraction baseline &amp; fixture inspiration</li>
+            <li><a href="https://github.com/opendatalab/WebMainBench" target="_blank" rel="noreferrer">opendatalab/WebMainBench</a> — bilingual web content benchmark</li>
+            <li><a href="https://huggingface.co/Qwen/Qwen3.5-4B" target="_blank" rel="noreferrer">Qwen/Qwen3.5-4B</a> — bilingual base model behind SiftJev-4B</li>
+            <li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noreferrer">ggml-org/llama.cpp</a> — fast local GGUF inference</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>Apache-2.0 · Built by <a href="https://github.com/hellokaton" target="_blank" rel="noreferrer">hellokaton</a></span>
+    <div class="footer-links">
+      <a href="https://github.com/hellokaton/siftkit" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer">Hugging Face</a>
+      <a href="https://github.com/hellokaton/siftkit/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noreferrer" data-i18n="footer.bench">Full Benchmarks</a>
+      <a href="https://github.com/hellokaton/siftkit/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noreferrer" data-i18n="footer.card">Model Card</a>
+    </div>
+  </footer>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
