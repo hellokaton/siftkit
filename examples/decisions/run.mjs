@@ -42,7 +42,7 @@ function probability(n) {
 }
 
 function validate({ label, confidence }, question) {
-  const labels = question.criteria ? Object.keys(question.criteria) : ["yes", "no"];
+  const labels = question.type === "choice" ? Object.keys(question.criteria) : ["yes", "no"];
   if (!labels.includes(label) || !probability(confidence)) throw new Error("Invalid decision");
   return { label, confidence };
 }
