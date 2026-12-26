@@ -38,14 +38,24 @@ assert.deepEqual(local.models, ["SiftJev-4B", "Qwen3.5-4B", "Qwen3.5-9B"]);
 assert.equal(local.cases.length, 120);
 assert.equal(new Set(local.cases.map(r => r.id)).size, 120);
 assert.equal(local.cases.filter(r => r.lang === "zh").length, 60);
+assert.deepEqual(["qa", "support", "ticket"].map(task =>
+  local.cases.filter(r => r.task === task).length), [72, 24, 24]);
 const localStats = local.models.map((_, i) => {
   const hits = local.cases.filter(r => r.predictions[i][0] === r.label);
   const elapsed = local.cases.map(r => r.predictions[i][1]).sort((a, b) => a - b);
-  return [hits.filter(r => r.id.startsWith("holdout-")).length,
-    hits.filter(r => r.id.startsWith("qa-final-")).length,
+  return [hits.filter(r => r.task === "qa").length,
+    hits.filter(r => ["support", "ticket"].includes(r.task)).length,
     hits.length, Math.round((elapsed[59] + elapsed[60]) / 2)];
 });
-assert.deepEqual(localStats, [[69, 40, 109, 381], [69, 40, 109, 383], [68, 44, 112, 655]]);
+assert.deepEqual(localStats, [[62, 47, 109, 381], [61, 48, 109, 383], [66, 46, 112, 655]]);
+for (const path of ["../../README.md", "../../README.zh-CN.md"]) {
+  const guide = readFileSync(new URL(path, import.meta.url), "utf8");
+  localStats.forEach(([qa, other, total, ms], i) => {
+    const row = guide.split("\n").find(line => line.replaceAll("*", "").startsWith(`| ${local.models[i]} |`));
+    assert.ok(row?.includes(`| ${qa}/72 | ${other}/48 | ${total}/120 | ${ms} ms |`), path);
+  });
+}
+assert.equal(local.cases.filter(r => r.lang === "en").length, 60);
 
 const dev = readResults("./selection.json");
 assert.deepEqual(dev.models, ["steps901", "Qwen3.5-4B (pruned)", "Phi-4-mini-instruct", "Qwen3.5-2B", "Qwen3.5-0.8B"]);

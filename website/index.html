@@ -17,7 +17,7 @@
   <link rel="preload" href="./fonts/silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261226b" />
+  <link rel="stylesheet" href="./styles.css?v=20261226c" />
   <script>
     if (new URLSearchParams(location.search).get("lang") === "zh") {
       document.documentElement.classList.add("is-zh-pending");
@@ -135,7 +135,7 @@
               <tr><th scope="row">Qwen3.5-9B</th><td>5.29 GiB</td><td>112/120</td><td>655 ms</td></tr>
             </tbody>
           </table>
-          <p class="suite-note" data-i18n="choice.note">60 Chinese and 60 English questions, identical prompts and hardware. Warm median latency excludes loading. Qwen 9B got three more right and took 274 ms longer per median request.</p>
+          <p class="suite-note" data-i18n="choice.note">120 synthetic examples (60 per language) cover 72 answer checks and 48 support and ticket decisions. Same prompts and hardware. Warm median latency excludes loading. Qwen 9B got three more right and took 274 ms longer per median request.</p>
           <div class="batch-foot">
             <a href="https://github.com/hellokaton/siftkit/blob/main/examples/relations/local.json" data-i18n="choice.detail">See per-case results ↗</a>
             <a href="#relations" data-i18n="choice.exp">Looking for the 6 MB adapter? ↓</a>
@@ -239,7 +239,7 @@
         <div class="sec-head">
           <h2 data-i18n="replay.title">WHERE IT SHINES &amp; SLIPS</h2>
           <p class="sec-desc" data-i18n="replay.sub">
-            Real EN/ZH runs showing why we pair tiny models with deterministic checks and human confirmation. Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), Strict QA (40/48 → 44/48).
+            Recorded runs on synthetic EN/ZH examples showing why we pair tiny models with deterministic checks and human confirmation. Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), Strict QA (40/48 → 44/48).
           </p>
         </div>
 
@@ -416,6 +416,6 @@
     </footer>
   </div>
 
-  <script src="./app.js?v=20261226b" defer></script>
+  <script src="./app.js?v=20261226c" defer></script>
 </body>
 </html>

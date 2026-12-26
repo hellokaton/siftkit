@@ -33,12 +33,12 @@ const I18N = {
     "hero.foot": "*$0 in API fees (you still pay the power bill). Text-only checkpoint. Traditional Chinese uses --lang zh directly.",
     "canvas.drag": "DRAG TO ROTATE",
     "replay.title": "WHERE IT SHINES & SLIPS",
-    "replay.sub": "Real EN/ZH runs showing why we pair tiny models with deterministic code and human confirmation. Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), Strict QA (40/48 → 44/48).",
+    "replay.sub": "Recorded runs on synthetic EN/ZH examples showing why we pair tiny models with deterministic code and human confirmation. Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), Strict QA (40/48 → 44/48).",
     "choice.title": "SAME 120 QUESTIONS · LOCAL Q4_K_M",
     "choice.model": "Model",
     "choice.size": "File",
     "choice.score": "Correct",
-    "choice.note": "60 Chinese and 60 English questions, identical prompts and hardware. Warm median latency excludes loading. Qwen 9B got three more right and took 274 ms longer per median request.",
+    "choice.note": "120 synthetic examples (60 per language) cover 72 answer checks and 48 support and ticket decisions. Same prompts and hardware. Warm median latency excludes loading. Qwen 9B got three more right and took 274 ms longer per median request.",
     "choice.detail": "See per-case results ↗",
     "choice.exp": "Looking for the 6 MB adapter? ↓",
     "what.title": "CHOOSE BY TASK",
@@ -117,12 +117,12 @@ const I18N = {
     "hero.foot": "*$0 指 API 费用（自备设备与电费）。当前权重仅支持纯文本。繁体中文直接传 --lang zh 即可。",
     "canvas.drag": "拖动旋转球体",
     "replay.title": "实测对照：哪里准、哪里会错",
-    "replay.sub": "先看真实中英文记录，再决定把什么交给小模型：独立题（69/72 → 68/72）、压力测试（63/72 → 63/72）、严格查证（40/48 → 44/48）。前两组含相似题干。",
+    "replay.sub": "先看中英文合成题的实测记录，再决定把什么交给小模型：独立题（69/72 → 68/72）、压力测试（63/72 → 63/72）、严格查证（40/48 → 44/48）。前两组含相似题干。",
     "choice.title": "同题实测 · 本地 Q4_K_M",
     "choice.model": "模型",
     "choice.size": "文件",
     "choice.score": "答对",
-    "choice.note": "中英文各 60 题，同一台机器、相同提示词。p50 为预热后的请求耗时中位数，不含加载。Qwen 9B 多答对 3 题，耗时中位数多 274 毫秒。",
+    "choice.note": "中英文合成示例各 60 题，共 72 道答案核验和 48 道客服与工单题。同机、同提示词。p50 为预热后的请求耗时中位数，不含加载。Qwen 9B 多答对 3 题，耗时中位数多 274 毫秒。",
     "choice.detail": "查看逐题结果 ↗",
     "choice.exp": "6 MB 适配器怎么用？↓",
     "what.title": "按任务选模型",
@@ -1051,7 +1051,7 @@ drawOrb();
   const cv = document.getElementById("batch-canvas");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const ASSET_VER = "20261226b";
+  const ASSET_VER = "20261226c";
   const BATCH_DATA = {
     suiteB: {
       total: 160, local: 145, cloud: 15, cols: 32,

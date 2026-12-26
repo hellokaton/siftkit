@@ -60,4 +60,4 @@
 - [x] `CE-only` vs. composite proper-scoring ablation recorded honestly
 - [x] Independent verifier reproduced blind metrics & passed `12/12` fresh unseen OOS live HTTP checks
 - [x] Zero PII, secrets, or proprietary text confirmed in release bundle
-- [ ] Explicit author approval before uploading weights to Hugging Face or pushing repo to GitHub
+- [x] [Q4_K_M weights on Hugging Face](https://huggingface.co/hellokaton/SiftJev-4B-GGUF/tree/main) and [source on GitHub](https://github.com/hellokaton/siftkit) are public.

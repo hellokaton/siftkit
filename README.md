@@ -39,15 +39,15 @@
 
 **Start with Q4 for local text decisions.** Load the self-contained text model with [sift-serve](packages/sift-serve). It includes the base weights. File sizes measure disk usage. Allow extra memory for context and computation. Q8 figures below are for comparison only.
 
-### Same machine, same 120 questions
+### Same machine, 120 synthetic examples
 
-| Local model | File | Mixed | Answer checks | Total | Median latency |
+| Local model | File | Answer checks | Support and tickets | Total | Median latency |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **SiftJev-4B** | 2.55 GiB | 69/72 | 40/48 | 109/120 | 381 ms |
-| Qwen3.5-4B | 2.55 GiB | 69/72 | 40/48 | 109/120 | 383 ms |
-| Qwen3.5-9B | 5.29 GiB | 68/72 | 44/48 | 112/120 | 655 ms |
+| **SiftJev-4B** | 2.55 GiB | 62/72 | 47/48 | 109/120 | 381 ms |
+| Qwen3.5-4B | 2.55 GiB | 61/72 | 48/48 | 109/120 | 383 ms |
+| Qwen3.5-9B | 5.29 GiB | 66/72 | 46/48 | 112/120 | 655 ms |
 
-All three ran Q4_K_M with identical prompts and option order on 60 English and 60 Chinese questions. The highest first-token option logit wins. The 9B model got four more answer checks right and one fewer mixed task right. Latency excludes loading. [Per-case results](examples/relations/local.json) · [Comparisons with MiniCPM, Gemini and more](docs/BENCHMARKS.md)
+All three ran Q4_K_M with identical prompts and option order on 60 English and 60 Chinese questions. The highest first-token option logit wins. We grouped by task across both source files. Qwen3.5-9B got four more answer checks right than SiftJev and five more than Qwen3.5-4B. Qwen3.5-4B got all 48 support and ticket cases right. Latency excludes loading. [Per-case results](examples/relations/local.json) · [Comparisons with MiniCPM, Gemini and more](docs/BENCHMARKS.md)
 
 The [separate answer verification experiment](https://siftkit.hellokaton.me/#relations) scored **875/1,000** on synthetic bilingual cases. That score belongs to the research adapter. See the table above for GGUF results.
 
