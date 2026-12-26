@@ -1,7 +1,6 @@
 # Model Card — `SiftJev-4B`
 
-> **Audit Status: Independently Verified (`PASS`).**  
-> Local `Q4_K_M` (`2.55 GiB`) and `Q8_0` (`4.18 GiB`) GGUF checkpoints are SHA-256 verified in [`MODELS_SHA256.txt`](../MODELS_SHA256.txt) and passed clean-room blind reproduction plus `12/12` fresh out-of-sample live HTTP audits. Public weight hosting on Hugging Face awaits explicit author release sign-off.
+[Download SiftJev-4B Q4_K_M](https://huggingface.co/hellokaton/SiftJev-4B-GGUF/tree/main) for local text decisions. This file contains the base and learned updates in one quantized text model. Its 2,741,249,120 bytes are 2.74 GB or 2.55 GiB. The Q8 checkpoint below is an internal comparison. See [hashes](../MODELS_SHA256.txt) and the [separate answer checking experiment](../examples/relations).
 
 ## Model Summary
 
