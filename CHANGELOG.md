@@ -2,6 +2,13 @@
 
 All notable changes to `siftkit` are documented in this file.
 
+## [0.3.0] - 2026-12-26
+
+- Start with [one Markdown file](packages/sift-check/SKILL.md) or run an offline [local triage audit](packages/sift-check).
+- Check for contradictory decisions, measure the net benefit of an extra field on later data and route uncertain requests back to review.
+- Compare [six public evaluations](packages/sift-check/examples/RESULTS.md) with explicit false-positive counts, missed targets and measured latency.
+- This GitHub release contains no model weights. The optional 0.2.0 base and both npm packages are unchanged.
+
 ## [0.2.0] - 2026-12-26
 
 - Train, calibrate and evaluate a custom classifier on a CPU with the [local toolkit](packages/sift-compile/local).
