@@ -330,7 +330,7 @@ h1 {
 .what-tag {
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--ink-3);
+  color: var(--ink-2);
   margin-bottom: 10px;
   letter-spacing: 0.04em;
 }
@@ -364,6 +364,8 @@ h2 {
 }
 .sm-h2 { font-size: 17px; margin-bottom: 14px; }
 .sec-desc {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--mono);
   font-size: 12.5px;
@@ -1110,3 +1112,14 @@ h2 {
   .rel-stats > div { display: flex; justify-content: space-between; align-items: center; }
 }
 #rel-verdict { display: flex; gap: 6px 22px; flex-wrap: wrap; }
+
+#local-comparison { scroll-margin-top: 72px; }
+.local-table { min-width: 0; }
+.local-table tbody th { background: none; font: inherit; color: inherit; }
+.local-table td { text-align: right; white-space: nowrap; }
+.local-table tbody tr:first-child { color: var(--hit); }
+.local-table tr:last-child th { border-bottom: none; }
+.data-tbl thead th, .suite-note { color: var(--ink-2); }
+@media (max-width: 540px) {
+  .local-table th, .local-table td { font-size: clamp(10px, 3vw, 12px); padding: 12px 3px; }
+}

@@ -15,33 +15,40 @@ const I18N = {
     "spec.size": "SIZE",
     "spec.cost": "API / 1M",
     "hero.ctaLab": "OPEN LIVE LAB ↓",
-    "rel.link": "0.1.1 / Inspect 1,000 decisions ↓",
-    "rel.title": "WHEN A SECOND LOOK HELPS",
-    "rel.desc": "1,000 synthetic cases · 500 per language · For short QA, one model solves the question before seeing the proposed answer.",
-    "rel.base": "Previous recipe",
-    "rel.ship": "Released adapter",
-    "rel.best": "Best run · exploratory",
-    "rel.note": "The adapter rejected 55 fewer right answers but accepted 14 more wrong ones. It missed the 95% target. Separate from SiftJev GGUF.",
-    "rel.fixed": "Fixed",
-    "rel.lost": "Regressed",
+    "rel.link": "Which model do I need? ↓",
+    "rel.title": "ANSWER CHECKING · RESEARCH ADAPTER",
+    "rel.desc": "For researchers. The 6.01 MB adapter requires the original Qwen3.5-4B snapshot (9.32 GB of weights) and our Python runner. It cannot load into the GGUF.",
+    "rel.base": "All · 875/1,000",
+    "rel.ship": "Answer checks · 637/760",
+    "rel.best": "Business · 238/240",
+    "rel.note": "500 synthetic cases per language. The adapter accepted 18 of 500 negatives and rejected 107 of 500 positives. Explore its drafts on the 520 numerical cases.",
+    "rel.fixed": "Correct",
+    "rel.lost": "Incorrect",
     "rel.next": "Next case →",
     "rel.draft": "Model draft",
     "rel.key": "Reference calculation",
-    "rel.data": "1,000 predictions × 7 runs · JSON ↓",
-    "rel.run": "Run locally ↗",
-    "hero.ctaHf": "HF WEIGHTS ↗",
+    "rel.data": "Raw predictions · JSON ↓",
+    "rel.run": "CPU runner & model comparisons ↗",
+    "hero.ctaHf": "4B GGUF · 2.74 GB ↗",
     "hero.foot": "*$0 in API fees (you still pay the power bill). Text-only checkpoint. Traditional Chinese uses --lang zh directly.",
     "canvas.drag": "DRAG TO ROTATE",
     "replay.title": "WHERE IT SHINES & SLIPS",
     "replay.sub": "Real EN/ZH runs showing why we pair tiny models with deterministic code and human confirmation. Holdout (69/72 → 68/72), Challenge (63/72 → 63/72), Strict QA (40/48 → 44/48).",
-    "what.title": "WHAT IT DOES",
-    "what.sub": "Three practical jobs you can drop into any TypeScript app today — without waiting on a slow LLM API.",
-    "what.1.t": "Clean articles out of messy HTML",
-    "what.1.d": "Feed raw HTML, get Markdown, title, date, and a real-article check in ~3 ms on CPU. Rejects 92% of non-article traps.",
-    "what.2.t": "Compile 40 examples into pure TS",
-    "what.2.d": "Describe a narrow rule plus 40 labeled samples, get a tiny zero-dep TypeScript classifier running in microseconds.",
-    "what.3.t": "Escalate only when unsure",
-    "what.3.d": "Run everyday yes/no and routing locally at $0 API cost. Uncertain items go to a fallback API (with a hard daily cap) or human review.",
+    "choice.title": "SAME 120 QUESTIONS · LOCAL Q4_K_M",
+    "choice.model": "Model",
+    "choice.size": "File",
+    "choice.score": "Correct",
+    "choice.note": "60 Chinese and 60 English questions, identical prompts and hardware. Warm median latency excludes loading. Qwen 9B got three more right and took 274 ms longer per median request.",
+    "choice.detail": "See per-case results ↗",
+    "choice.exp": "Looking for the 6 MB adapter? ↓",
+    "what.title": "CHOOSE BY TASK",
+    "what.sub": "For text decisions, start with SiftJev-4B Q4. Extraction and fixed-label classifiers run without it.",
+    "what.1.t": "Extract an article",
+    "what.1.d": "Install siftdom for Markdown, titles and dates. The compressed extractor runs on CPU with no model download.",
+    "what.2.t": "Classify a fixed set of labels",
+    "what.2.d": "Use sift-compile to turn labeled examples into a TypeScript classifier. Only the compiled file runs in your app.",
+    "what.3.t": "Route tickets or judge meaning",
+    "what.3.d": "Load the Q4_K_M file with llama.cpp or sift-serve. It contains the full text model. Allow extra memory for runtime and context.",
     "mf.all": "ALL (9)",
     "mf.qa": "STRICT QA +8.3 PP",
     "mf.reg": "REGRESSIONS",
@@ -69,7 +76,7 @@ const I18N = {
     "th.local": "LOCAL 4B ($0)",
     "th.router": "CONFORMAL (α=0.10)",
     "th.savings": "SAVINGS",
-    "suite.note": "Every standalone figure explicitly lists Q4_K_M or Q8_0. Suite A standalone Q4_K_M is 90.71% (ECE 0.0200); Q8_0 is 92.86% (tying Gemini on the 100-item chronological real slice at 81.0%).",
+    "suite.note": "The local column uses the public Q4_K_M file throughout. The cascade can also call a paid API. Savings apply to the cascade.",
     "cli.title": "INSTALL & RUN",
     "cli.sub": "Strict TypeScript packages on npm with full .d.ts types and zero runtime dependencies — or hand https://siftkit.hellokaton.me/llms.txt straight to your AI agent.",
     "cli.agentGuide": "Agent Guide ↗",
@@ -92,33 +99,40 @@ const I18N = {
     "spec.size": "体积",
     "spec.cost": "API / 百万次",
     "hero.ctaLab": "打开实操台 ↓",
-    "rel.link": "0.1.1 / 查看 1,000 道盲测题的判定 ↓",
-    "rel.title": "先自己算一遍，能少判错多少？",
-    "rel.desc": "中英文合成题各 500 道。遇到短问答，同一个模型先独立解题，再看候选答案并判断对错。",
-    "rel.base": "旧配方",
-    "rel.ship": "本次发布的适配器",
-    "rel.best": "探索最高分 · 未发布",
-    "rel.note": "少拒了 55 个正确答案，也多放过了 14 个错误答案。还没达到 95% 的目标。这组实验与 SiftJev GGUF 分开评测。",
-    "rel.fixed": "改对的题",
-    "rel.lost": "改错的题",
+    "rel.link": "我该下载哪个模型？↓",
+    "rel.title": "答案核验实验 · 6 MB 适配器",
+    "rel.desc": "复现实验需要 Qwen3.5-4B 原始权重（9.32 GB）、6.01 MB 适配器和配套 Python 脚本。适配器无法加载到 GGUF 上。",
+    "rel.base": "全部 · 875/1,000",
+    "rel.ship": "材料核验 · 637/760",
+    "rel.best": "业务判断 · 238/240",
+    "rel.note": "中英文合成题各 500 道。500 道负例中误接受 18 道，500 道正例中误拒绝 107 道。下方可查看 520 道定量题的模型草稿和参考算式。",
+    "rel.fixed": "判对",
+    "rel.lost": "判错",
     "rel.next": "下一题 →",
     "rel.draft": "模型草稿",
     "rel.key": "参考计算",
-    "rel.data": "下载 7 组逐题判定 · JSON ↓",
-    "rel.run": "本地复跑 ↗",
-    "hero.ctaHf": "下载权重 ↗",
+    "rel.data": "逐题预测 · JSON ↓",
+    "rel.run": "CPU 复跑与模型对比 ↗",
+    "hero.ctaHf": "下载 4B · 2.74 GB ↗",
     "hero.foot": "*$0 指 API 费用（自备设备与电费）。当前权重仅支持纯文本。繁体中文直接传 --lang zh 即可。",
     "canvas.drag": "拖动旋转球体",
     "replay.title": "实测对照：哪里准、哪里会错",
     "replay.sub": "先看真实中英文记录，再决定把什么交给小模型：独立题（69/72 → 68/72）、压力测试（63/72 → 63/72）、严格查证（40/48 → 44/48）。前两组含相似题干。",
-    "what.title": "它能帮你干什么",
-    "what.sub": "三个今天就能装进 TypeScript 项目里用的小工具——纯 CPU 跑完，不用每条请求都等大模型 API。",
-    "what.1.t": "从脏网页里提取干净正文",
-    "what.1.d": "丢进一段 HTML，约 3 ms 拿到标题、日期、Markdown 与「是不是正文页」判断，拦下 92% 的列表页/登录页陷阱。",
-    "what.2.t": "一句话 + 40 条样本编译小模型",
-    "what.2.d": "写清规则和少量标注样本，自动编译出不到 10 KB、零依赖的纯 TS 分类器，微秒级运行，拿不准会主动拒识。",
-    "what.3.t": "简单的免费判，拿不准再兜底",
-    "what.3.d": "日常路由、打分、合规初筛在本地免费跑；只有校准后拿不准的灰区样本，才按日预算上限升到云端或交人确认。",
+    "choice.title": "同题实测 · 本地 Q4_K_M",
+    "choice.model": "模型",
+    "choice.size": "文件",
+    "choice.score": "答对",
+    "choice.note": "中英文各 60 题，同一台机器、相同提示词。p50 为预热后的请求耗时中位数，不含加载。Qwen 9B 多答对 3 题，耗时中位数多 274 毫秒。",
+    "choice.detail": "查看逐题结果 ↗",
+    "choice.exp": "6 MB 适配器怎么用？↓",
+    "what.title": "按任务选模型",
+    "what.sub": "本地语义判断用 SiftJev-4B Q4。只做网页提取或固定分类，无需下载 4B 权重。",
+    "what.1.t": "网页正文提取",
+    "what.1.d": "安装 siftdom 即可提取正文、标题和日期。标注的是压缩后大小，CPU 直接运行。",
+    "what.2.t": "固定标签分类",
+    "what.2.d": "用 sift-compile 把标注样本编译成 TypeScript 分类器。部署时只需编译产物。",
+    "what.3.t": "工单分流与语义判断",
+    "what.3.d": "通过 llama.cpp 或 sift-serve 加载一个 Q4_K_M 文件即可。文件包含完整文本模型，运行和上下文还需要额外内存。",
     "mf.all": "全部 (9)",
     "mf.qa": "严格查证 +8.3 pp",
     "mf.reg": "改写回退",
@@ -146,7 +160,7 @@ const I18N = {
     "th.local": "本地 4B ($0)",
     "th.router": "Conformal (α=0.10)",
     "th.savings": "节省",
-    "suite.note": "单模型均明确标注 Q4_K_M 或 Q8_0。Suite A 单模型 Q4_K_M 为 90.71%（ECE 0.0200）；Q8_0 为 92.86%（100 条真实时序子集 81.0% 追平 Gemini）。",
+    "suite.note": "本地列统一使用公开下载的 Q4_K_M。路由方案可能调用付费 API，费用节省倍数仅适用于路由方案。",
     "cli.title": "安装与复现",
     "cli.sub": "核心包已发布至 npm（严格 TypeScript、完整 .d.ts 类型、零运行时依赖）；也可以把 llms.txt 直接丢给你的 AI Agent 一键接入。",
     "cli.agentGuide": "Agent 接入指南 ↗",
@@ -310,7 +324,7 @@ const BENCH = [
 
 const SUITES = [
   { en: "Suite B · Safety + Unseen (n=160)", zh: "Suite B · 安全 + 未见 (n=160)", local: "95.63%", quant: "Q4_K_M", router: "96.25% (91% loc)", gem: "96.25%", jev: "95.00%", save: "9.7×" },
-  { en: "Suite A · Cross-Domain (n=280)", zh: "Suite A · 跨业务域 (n=280)", local: "92.86%", quant: "Q8_0", router: "93.57% (88% loc)", gem: "93.21%", jev: "90.00%", save: "8.4×" },
+  { en: "Suite A · Cross-Domain (n=280)", zh: "Suite A · 跨业务域 (n=280)", local: "90.71%", quant: "Q4_K_M", router: "93.57% (88% loc)", gem: "93.21%", jev: "90.00%", save: "8.4×" },
   { en: "Suite C · Real ZH Social (n=450)", zh: "Suite C · 真实中文社媒 (n=450)", local: "68.22%", quant: "Q4_K_M", router: "72.00% (54% loc)", gem: "65.56%", jev: "63.11%", save: "1.9×" },
 ];
 
@@ -786,8 +800,8 @@ function renderLists() {
   ).join("");
 }
 
-// The 520 numerical cases are public. Only show cases whose decision changed.
-let relationRows, relationFailed = false, fixed = true, caseNumber = 0;
+// Show the released adapter on all 520 public numerical cases.
+let relationRows, relationFailed = false, correct = true, caseNumber = 0;
 const rel = key => document.getElementById("rel-" + key);
 function renderRelations() {
   const zh = lang === "zh";
@@ -797,28 +811,27 @@ function renderRelations() {
   }
   if (!relationRows) return;
   const cases = relationRows.filter(r => r.input && r.lang === lang &&
-    r.votes[0] !== r.votes[3] && (Number(r.votes[3]) === r.label) === fixed);
+    (r.decision === r.label) === correct);
   const i = caseNumber % cases.length;
   const row = cases[i];
   rel("index").textContent = "#" + row.id + "   /   " + (i + 1) + " / " + cases.length;
   for (const k of ["input", "draft", "reason"]) rel(k).textContent = row[k];
   const word = v => (zh ? ["拒绝", "接受"] : ["Reject", "Accept"])[v];
-  const labels = [I18N[lang]["rel.base"] + " · " + word(row.votes[0]),
-    I18N[lang]["rel.ship"] + " · " + word(row.votes[3]),
-    (zh ? "应当" : "Expected · ") + word(row.label)];
+  const labels = [(zh ? "模型判定 · " : "Model · ") + word(row.decision),
+    (zh ? "应当 · " : "Expected · ") + word(row.label)];
   rel("verdict").replaceChildren(...labels.map(label => {
     const span = document.createElement("span");
     span.textContent = label;
     return span;
   }));
-  rel("verdict").style.color = fixed ? "var(--hit)" : "var(--miss)";
+  rel("verdict").style.color = correct ? "var(--hit)" : "var(--miss)";
 }
 for (const key of ["fixed", "lost", "next"]) {
   rel(key).onclick = () => {
     if (key === "next") caseNumber++;
     else {
       caseNumber = 0;
-      fixed = key === "fixed";
+      correct = key === "fixed";
       for (const k of ["fixed", "lost"]) {
         rel(k).classList.toggle("active", k === key);
         rel(k).setAttribute("aria-pressed", String(k === key));
@@ -833,7 +846,10 @@ const relationObserver = new IntersectionObserver(async entries => {
   try {
     const response = await fetch("./relations.json?v=011");
     if (!response.ok) throw Error("Unavailable");
-    relationRows = (await response.json()).rows;
+    const { arms, rows } = await response.json();
+    const index = arms.indexOf("steps901");
+    if (index < 0) throw Error("Missing adapter results");
+    relationRows = rows.map(row => ({ ...row, decision: Number(row.votes[index]) }));
   } catch { relationFailed = true; }
   renderRelations();
 }, {rootMargin: "500px"});
@@ -1035,7 +1051,7 @@ drawOrb();
   const cv = document.getElementById("batch-canvas");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const ASSET_VER = "20261226a";
+  const ASSET_VER = "20261226b";
   const BATCH_DATA = {
     suiteB: {
       total: 160, local: 145, cloud: 15, cols: 32,

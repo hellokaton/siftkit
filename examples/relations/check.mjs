@@ -17,7 +17,7 @@ assert.equal(count(r => r.secondLabel !== undefined), 7);
 for (const lang of ["zh", "en"]) {
   assert.equal(count(r => r.lang === lang), 500);
   for (const fixed of [true, false]) {
-    assert.ok(count(r => r.lang === lang && r.input && r.votes[0] !== r.votes[3] &&
+    assert.ok(count(r => r.lang === lang && r.input &&
       (Number(r.votes[3]) === r.label) === fixed) > 1);
   }
 }
@@ -31,3 +31,28 @@ assert.deepEqual(stats, [
 ]);
 assert.equal(count(r => Number(r.votes[3]) === (r.secondLabel ?? r.label)), 870);
 console.log("Verified seven runs, paired cases, error counts and alternate labels.");
+
+const readResults = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
+const local = readResults("./local.json");
+assert.deepEqual(local.models, ["SiftJev-4B", "Qwen3.5-4B", "Qwen3.5-9B"]);
+assert.equal(local.cases.length, 120);
+assert.equal(new Set(local.cases.map(r => r.id)).size, 120);
+assert.equal(local.cases.filter(r => r.lang === "zh").length, 60);
+const localStats = local.models.map((_, i) => {
+  const hits = local.cases.filter(r => r.predictions[i][0] === r.label);
+  const elapsed = local.cases.map(r => r.predictions[i][1]).sort((a, b) => a - b);
+  return [hits.filter(r => r.id.startsWith("holdout-")).length,
+    hits.filter(r => r.id.startsWith("qa-final-")).length,
+    hits.length, Math.round((elapsed[59] + elapsed[60]) / 2)];
+});
+assert.deepEqual(localStats, [[69, 40, 109, 381], [69, 40, 109, 383], [68, 44, 112, 655]]);
+
+const dev = readResults("./selection.json");
+assert.deepEqual(dev.models, ["steps901", "Qwen3.5-4B (pruned)", "Phi-4-mini-instruct", "Qwen3.5-2B", "Qwen3.5-0.8B"]);
+assert.equal(dev.cases.length, 1000);
+assert.equal(dev.cases.filter(r => r.qa).length, 760);
+assert.deepEqual(dev.models.map((_, i) => {
+  const hits = dev.cases.filter(r => Number(r.votes[i]) === r.label);
+  return [hits.length, hits.filter(r => r.qa).length];
+}), [[903, 669], [801, 562], [764, 540], [637, 424], [521, 385]]);
+console.log("Verified the Q4 comparison and the separate development set.");

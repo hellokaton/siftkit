@@ -28,11 +28,28 @@
   </a>
 </p>
 
-> **Honest demo first:** A customer asks *"When's the latest I can refund? Hold my spot."* Our model suggested cancelling. Tweaking the prompt fixed that one—then dropped 72 fresh items from **`69/72` → `68/72`** (`1` fixed, `2` broken). A locked single-pass threshold (`confidence >= 0.20`, **0 extra calls**) bumped 48 unseen EN/ZH checks from **`40/48` (`83.3%`) → `44/48` (`91.7%`)**, cutting false positives **`6 → 1`**. Warts stay right next to wins.
+## Which model do I need?
 
-## 0.1.1 · Can a second look catch a mistake?
+| Task | Use | Files at runtime |
+| --- | --- | --- |
+| Extract article text, titles and dates | [siftdom](packages/siftdom) | 65.7 KB gzipped, no model weights |
+| Classify fixed labels from examples | [sift-compile](packages/sift-compile) | Typically under 10 KB of compiled TypeScript |
+| Route tickets, judge meaning or score candidates | **[SiftJev-4B Q4_K_M](https://huggingface.co/hellokaton/SiftJev-4B-GGUF/tree/main)** | One GGUF, 2.74 GB (2.55 GiB) |
+| Reproduce the answer verification experiment | [Research adapter and Python runner](examples/relations) | Original Qwen3.5-4B weights (9.32 GB) plus a 6.01 MB adapter |
 
-[Inspect fixes and regressions](https://siftkit.hellokaton.me/#relations) or [run the experimental CPU adapter](examples/relations). On 1,000 synthetic English and Chinese decisions it scored **875/1,000**, up from 834. It rejected 55 fewer correct answers and accepted 14 more wrong answers. The strongest exploratory run reached 907. The released weights were selected on a separate set. SiftJev GGUF stays unchanged.
+**Start with Q4 for local text decisions.** Load the self-contained text model with [sift-serve](packages/sift-serve). It includes the base weights. File sizes measure disk usage. Allow extra memory for context and computation. Q8 figures below are for comparison only.
+
+### Same machine, same 120 questions
+
+| Local model | File | Mixed | Answer checks | Total | Median latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **SiftJev-4B** | 2.55 GiB | 69/72 | 40/48 | 109/120 | 381 ms |
+| Qwen3.5-4B | 2.55 GiB | 69/72 | 40/48 | 109/120 | 383 ms |
+| Qwen3.5-9B | 5.29 GiB | 68/72 | 44/48 | 112/120 | 655 ms |
+
+All three ran Q4_K_M with identical prompts and option order on 60 English and 60 Chinese questions. The highest first-token option logit wins. The 9B model got four more answer checks right and one fewer mixed task right. Latency excludes loading. [Per-case results](examples/relations/local.json) · [Comparisons with MiniCPM, Gemini and more](docs/BENCHMARKS.md)
+
+The [separate answer verification experiment](https://siftkit.hellokaton.me/#relations) scored **875/1,000** on synthetic bilingual cases. That score belongs to the research adapter. See the table above for GGUF results.
 
 ## Install (Zero Runtime Dependencies · Full `.d.ts` Types)
 
@@ -53,9 +70,9 @@ Read https://siftkit.hellokaton.me/llms.txt and integrate siftdom (HTML extracti
 
 See [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md) for minimal verified snippets and guardrails.
 
-## Start with a mistake
+## Try a support case
 
-A customer asks about a deadline and wants to keep a booking. The model suggests cancelling it. Rewriting the option descriptions fixed that case, then dropped fresh 72-item holdout from **`69/72` → `68/72`** (`1` fixed, `2` broken) — while a locked single-pass strict QA threshold (`confidence >= 0.20` for `"yes"`, `0` extra inference calls) lifted 48 unseen EN/ZH grounding checks from **`40/48` (`83.3%`) → `44/48` (`91.7%`)**, cutting false positives from **`6 → 1`** (false negatives `2 → 3`).
+A customer asks about a refund deadline and wants to keep a booking. The model suggests cancellation. Require confirmation before taking action.
 
 [Read the experiment and reproduce it](examples/README.md) · [Try 12 bilingual recipes](https://siftkit.hellokaton.me/?demo=support&lang=en&case=2#lab)
 

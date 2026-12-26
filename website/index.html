@@ -17,7 +17,7 @@
   <link rel="preload" href="./fonts/silkscreen-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=20261226a" />
+  <link rel="stylesheet" href="./styles.css?v=20261226b" />
   <script>
     if (new URLSearchParams(location.search).get("lang") === "zh") {
       document.documentElement.classList.add("is-zh-pending");
@@ -78,9 +78,9 @@
           <div class="hero-actions">
             <a class="cta" href="#lab" data-i18n="hero.ctaLab">OPEN LIVE LAB ↓</a>
             <button class="ghost" id="hero-install" type="button" data-copy="npm i siftdom">npm i siftdom</button>
-            <a class="ghost" href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer" data-i18n="hero.ctaHf">HF WEIGHTS ↗</a>
+            <a class="ghost" href="https://huggingface.co/hellokaton/SiftJev-4B-GGUF" target="_blank" rel="noreferrer" data-i18n="hero.ctaHf">4B GGUF · 2.74 GB ↗</a>
           </div>
-          <a class="rel-link" href="#relations" data-i18n="rel.link">0.1.1 / Inspect 1,000 decisions ↓</a>
+          <a class="rel-link" href="#what" data-i18n="rel.link">Which model do I need? ↓</a>
           <p class="hero-foot" data-i18n="hero.foot">*Local inference uses $0 API fees (hardware power excluded). Text-only checkpoint.</p>
         </div>
 
@@ -102,26 +102,43 @@
       <!-- Clear 3-second value proposition for first-time visitors -->
       <section class="sec compact" id="what">
         <div class="sec-head">
-          <h2 data-i18n="what.title">WHAT IT DOES</h2>
-          <p class="sec-desc" data-i18n="what.sub">
-            Three practical jobs you can drop into any TypeScript app today — without waiting on a slow LLM API.
-          </p>
+          <h2 data-i18n="what.title">CHOOSE BY TASK</h2>
+          <p class="sec-desc" data-i18n="what.sub">For text decisions, start with SiftJev-4B Q4. Extraction and fixed-label classifiers run without it.</p>
         </div>
         <div class="what-grid">
           <div class="what-item">
             <div class="what-tag">siftdom · 65.7 KB</div>
-            <h3 data-i18n="what.1.t">Clean articles out of messy HTML</h3>
-            <p data-i18n="what.1.d">Feed raw HTML, get Markdown, title, date, and a real-article check in ~3 ms on CPU. Rejects 92% of non-article traps.</p>
+            <h3 data-i18n="what.1.t">Extract an article</h3>
+            <p data-i18n="what.1.d">Install siftdom for Markdown, titles and dates. The compressed extractor runs on CPU with no model download.</p>
           </div>
           <div class="what-item">
             <div class="what-tag">sift-compile · &lt;10 KB</div>
-            <h3 data-i18n="what.2.t">Compile 40 examples into pure TS</h3>
-            <p data-i18n="what.2.d">Describe a narrow rule plus 40 labeled samples, get a tiny zero-dep TypeScript classifier running in microseconds.</p>
+            <h3 data-i18n="what.2.t">Classify a fixed set of labels</h3>
+            <p data-i18n="what.2.d">Use sift-compile to turn labeled examples into a TypeScript classifier. Only the compiled file runs in your app.</p>
           </div>
           <div class="what-item">
-            <div class="what-tag">sift-router + SiftJev-4B</div>
-            <h3 data-i18n="what.3.t">Escalate only when unsure</h3>
-            <p data-i18n="what.3.d">Run everyday yes/no and routing locally at $0 API cost. Uncertain items go to a fallback API (with a hard daily cap) or human review.</p>
+            <div class="what-tag">SiftJev-4B · 2.74 GB (2.55 GiB)</div>
+            <h3 data-i18n="what.3.t">Route tickets or judge meaning</h3>
+            <p data-i18n="what.3.d">Load the Q4_K_M file with llama.cpp or sift-serve. It contains the full text model. Allow extra memory for runtime and context.</p>
+          </div>
+        </div>
+        <div class="suite-wrap" id="local-comparison">
+          <div class="suite-head"><h3 id="comparison-title" data-i18n="choice.title">SAME 120 QUESTIONS · LOCAL Q4_K_M</h3></div>
+          <table class="data-tbl local-table" aria-labelledby="comparison-title">
+            <thead><tr>
+              <th data-i18n="choice.model">Model</th><th class="num" data-i18n="choice.size">File</th>
+              <th class="num" data-i18n="choice.score">Correct</th><th class="num">p50</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row">SiftJev-4B</th><td>2.55 GiB</td><td>109/120</td><td>381 ms</td></tr>
+              <tr><th scope="row">Qwen3.5-4B</th><td>2.55 GiB</td><td>109/120</td><td>383 ms</td></tr>
+              <tr><th scope="row">Qwen3.5-9B</th><td>5.29 GiB</td><td>112/120</td><td>655 ms</td></tr>
+            </tbody>
+          </table>
+          <p class="suite-note" data-i18n="choice.note">60 Chinese and 60 English questions, identical prompts and hardware. Warm median latency excludes loading. Qwen 9B got three more right and took 274 ms longer per median request.</p>
+          <div class="batch-foot">
+            <a href="https://github.com/hellokaton/siftkit/blob/main/examples/relations/local.json" data-i18n="choice.detail">See per-case results ↗</a>
+            <a href="#relations" data-i18n="choice.exp">Looking for the 6 MB adapter? ↓</a>
           </div>
         </div>
       </section>
@@ -188,18 +205,18 @@
 
       <section class="sec" id="relations">
         <div class="sec-head">
-          <h2 data-i18n="rel.title">WHEN A SECOND LOOK HELPS</h2>
-          <p class="sec-desc" data-i18n="rel.desc">1,000 synthetic cases · 500 per language · One model solves the question before seeing the proposed answer.</p>
+          <h2 data-i18n="rel.title">ANSWER CHECKING · RESEARCH ADAPTER</h2>
+          <p class="sec-desc" data-i18n="rel.desc">For researchers. The 6.01 MB adapter requires the original Qwen3.5-4B snapshot (9.32 GB of weights) and our Python runner. It cannot load into the GGUF.</p>
         </div>
         <div class="rel-stats">
-          <div><span data-i18n="rel.base">Previous recipe</span><strong>83.4%</strong></div>
-          <div><span data-i18n="rel.ship">Released adapter</span><strong>87.5%</strong></div>
-          <div><span data-i18n="rel.best">Best run · exploratory</span><strong>90.7%</strong></div>
+          <div><span data-i18n="rel.base">All · 875/1,000</span><strong>87.5%</strong></div>
+          <div><span data-i18n="rel.ship">Answer checks · 637/760</span><strong>83.8%</strong></div>
+          <div><span data-i18n="rel.best">Business · 238/240</span><strong>99.2%</strong></div>
         </div>
-        <p class="rel-note" data-i18n="rel.note">The adapter rejected 55 fewer right answers but accepted 14 more wrong ones. It missed the 95% target. Separate from SiftJev GGUF.</p>
+        <p class="rel-note" data-i18n="rel.note">500 synthetic cases per language. The adapter accepted 18 of 500 negatives and rejected 107 of 500 positives. Explore its drafts on the 520 numerical cases.</p>
         <div class="matrix-filters">
-          <button type="button" class="f-btn active" aria-pressed="true" id="rel-fixed" data-i18n="rel.fixed">Fixed</button>
-          <button type="button" class="f-btn" aria-pressed="false" id="rel-lost" data-i18n="rel.lost">Regressed</button>
+          <button type="button" class="f-btn active" aria-pressed="true" id="rel-fixed" data-i18n="rel.fixed">Correct</button>
+          <button type="button" class="f-btn" aria-pressed="false" id="rel-lost" data-i18n="rel.lost">Incorrect</button>
           <button type="button" class="f-btn" id="rel-next" data-i18n="rel.next">Next case →</button>
         </div>
         <div class="rel-case" aria-live="polite">
@@ -212,8 +229,8 @@
           <p id="rel-verdict"></p>
         </div>
         <div class="batch-foot">
-          <a href="./relations.json" download data-i18n="rel.data">1,000 predictions × 7 runs · JSON ↓</a>
-          <a href="https://github.com/hellokaton/siftkit/tree/v0.1.1/examples/relations" data-i18n="rel.run">Run locally ↗</a>
+          <a href="./relations.json" download data-i18n="rel.data">Raw predictions · JSON ↓</a>
+          <a href="https://github.com/hellokaton/siftkit/tree/main/examples/relations" data-i18n="rel.run">CPU runner &amp; model comparisons ↗</a>
         </div>
       </section>
 
@@ -344,9 +361,7 @@
               <tbody id="suite-body"></tbody>
             </table>
           </div>
-          <p class="suite-note" data-i18n="suite.note">
-            Every standalone figure explicitly lists Q4_K_M or Q8_0. Suite A standalone Q4_K_M is 90.71% (ECE 0.0200); Q8_0 is 92.86% (tying Gemini on the 100-item chronological real slice at 81.0%).
-          </p>
+          <p class="suite-note" data-i18n="suite.note">The local column uses the public Q4_K_M file throughout. The cascade can also call a paid API. Savings apply to the cascade.</p>
         </div>
       </section>
 
@@ -401,6 +416,6 @@
     </footer>
   </div>
 
-  <script src="./app.js?v=20261226a" defer></script>
+  <script src="./app.js?v=20261226b" defer></script>
 </body>
 </html>
