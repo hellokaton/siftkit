@@ -153,7 +153,10 @@ def predict(x, lang, head):
 
 
 def load(path):
-    with np.load(path, allow_pickle=False) as data:
+    loaded = np.load(path, allow_pickle=False)
+    if not isinstance(loaded, np.lib.npyio.NpzFile):
+        raise ValueError('Expected a SiftKit NPZ file')
+    with loaded as data:
         obj = dict(data)
     if str(obj['model']) != MODEL_SHA:
         raise ValueError('Classifier is for another model')
@@ -168,22 +171,31 @@ def load(path):
     return obj
 
 
-def train(url, source, dest):
+def train(source, dest):
     cfg = json.loads(source.read_text(encoding='utf-8'))
     lang, labels = cfg['lang'], cfg['labels']
-    if (lang not in ('zh', 'en') or not isinstance(labels, list) or
+    if not isinstance(labels, list):
+        raise ValueError('Expected a list of labels')
+    labels = [validate_text(label) for label in labels]
+    if (lang not in ('zh', 'en') or
             not 2 <= len(labels) <= 10 or len(set(labels)) != len(labels) or
-            any(len(validate_text(label)) > 50 for label in labels)):
+            any(len(label) > 50 for label in labels)):
         raise ValueError('Expected zh/en and 2–10 distinct short labels')
     if not cfg['train'] or not cfg['validation']:
         raise ValueError('Training and validation are both required.')
     spec = {lang: [validate_text(cfg['task']), labels]}
     rows = cfg['train'] + cfg['validation']
     texts = [validate_text(r['text']) for r in rows]
-    y = [labels.index(r['label']) for r in rows]
+    y = [labels.index(validate_text(r['label'])) for r in rows]
     if len({s.casefold() for s in texts}) != len(rows):
         raise ValueError('Remove repeated examples across both splits')
-    head = fit([vector(url, t, lang, spec) for t in texts], y, len(cfg['train']), spec)
+    n = len(cfg['train'])
+    if any(set(part) != set(range(len(labels))) for part in (y[:n], y[n:])):
+        raise ValueError('Include every class in both splits.')
+    if dest.exists():
+        raise ValueError('Choose a new output filename.')
+    with server() as url:
+        head = fit([vector(url, t, lang, spec) for t in texts], y, n, spec)
     with dest.open('xb') as f:
         np.savez(f, **head)
 
@@ -205,11 +217,11 @@ def main():
     if args.cmd == 'check':
         print(f'SiftKit {VERSION} verified')
         return
+    if args.cmd == 'fit':
+        train(args.data, args.output)
+        return
+    h = load(args.head)
     with server() as url:
-        if args.cmd == 'fit':
-            train(url, args.data, args.output)
-            return
-        h = load(args.head)
         spec = json.loads(str(h['spec']))
         lang = next(iter(spec))
         if args.cmd == 'evaluate':

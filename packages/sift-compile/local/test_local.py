@@ -54,6 +54,21 @@ class LocalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             api['fit'](np.eye(4), [0, 1, 0, 0], 2, SPEC)
 
+    def test_bad_data_fails_before_server_start(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'fixture.json'
+            demo = json.loads(Path(__file__).with_name('social-demo.json').read_text(encoding='utf-8'))
+            demo['validation'] = demo['validation'][:1]
+            path.write_text(json.dumps(demo))
+            with patch.dict(api['train'].__globals__, server=None):
+                with self.assertRaisesRegex(ValueError, 'class'):
+                    api['train'](path, path.with_suffix('.npz'))
+            np.save(path.with_suffix('.npy'), np.ones(3))
+            with self.assertRaisesRegex(ValueError, 'NPZ'):
+                api['load'](path.with_suffix('.npy'))
+
     def test_no_duplicate_text(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:
@@ -62,7 +77,7 @@ class LocalTests(unittest.TestCase):
             path.write_text(json.dumps(dict(lang='en', task='Example', labels=SPEC['en'][1],
                                             train=[row], validation=[row])))
             with self.assertRaisesRegex(ValueError, 'repeated'):
-                api['train']('', path, path.with_suffix('.npz'))
+                api['train'](path, path.with_suffix('.npz'))
 
 
 if __name__ == '__main__':
