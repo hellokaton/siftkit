@@ -40,7 +40,7 @@ class CliTests(unittest.TestCase):
         self.assertTrue(demo.stdout.strip())
         version = self.invoke("--version")
         self.assertEqual(version.returncode, 0, version.stderr)
-        self.assertIn("0.3.0-rc.1", version.stdout)
+        self.assertEqual(version.stdout.strip(), "sift-check 0.3.0")
 
     def test_utf8_quoted_collision_and_candidate(self):
         key = "天气 private-key"

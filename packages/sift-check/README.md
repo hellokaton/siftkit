@@ -1,4 +1,4 @@
-# SiftKit local triage · 0.3.0-rc.1
+# SiftKit local triage · 0.3.0
 
 [中文](README.zh-CN.md) · [Agent instructions](SKILL.md) · [Public results](examples/RESULTS.md)
 

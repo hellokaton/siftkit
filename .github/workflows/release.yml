@@ -25,7 +25,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # This GitHub-only toolkit has no new npm packages. Verify the tag without
+  # publisher credentials. Its audited assets are uploaded by the maintainer.
+  offline-kit:
+    if: github.ref == 'refs/tags/v0.3.0' || inputs.tag == 'v0.3.0'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.3.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify GitHub-only release
+        run: |
+          python -c 'import json; assert json.load(open("package.json"))["version"] == "0.3.0"'
+          python -B -m unittest discover -s packages/sift-check/tests -v
+          python packages/sift-check/build.py "$RUNNER_TEMP/sift-check.pyz"
+          test "$(python -I "$RUNNER_TEMP/sift-check.pyz" --version)" = "sift-check 0.3.0"
+          python packages/sift-check/route.py demo
+
   release:
+    if: github.ref != 'refs/tags/v0.3.0' && inputs.tag != 'v0.3.0'
     name: Verify, Release & Publish npm
     runs-on: ubuntu-latest
     env:

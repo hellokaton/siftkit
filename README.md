@@ -20,9 +20,9 @@
   English · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://siftkit.hellokaton.me">Live Lab</a> · <a href="./docs/AGENT_GUIDE.md">Agent Guide</a> · <a href="https://siftkit.hellokaton.me/llms.txt">llms.txt</a>
 </p>
 
-**Local preview · 0.3.0-rc.1** · Give your agent [one Markdown file](packages/sift-check/SKILL.md) to test a local shortcut against historical decisions. [Inspect the results](packages/sift-check/examples/RESULTS.md) or [run the offline demo](packages/sift-check).
+**[SiftKit 0.3.0](https://github.com/hellokaton/siftkit/releases/tag/v0.3.0)** · Give your agent [one Markdown file](packages/sift-check/SKILL.md) to test a local shortcut against historical decisions. [Inspect the results](packages/sift-check/examples/RESULTS.md) or [run the offline demo](packages/sift-check).
 
-**New in 0.2.0** · [Train and evaluate a CPU classifier](packages/sift-compile/local) with your own labels. [Download the local toolkit](https://github.com/hellokaton/siftkit/releases/download/v0.2.0/siftkit-0.2.0.zip) or [compare training sizes and abstention rates](packages/sift-compile/local/BENCHMARKS.md).
+**Optional 0.2.0 base** · [Train and evaluate a CPU classifier](packages/sift-compile/local) with your own labels. [Download the local toolkit](https://github.com/hellokaton/siftkit/releases/download/v0.2.0/siftkit-0.2.0.zip) or [compare training sizes and abstention rates](packages/sift-compile/local/BENCHMARKS.md).
 
 ---
 

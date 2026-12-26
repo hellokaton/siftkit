@@ -1,4 +1,4 @@
-# SiftKit · 让 Agent 验证哪一步能留在本地
+# SiftKit 0.3.0 · 让 Agent 验证哪一步能留在本地
 
 把 [SKILL.md](SKILL.md) 丢给能读项目的 Agent，说一句话。
 

@@ -1,6 +1,6 @@
 {
   "name": "siftkit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Calibrated tiny models, zero-dependency DOM extractors, and conformal cascade routing for AI-native apps.",
   "license": "Apache-2.0",

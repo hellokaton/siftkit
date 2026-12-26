@@ -8,7 +8,7 @@ from pathlib import Path
 
 from preflight import check, read_csv
 
-VERSION = "0.3.0-rc.1"
+VERSION = "0.3.0"
 
 
 def names(value):

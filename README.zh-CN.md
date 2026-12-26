@@ -20,9 +20,9 @@
   <a href="./README.md">English</a> · 简体中文 · <a href="https://siftkit.hellokaton.me/?lang=zh">在线实操台</a> · <a href="./docs/AGENT_GUIDE.md">Agent 接入指南</a> · <a href="https://siftkit.hellokaton.me/llms.txt">llms.txt</a>
 </p>
 
-**本地预览 · 0.3.0-rc.1** · 给 Agent [这一份 MD](packages/sift-check/SKILL.md)，让它找出值得本地分流的一步，用历史结果验证。[看真实数据](packages/sift-check/examples/RESULTS.md) · [离线试用](packages/sift-check/README.zh-CN.md)
+**[SiftKit 0.3.0](https://github.com/hellokaton/siftkit/releases/tag/v0.3.0)** · 给 Agent [这一份 MD](packages/sift-check/SKILL.md)，让它找出值得本地分流的一步，用历史结果验证。[看真实数据](packages/sift-check/examples/RESULTS.md) · [离线试用](packages/sift-check/README.zh-CN.md)
 
-**0.2.0 新增** · 用自己的标注[在 CPU 上训练、校准并评估分类器](packages/sift-compile/local)。[下载离线工具包](https://github.com/hellokaton/siftkit/releases/download/v0.2.0/siftkit-0.2.0.zip) · [查看中英文标注量和拒答实验](packages/sift-compile/local/BENCHMARKS.md)
+**可选的 0.2.0 底座** · 用自己的标注[在 CPU 上训练、校准并评估分类器](packages/sift-compile/local)。[下载离线工具包](https://github.com/hellokaton/siftkit/releases/download/v0.2.0/siftkit-0.2.0.zip) · [查看中英文标注量和拒答实验](packages/sift-compile/local/BENCHMARKS.md)
 
 ---
 

@@ -1,6 +1,12 @@
 # Releasing `siftkit`
 
-Releases are automated via [`.github/workflows/release.yml`](../.github/workflows/release.yml). Pushing a semantic-version tag (`vX.Y.Z`) runs the full verification pipeline, creates a **GitHub Release** with attached tarballs and `SHA256SUMS.txt`, and publishes any unpublished version of `siftdom` / `sift-router` to npm with `--provenance`.
+## GitHub-only v0.3.0
+
+The 0.3.0 tag runs a read-only Python verification job. The maintainer uploads the independently verified offline kit and checksums to GitHub after merging the tested PR. Keep the npm workspaces at their existing versions. The public 0.2.0 base is still available separately.
+
+## Releases with npm packages
+
+Other releases are automated via [`.github/workflows/release.yml`](../.github/workflows/release.yml). Pushing a semantic-version tag (`vX.Y.Z`) runs the full verification pipeline, creates a **GitHub Release** with attached tarballs and `SHA256SUMS.txt`, and publishes any unpublished version of `siftdom` / `sift-router` to npm with `--provenance`.
 
 ## Standard Release Flow
 

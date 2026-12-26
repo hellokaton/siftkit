@@ -1,4 +1,4 @@
-sift-check 0.3.0-rc.1
+sift-check 0.3.0
 Synthetic demo | Same support request, different response by plan.
 4 rows | 2 distinct inputs | 0 rows occur alone
 Best possible on this file: 2/4 (50.00%). At least 2 errors.
