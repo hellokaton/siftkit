@@ -50,6 +50,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test the standalone preflight CLI
+        run: |
+          python -B -m unittest discover -s packages/sift-check/tests -v
+          python packages/sift-check/build.py "$RUNNER_TEMP/sift-check.pyz"
+          python -I "$RUNNER_TEMP/sift-check.pyz"
+          python packages/sift-check/route.py demo
       - name: Byte-compile Python modules
         run: |
           python -m py_compile \
