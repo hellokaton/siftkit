@@ -20,6 +20,8 @@
   English · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://siftkit.hellokaton.me">Live Lab</a> · <a href="./docs/AGENT_GUIDE.md">Agent Guide</a> · <a href="https://siftkit.hellokaton.me/llms.txt">llms.txt</a>
 </p>
 
+**New in 0.2.0** · [Train and evaluate a CPU classifier](packages/sift-compile/local) with your own labels. [Download the local toolkit](https://github.com/hellokaton/siftkit/releases/download/v0.2.0/siftkit-0.2.0.zip) or [compare training sizes and abstention rates](packages/sift-compile/local/BENCHMARKS.md).
+
 ---
 
 <p align="center">

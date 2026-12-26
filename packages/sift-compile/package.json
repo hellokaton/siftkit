@@ -1,6 +1,6 @@
 {
   "name": "sift-compile",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "One-click task-agnostic tiny model compiler: 1-sentence spec + 30-50 seeds -> <50 KB zero-dep TypeScript classifier with Split Conformal abstention.",
   "license": "Apache-2.0",

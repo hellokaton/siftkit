@@ -2,6 +2,12 @@
 
 All notable changes to `siftkit` are documented in this file.
 
+## [0.2.0] - 2026-12-26
+
+- Train, calibrate and evaluate a custom classifier on a CPU with the [local toolkit](packages/sift-compile/local).
+- Compare four model configurations on two tasks as training sets grow from 45 to 480 examples.
+- The bundled public GGUF is frozen. No fitted heads or training corpora are distributed. The DOM extractor and router APIs are unchanged.
+
 ## [0.1.1] - 2026-12-26
 
 - Added an experimental offline Qwen3.5-4B adapter, CPU runner, bilingual examples and a checksum.

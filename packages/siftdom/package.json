@@ -1,6 +1,6 @@
 {
   "name": "siftdom",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Zero-dependency bilingual (ZH/EN) HTML article, markdown, title, date, and isArticle extractor powered by 2-stage quantized GBDTs + 1D Viterbi DP.",
   "license": "Apache-2.0",
   "author": "hellokaton",

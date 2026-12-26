@@ -1,6 +1,6 @@
 {
   "name": "sift-router",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Zero-dependency 3-tier calibrated decision cascade SDK with Split Conformal & Mondrian gating, Qwen3Guard safety check, and daily USD budget circuit breaker.",
   "license": "Apache-2.0",
   "author": "hellokaton",
