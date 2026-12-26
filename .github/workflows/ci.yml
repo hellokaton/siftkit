@@ -57,6 +57,11 @@ jobs:
             packages/sift-compile/eval.py \
             packages/sift-router/examples/04_python_client.py
 
+      - name: Exercise the offline classifier without downloading model weights
+        run: |
+          python -m pip install -r packages/sift-compile/local/requirements.txt
+          python packages/sift-compile/local/test_local.py
+
   hygiene:
     name: Hygiene & Secret Check
     runs-on: ubuntu-latest

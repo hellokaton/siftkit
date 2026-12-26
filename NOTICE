@@ -1,0 +1,17 @@
+SiftKit Local
+Copyright 2026 hellokaton
+
+The bundled CPU model is based on Qwen3.5-0.8B by the Qwen team, licensed
+under Apache License 2.0. The base weights were quantized by Unsloth to
+Q8_0. SiftKit requantized them with llama.cpp b13710 to Q4_K_M with Q4_K
+token embeddings. No further fine-tuning was applied to the base weights.
+Original model copyright 2026 Alibaba Cloud. See the upstream license below.
+
+https://huggingface.co/Qwen/Qwen3.5-0.8B
+https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF
+https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/LICENSE
+
+Upstream Q8_0 SHA-256
+0ad885ffd4bb022fc4f0d33a3308fa108ef8613159d3b3a67e23abca056b7a6c
+Modified model.gguf SHA-256
+96b6ecfe7ae76b21172b75c749648d979a003d53fa80bfb4c70c0f1a2d19693a
