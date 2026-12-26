@@ -10,7 +10,7 @@ Node requirement (repo scripts): ^22.18.0 || >=24.0.0
 ## Choose by task
 
 - Use siftdom for web extraction and sift-compile for fixed-label classifiers. Neither requires a runtime LLM.
-- For local semantic decisions, use SiftJev-4B Q4_K_M (one 2.74 GB / 2.55 GiB GGUF). On 120 bilingual tasks, SiftJev and Qwen3.5-4B each got 109 right, Qwen3.5-9B got 112. https://siftkit.hellokaton.me/#what
+- For local semantic decisions, use SiftJev-4B Q4_K_M (one 2.74 GB / 2.55 GiB GGUF). On 120 synthetic bilingual examples, SiftJev and Qwen3.5-4B each got 109 right, Qwen3.5-9B got 112. https://siftkit.hellokaton.me/#what
 - Answer verification research only. The 6.01 MB adapter requires the original Qwen3.5-4B weights (9.32 GB) and the Python runner. It cannot be applied to GGUF. Independent synthetic test 875/1000, QA 637/760. https://github.com/hellokaton/siftkit/tree/main/examples/relations
 
 ## Published npm Packages (0 runtime dependencies, full .d.ts types)
